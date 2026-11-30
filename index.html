@@ -215,16 +215,16 @@ body{background-image:radial-gradient(rgba(255,255,255,.07) 1px,transparent 1px)
 
 <section class="s" id="token"><div class="wrap">
  <div class="k">THE TOKEN</div>
- <h2>Hold it, <i>and Harness is free.</i></h2>
- <p class="sub">Anyone can use Harness. Holders run more agents and pay no fee. Fees from everyone else buy the token on the market and send it to the dead address.</p>
+ <h2>The token plan. <i>Not live yet.</i></h2>
+ <p class="sub">Today Harness has no token and charges no fee: the live contract only enforces your rules. This is the plan for when a token launches. Holders would run more agents and pay no fee, and fees from everyone else would buy the token on the market and send it to the dead address. None of this exists until it is announced and shipped.</p>
  <div class="tiers">
-  <div class="tier"><div class="t">NO TOKEN</div><div class="h">Open</div><ul><li><b>1</b> agent</li><li><b>0.50%</b> fee per payment</li><li>daily budget, payees, approval line</li></ul></div>
-  <div class="tier"><div class="t">HOLD 100K</div><div class="h">Handler</div><ul><li><b>3</b> agents</li><li><b>0.25%</b> fee</li><li>weekly budgets</li></ul></div>
-  <div class="tier hi"><div class="t">HOLD 1M</div><div class="h">Trainer</div><ul><li><b>10</b> agents</li><li><b>no fee</b></li><li>alerts when an agent waits for you</li></ul></div>
-  <div class="tier"><div class="t">HOLD 10M</div><div class="h">Kennel</div><ul><li><b>unlimited</b> agents</li><li><b>no fee</b></li><li>time windows, per-payee caps, priority</li></ul></div>
+  <div class="tier"><div class="t">PLANNED · NO TOKEN</div><div class="h">Open</div><ul><li><b>1</b> agent</li><li><b>0.50%</b> fee per payment</li><li>daily budget, payees, approval line</li></ul></div>
+  <div class="tier"><div class="t">PLANNED · HOLD 100K</div><div class="h">Handler</div><ul><li><b>3</b> agents</li><li><b>0.25%</b> fee</li><li>weekly budgets</li></ul></div>
+  <div class="tier hi"><div class="t">PLANNED · HOLD 1M</div><div class="h">Trainer</div><ul><li><b>10</b> agents</li><li><b>no fee</b></li><li>alerts when an agent waits for you</li></ul></div>
+  <div class="tier"><div class="t">PLANNED · HOLD 10M</div><div class="h">Kennel</div><ul><li><b>unlimited</b> agents</li><li><b>no fee</b></li><li>time windows, per-payee caps, priority</li></ul></div>
  </div>
- <div class="burn"><span><b>0.50%</b>fee on non-holder payments</span><span><b>100%</b>of fees buy the token and burn it</span><span><b>live</b>tier read from your wallet balance</span></div>
- <p class="note">Tiers are read from your balance each time you connect. Holding pays nothing by itself: the token is access, not yield.</p>
+ <div class="burn"><span><b>0.50%</b>fee on non-holder payments</span><span><b>100%</b>of fees buy the token and burn it</span><span><b>planned</b>tiers read from your wallet balance</span></div>
+ <p class="note">Planned, not live. When it ships, tiers would be read from your balance each time you connect, and holding would pay nothing by itself: the token would be access, not yield.</p>
 </div></section>
 
 <section class="s" id="safety"><div class="wrap">
@@ -236,7 +236,7 @@ body{background-image:radial-gradient(rgba(255,255,255,.07) 1px,transparent 1px)
   <div class="sf"><b>The agent can't change its rules</b><span>Only your wallet can edit rules, add payees, pause or revoke.</span></div>
   <div class="sf"><b>Simulated before sending</b><span>Every payment is dry-run on Robinhood Chain: exactly that amount, to that payee, nothing else.</span></div>
   <div class="sf"><b>One click to stop</b><span>Pause an agent or revoke its key instantly. Revoking the approval cuts it off entirely.</span></div>
-  <div class="sf"><b>Plainly: not audited yet</b><span>The rules contract will be tested against mainnet state and capped at 100 USDG per agent until an external audit is done.</span></div>
+  <div class="sf"><b>Plainly: not audited yet</b><span>HarnessRules is <a href="https://repo.sourcify.dev/4663/0x177929C0f8F5a598B3900f92687E88500C887498" target="_blank" rel="noopener">verified on Sourcify</a> and was tested on Robinhood Chain with real USDG. No external audit yet, so every pouch is capped at 100 USDG a day.</span></div>
  </div>
 </div></section>
 
@@ -246,7 +246,8 @@ body{background-image:radial-gradient(rgba(255,255,255,.07) 1px,transparent 1px)
  <details><summary>Where does my money sit?</summary><p>In your own wallet. You give the rules contract an approval for exactly your total budget. Each payment the agent makes inside the rules is pulled from your wallet at that moment.</p></details>
  <details><summary>What if the agent's key leaks?</summary><p>Whoever has it can only do what the agent could: pay allowed payees, inside today's budget. Revoke the key and it's useless.</p></details>
  <details><summary>Which agents work with Harness?</summary><p>Any agent that can sign a message: your own scripts, AI apps with wallet tools, or x402 clients paying for APIs on Robinhood Chain.</p></details>
- <details><summary>What does the token do?</summary><p>It's access. Holders run more agents and pay no fee. Fees paid by non-holders buy the token and burn it. Holding alone earns nothing.</p></details>
+ <details><summary>Is there a token?</summary><p>Not yet. Harness works today without one and charges no fee. The plan is a token for access: holders would run more agents and pay no fee, and fees from non-holders would buy the token and burn it. Holding alone would earn nothing.</p></details>
+<details><summary>Where is the contract?</summary><p>HarnessRules on Robinhood Chain: <a href="https://robinhoodchain.blockscout.com/address/0x177929C0f8F5a598B3900f92687E88500C887498" target="_blank" rel="noopener" style="word-break:break-all">0x177929C0f8F5a598B3900f92687E88500C887498</a>. Source verified on <a href="https://repo.sourcify.dev/4663/0x177929C0f8F5a598B3900f92687E88500C887498" target="_blank" rel="noopener">Sourcify</a>. It has no admin, no fee and no upgrade, and it never holds funds.</p></details>
 </div></section>
 
 <section class="end"><div class="wrap"><h2>Let it work. <i>Keep the leash.</i></h2><div class="cta"><a class="btn" href="#demo">Try the rules</a></div></div></section>

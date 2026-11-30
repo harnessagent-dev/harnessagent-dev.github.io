@@ -338,7 +338,13 @@ if (eth) {
 $("connect").onclick = connect;
 
 // prepare -> simulate -> sign. Nothing is signed if the simulation fails.
+const busy = new Set();
 async function send(label, to, data, value = 0n) {
+  if (busy.has(label)) return null; busy.add(label);
+  const b = document.activeElement; const wasDis = b && b.tagName === "BUTTON" ? b.disabled : null; if (wasDis === false) b.disabled = true;
+  try { return await sendInner(label, to, data, value); } finally { busy.delete(label); if (wasDis === false) b.disabled = false; }
+}
+async function sendInner(label, to, data, value = 0n) {
   if (!acct) { await connect(); if (!acct) return null; }
   await ensureChain();
   const tx = { from: acct, to, data, value: toHex(value) };
@@ -611,7 +617,12 @@ function setAgentKey(k) {
 }
 $("akpaste").oninput = (e) => setAgentKey(e.target.value);
 $("akfile").onchange = async (e) => { const f = e.target.files[0]; if (!f) return; setAgentKey(await f.text()); e.target.value = ""; };
+let aBusy = false;
 async function agentSend(fn) {
+  if (aBusy) return; aBusy = true; $("apay").disabled = $("areq").disabled = true;
+  try { await agentSendInner(fn); } finally { aBusy = false; $("apay").disabled = $("areq").disabled = !ak; }
+}
+async function agentSendInner(fn) {
   if (!live) return toast("The contract is not live yet.", "no");
   const to = $("apto").value.trim(); if (!isAddress(to)) return toast("Pay to: not a valid address.", "no");
   const amt = U($("apamt").value); if (!amt) return toast("Amount must be above 0.", "no");
