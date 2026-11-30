@@ -176,12 +176,29 @@ body{background-image:radial-gradient(rgba(255,255,255,.07) 1px,transparent 1px)
 .pai-pts b{display:block;font:500 16px "Schibsted Grotesk";color:#fff;margin-bottom:6px}
 .pai-pts span{color:var(--mute);font-size:14.5px;line-height:1.55}
 @media (max-width:900px){.pai{grid-template-columns:1fr}.pai-pts{grid-template-columns:1fr}.pf{grid-template-columns:1fr;gap:6px}}
+
+/* pay-per-call */
+.ppc-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:48px;margin-top:34px;align-items:start}
+.ppc-term{border:1px solid var(--line2);border-radius:16px;background:#050505;padding:22px 24px;font:400 13.5px/1.75 "JetBrains Mono";color:#d8d8d8;overflow-x:auto}
+.ppc-term .c{color:var(--dim)}.ppc-term .m{color:#a7e8b8}.ppc-term .y{color:#e8d27c}.ppc-term .o{color:#e9a17c}
+.ppc-term .ln{display:block;opacity:0;transform:translateY(4px);transition:opacity .35s,transform .35s;white-space:pre}
+.ppc-term .ln.on{opacity:1;transform:none}
+.ppc-steps{display:flex;flex-direction:column}
+.ppc-steps div{display:grid;grid-template-columns:34px 1fr;gap:12px;padding:16px 0;border-bottom:1px solid var(--line)}
+.ppc-steps div:first-child{padding-top:0}
+.ppc-steps em{font:500 12px "JetBrains Mono";font-style:normal;color:#a7e8b8;padding-top:3px}
+.ppc-steps b{display:block;color:#fff;font:500 16px "Schibsted Grotesk";margin-bottom:4px}
+.ppc-steps span{color:var(--mute);font-size:14.5px;line-height:1.55}
+.ppc-mcp{margin-top:22px;border:1px dashed var(--line2);border-radius:14px;padding:16px 18px;display:flex;justify-content:space-between;gap:14px;align-items:center;flex-wrap:wrap}
+.ppc-mcp code{font:400 13px "JetBrains Mono";color:#fff}
+.ppc-mcp span{font:400 12.5px "JetBrains Mono";color:var(--mute)}
+@media (max-width:900px){.ppc-grid{grid-template-columns:1fr}}@media (max-width:520px){.ppc-term{font-size:10.5px;padding:16px 14px}.ppc-mcp code{font-size:11px}}
 </style>
 </head>
 <body>
 <nav><div class="wrap">
  <a class="logo" href="#"><svg viewBox="0 0 24 24" fill="none" stroke="#f2f0eb" stroke-width="1.6"><circle cx="12" cy="12" r="9"/><path d="M12 3v18M3 12h4m10 0h4"/><circle cx="12" cy="12" r="3.2" fill="#f2f0eb"/></svg>Harness</a>
- <a class="l" href="#how">How it works</a><a class="l" href="#demo">Try it</a><a class="l" href="#private">Private AI</a><a class="l" href="#token">Token</a><a class="l" href="#safety">Safety</a><a class="l" href="#faq">FAQ</a>
+ <a class="l" href="#how">How it works</a><a class="l" href="#demo">Try it</a><a class="l" href="#ppc">Pay-per-call</a><a class="l" href="#private">Private AI</a><a class="l" href="#token">Token</a><a class="l" href="#safety">Safety</a><a class="l" href="#faq">FAQ</a>
  <span class="pill">EARLY</span><span class="soc"><a href="https://x.com/harnessagent_" target="_blank" rel="noopener" aria-label="Harness on X"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg></a><a href="https://github.com/harnessagent-dev/harness" target="_blank" rel="noopener" aria-label="Harness on GitHub"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 .5a12 12 0 0 0-3.79 23.39c.6.11.82-.26.82-.58v-2.03c-3.34.73-4.04-1.61-4.04-1.61-.55-1.39-1.33-1.76-1.33-1.76-1.09-.75.08-.73.08-.73 1.2.08 1.84 1.24 1.84 1.24 1.07 1.83 2.81 1.3 3.5 1 .11-.78.42-1.3.76-1.6-2.67-.3-5.47-1.33-5.47-5.93 0-1.31.47-2.38 1.24-3.22-.13-.3-.54-1.52.11-3.18 0 0 1.01-.32 3.3 1.23a11.5 11.5 0 0 1 6 0c2.29-1.55 3.3-1.23 3.3-1.23.65 1.66.24 2.88.12 3.18.77.84 1.23 1.91 1.23 3.22 0 4.61-2.8 5.63-5.48 5.92.43.37.81 1.1.81 2.22v3.29c0 .32.22.7.83.58A12 12 0 0 0 12 .5z"/></svg></a></span><a class="btn" href="app.html">Open app</a>
 </div></nav>
 <div class="strip" aria-hidden="true"><div class="strip-in" id="strip"></div></div>
@@ -255,6 +272,35 @@ body{background-image:radial-gradient(rgba(255,255,255,.07) 1px,transparent 1px)
  <p class="note">Demo only: nothing is sent. In the app the same checks run on chain, and every payment is simulated on Robinhood Chain before it goes out.</p>
 </div></section>
 
+<section class="s" id="ppc"><div class="wrap">
+ <div class="k">NEW · PAY-PER-CALL</div>
+ <h2>APIs that charge per call. <i>Paid inside your rules.</i></h2>
+ <p class="sub">More APIs on Robinhood Chain answer "402 Payment Required" and charge a few cents per call (x402). Turn on pay-per-call for a pouch and your agent pays them from a small USDG float. The pouch refills that float, so every refill still passes the daily budget, the cap and pause on chain.</p>
+ <div class="ppc-grid">
+  <div class="ppc-term" id="ppcTerm" aria-label="an agent paying an x402 API">
+   <span class="ln"><span class="c">// your agent</span></span>
+   <span class="ln">await agent.fetch(<span class="m">"https://api.example/v1/answer"</span>)</span>
+   <span class="ln"> </span>
+   <span class="ln"><span class="y">402</span> · price 0.25 USDG · pay to 0x9a1…</span>
+   <span class="ln"><span class="c">  host allowed? </span><span class="m">yes</span><span class="c">  · under maxPerCall? </span><span class="m">yes</span></span>
+   <span class="ln"><span class="c">  float 0.00 → refill 2.00 from the pouch </span><span class="m">✓ inside the rules</span></span>
+   <span class="ln"><span class="c">  sign USDG transfer (EIP-3009) · retry</span></span>
+   <span class="ln"><span class="m">200</span> · paid 0.25 · float left 1.75</span>
+   <span class="ln"> </span>
+   <span class="ln">await agent.fetch(<span class="m">"https://unknown.xyz/data"</span>)</span>
+   <span class="ln"><span class="o">refused</span> · HostNotAllowed · nothing paid</span>
+  </div>
+  <div>
+   <div class="ppc-steps">
+    <div><em>01</em><p><b>Turn it on in the app</b><span>One switch when you open a pouch, or on any pouch later. It adds the agent as its own payee.</span></p></div>
+    <div><em>02</em><p><b>Set what it may pay</b><span>The hosts it may pay and the most per call. A price above that, or an unknown host, is refused before anything is signed.</span></p></div>
+    <div><em>03</em><p><b>Keep the float small</b><span>Plainly: the float sits with the agent. The most that can leave your wallet in a day is still the pouch's daily budget.</span></p></div>
+   </div>
+   <div class="ppc-mcp"><code>npx -y github:harnessagent-dev/harness mcp</code><span>Claude or Cursor, no code</span></div>
+  </div>
+ </div>
+ <div class="cta" style="margin-top:28px"><a class="btn" href="app.html">Turn it on in the app</a><a class="btn ghost" href="https://github.com/harnessagent-dev/harness/blob/main/docs/x402.md" target="_blank" rel="noopener">How pay-per-call works</a></div>
+</div></section>
 <section class="s" id="private"><div class="wrap">
  <div class="k">NEW · PRIVATE AI</div>
  <h2>Your agent asks. <i>Only the enclave reads it.</i></h2>
@@ -425,5 +471,11 @@ document.querySelectorAll("section.s h2,section.s .sub,.cell,.tier,.sf,.panel,.b
   $("paiMods").innerHTML=pick.map(id=>chat.find(x=>x.id===id)).filter(Boolean).map(x=>`<span>${x.id.split("/")[1]}<em>${p(+x.pricing.prompt)} / ${p(+x.pricing.completion)}</em></span>`).join("");
  }catch(e){}
  const ct=$("paiCt");if(ct&&!matchMedia("(prefers-reduced-motion: reduce)").matches)setInterval(()=>{ct.textContent=hex().slice(0,40)+"…"},1600);
+})();
+</script><script>
+(()=>{const t=document.getElementById("ppcTerm");if(!t)return;const ls=[...t.querySelectorAll(".ln")];
+ if(matchMedia("(prefers-reduced-motion: reduce)").matches){ls.forEach(l=>l.classList.add("on"));return}
+ let run=false;const play=()=>{if(run)return;run=true;ls.forEach(l=>l.classList.remove("on"));ls.forEach((l,i)=>setTimeout(()=>l.classList.add("on"),300+i*420));setTimeout(()=>{run=false},300+ls.length*420+3500)};
+ new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){play();clearInterval(t._iv);t._iv=setInterval(play,ls.length*420+4200)}else clearInterval(t._iv)}),{threshold:.4}).observe(t);
 })();
 </script></body></html>
