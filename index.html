@@ -193,22 +193,44 @@ body{background-image:radial-gradient(rgba(255,255,255,.07) 1px,transparent 1px)
 .ppc-mcp code{font:400 13px "JetBrains Mono";color:#fff}
 .ppc-mcp span{font:400 12.5px "JetBrains Mono";color:var(--mute)}
 @media (max-width:900px){.ppc-grid{grid-template-columns:1fr}}@media (max-width:520px){.ppc-term{font-size:10.5px;padding:16px 14px}.ppc-mcp code{font-size:11px}}
+
+.l.on{color:var(--ink)!important}
+.mnav{display:none;background:none;border:1px solid var(--line2);border-radius:10px;width:40px;height:36px;padding:0;cursor:pointer;flex-direction:column;justify-content:center;align-items:center;gap:4px}
+.mnav i{display:block;width:16px;height:1.5px;background:#fff;transition:transform .25s,opacity .25s}
+.msheet{display:none}
+@media (max-width:900px){.mnav{display:inline-flex}
+ .msheet{display:block;max-height:0;overflow:hidden;transition:max-height .35s ease;border-top:1px solid transparent}
+ body.mopen .msheet{max-height:520px;border-top-color:var(--line)}
+ .msheet a{display:block;padding:14px 24px;font:500 15px "JetBrains Mono";color:var(--mute);text-decoration:none;border-bottom:1px solid var(--line)}
+ .msheet a[aria-current]{color:#fff}.msheet a.mapp{color:#a7e8b8}
+ .mnav{flex:0 0 40px;order:9;margin-left:6px}
+ body.mopen .mnav i:nth-child(1){transform:translateY(5.5px) rotate(45deg)}body.mopen .mnav i:nth-child(2){opacity:0}body.mopen .mnav i:nth-child(3){transform:translateY(-5.5px) rotate(-45deg)}}
+.pghead{padding:72px 24px 0}.pghead .crumb{font:500 12px "JetBrains Mono";letter-spacing:.2em;color:var(--dim)}.pghead .crumb a{color:var(--mute);text-decoration:none}
+.pghead+section.s{border-top:0;padding-top:28px}
+.pgnext{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;border-top:1px solid var(--line);padding:26px 0 0;margin-top:10px}
+.pgnext a{font:500 13px "JetBrains Mono";color:var(--mute);text-decoration:none;border:1px solid var(--line2);border-radius:999px;padding:9px 16px}.pgnext a:hover{color:var(--ink);border-color:var(--ink)}
+.pg-cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:30px}
+.pg-card{display:block;text-decoration:none;color:inherit;border:1px solid var(--line2);border-radius:16px;padding:22px;background:var(--card);transition:border-color .2s,transform .2s}
+.pg-card:hover{border-color:var(--ink);transform:translateY(-2px)}
+.pg-card small{display:block;font:500 11px "JetBrains Mono";letter-spacing:.2em;color:#a7e8b8}.pg-card b{display:block;font:500 22px/1.15 "Schibsted Grotesk";margin:10px 0 8px}.pg-card span{color:var(--mute);font-size:14.5px;line-height:1.55}
+.pg-card em{display:block;font:500 12.5px "JetBrains Mono";font-style:normal;color:var(--mute);margin-top:14px}
+@media (max-width:520px){nav .wrap{gap:8px}nav .btn{white-space:nowrap;padding:8px 12px!important;font-size:12px!important}nav .soc a{width:30px;height:30px}.logo{font-size:22px}}
+@media (max-width:900px){.pg-cards{grid-template-columns:1fr 1fr}}@media (max-width:560px){.pg-cards{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
 <nav><div class="wrap">
- <a class="logo" href="#"><svg viewBox="0 0 24 24" fill="none" stroke="#f2f0eb" stroke-width="1.6"><circle cx="12" cy="12" r="9"/><path d="M12 3v18M3 12h4m10 0h4"/><circle cx="12" cy="12" r="3.2" fill="#f2f0eb"/></svg>Harness</a>
- <a class="l" href="#how">How it works</a><a class="l" href="#demo">Try it</a><a class="l" href="#ppc">Pay-per-call</a><a class="l" href="#private">Private AI</a><a class="l" href="#token">Token</a><a class="l" href="#safety">Safety</a><a class="l" href="#faq">FAQ</a>
- <span class="pill">EARLY</span><span class="soc"><a href="https://x.com/harnessagent_" target="_blank" rel="noopener" aria-label="Harness on X"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg></a><a href="https://github.com/harnessagent-dev/harness" target="_blank" rel="noopener" aria-label="Harness on GitHub"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 .5a12 12 0 0 0-3.79 23.39c.6.11.82-.26.82-.58v-2.03c-3.34.73-4.04-1.61-4.04-1.61-.55-1.39-1.33-1.76-1.33-1.76-1.09-.75.08-.73.08-.73 1.2.08 1.84 1.24 1.84 1.24 1.07 1.83 2.81 1.3 3.5 1 .11-.78.42-1.3.76-1.6-2.67-.3-5.47-1.33-5.47-5.93 0-1.31.47-2.38 1.24-3.22-.13-.3-.54-1.52.11-3.18 0 0 1.01-.32 3.3 1.23a11.5 11.5 0 0 1 6 0c2.29-1.55 3.3-1.23 3.3-1.23.65 1.66.24 2.88.12 3.18.77.84 1.23 1.91 1.23 3.22 0 4.61-2.8 5.63-5.48 5.92.43.37.81 1.1.81 2.22v3.29c0 .32.22.7.83.58A12 12 0 0 0 12 .5z"/></svg></a></span><a class="btn" href="app.html">Open app</a>
-</div></nav>
+ <a class="logo" href="/"><svg viewBox="0 0 24 24" fill="none" stroke="#f2f0eb" stroke-width="1.6"><circle cx="12" cy="12" r="9"/><path d="M12 3v18M3 12h4m10 0h4"/><circle cx="12" cy="12" r="3.2" fill="#f2f0eb"/></svg>Harness</a>
+ <a class="l" href="/how/">How it works</a><a class="l" href="/try/">Try it</a><a class="l" href="/pay-per-call/">Pay-per-call</a><a class="l" href="/private-ai/">Private AI</a><a class="l" href="/token/">Token</a><a class="l" href="/safety/">Safety</a><a class="l" href="/faq/">FAQ</a>
+ <button class="mnav" type="button" aria-label="Menu" aria-expanded="false" onclick="var o=document.body.classList.toggle('mopen');this.setAttribute('aria-expanded',o)"><i></i><i></i><i></i></button><span class="pill">EARLY</span><span class="soc"><a href="https://x.com/harnessagent_" target="_blank" rel="noopener" aria-label="Harness on X"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg></a><a href="https://github.com/harnessagent-dev/harness" target="_blank" rel="noopener" aria-label="Harness on GitHub"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 .5a12 12 0 0 0-3.79 23.39c.6.11.82-.26.82-.58v-2.03c-3.34.73-4.04-1.61-4.04-1.61-.55-1.39-1.33-1.76-1.33-1.76-1.09-.75.08-.73.08-.73 1.2.08 1.84 1.24 1.84 1.24 1.07 1.83 2.81 1.3 3.5 1 .11-.78.42-1.3.76-1.6-2.67-.3-5.47-1.33-5.47-5.93 0-1.31.47-2.38 1.24-3.22-.13-.3-.54-1.52.11-3.18 0 0 1.01-.32 3.3 1.23a11.5 11.5 0 0 1 6 0c2.29-1.55 3.3-1.23 3.3-1.23.65 1.66.24 2.88.12 3.18.77.84 1.23 1.91 1.23 3.22 0 4.61-2.8 5.63-5.48 5.92.43.37.81 1.1.81 2.22v3.29c0 .32.22.7.83.58A12 12 0 0 0 12 .5z"/></svg></a></span><a class="btn" href="/app.html">Open app</a>
+</div><div class="msheet"><a href="/how/">How it works</a><a href="/try/">Try it</a><a href="/pay-per-call/">Pay-per-call</a><a href="/private-ai/">Private AI</a><a href="/token/">Token</a><a href="/safety/">Safety</a><a href="/faq/">FAQ</a><a href="/app.html" class="mapp">Open app →</a></div></nav>
 <div class="strip" aria-hidden="true"><div class="strip-in" id="strip"></div></div>
-
 <div class="herobox"><header class="wrap hero">
  <div>
   <div class="k">AGENT BUDGETS · ROBINHOOD CHAIN</div>
   <h1>Give your agent<br>a budget, <i>not<br>your wallet.</i></h1>
   <p class="lede">Harness gives an AI agent spending money with rules: a daily limit, a cap per payment, the payees it may pay, and a line above which it has to ask you. Set it up in your browser. Nothing to install.</p>
-  <div class="cta"><a class="btn" href="#demo">Try the rules</a><a class="btn ghost" href="#how">How it works</a></div>
+  <div class="cta"><a class="btn" href="/try/">Try the rules</a><a class="btn ghost" href="/how/">How it works</a></div>
   <p class="note">Your funds stay in your own wallet. The agent can only spend what you allowed.</p>
   <div class="ca"><b>TOKEN CA</b><code>0x5ee356737851731cb7f8c752a786b47c5dc507f1</code><button type="button" data-copy="0x5ee356737851731cb7f8c752a786b47c5dc507f1" aria-label="Copy token address">copy</button><a class="v" href="https://ponsfamily.com/launchpad/0x5ee356737851731cb7f8c752a786b47c5dc507f1" target="_blank" rel="noopener">Pons</a></div><br>
   <div class="ca" id="ca" style="margin-top:10px"><b>CONTRACT</b><code>0x177929C0f8F5a598B3900f92687E88500C887498</code><button type="button" data-copy="0x177929C0f8F5a598B3900f92687E88500C887498" aria-label="Copy contract address">copy</button><a class="v" href="https://repo.sourcify.dev/4663/0x177929C0f8F5a598B3900f92687E88500C887498" target="_blank" rel="noopener">verified ✓</a></div>
@@ -225,13 +247,10 @@ body{background-image:radial-gradient(rgba(255,255,255,.07) 1px,transparent 1px)
   <p class="note">Example receipt. The agent cannot approve itself or change its own rules.</p>
  </div>
 </header></div>
-
-
-
 <section class="film" id="film"><div class="wrap"><div class="fh"><div><span class="k">THE SHORT FILM</span><h2>Seventeen seconds. <i>One pouch.</i></h2></div><span class="fc" style="font:400 12.5px 'JetBrains Mono';color:#8a8a8a">rules · send · block · wait · receipt</span></div></div>
 <div class="screen" id="screen"><div class="frame" id="frame">
- <img src="film-poster.jpg" alt="A Harness receipt stamped INSIDE THE RULES" id="fposter">
- <video id="fvid" muted playsinline loop preload="none" poster="film-poster.jpg"><source src="film-sound.mp4" type="video/mp4"></video>
+ <img src="/film-poster.jpg" alt="A Harness receipt stamped INSIDE THE RULES" id="fposter">
+ <video id="fvid" muted playsinline loop preload="none" poster="/film-poster.jpg"><source src="/film-sound.mp4" type="video/mp4"></video>
  <div class="lb t"></div><div class="lb b"></div>
  <span class="ftag"><i></i>HARNESS · 0:17</span>
  <div class="fctl"><button id="fsnd" aria-label="Turn sound on">SOUND OFF</button><button id="frep" aria-label="Play from the start">REPLAY</button></div>
@@ -251,152 +270,21 @@ body{background-image:radial-gradient(rgba(255,255,255,.07) 1px,transparent 1px)
   <div class="cell"><div class="n">iii.</div><h3>Hand over a key</h3><p>Your browser makes an agent key that can only pay inside the rules. Pause it or revoke it with one click, any time.</p></div>
  </div>
 </div></section>
-
-<section class="s" id="demo"><div class="wrap">
- <div class="k">TRY IT · NO WALLET NEEDED</div>
- <h2>Set the rules. <i>Watch them hold.</i></h2>
- <p class="sub">A local demo of the Harness rules engine. Change the limits, then let the agent ask for payments and see which go through, which wait for you and which are blocked.</p>
- <div class="demo">
-  <div class="panel">
-   <h4>RULES FOR “RESEARCH AGENT”</h4>
-   <div class="two"><div class="fld"><label>Daily budget (USDG)</label><input id="daily" type="number" value="20" min="1"></div><div class="fld"><label>Max per payment</label><input id="per" type="number" value="5" min="1"></div></div>
-   <div class="fld"><label>Ask me above (USDG)</label><input id="line" type="number" value="4" min="0"></div>
-   <div class="fld"><label>Allowed payees</label><div class="chips" id="payees"><button class="on" data-v="data-api">data-api</button><button class="on" data-v="gpu-cloud">gpu-cloud</button><button data-v="news-feed">news-feed</button><button data-v="unknown.xyz">unknown.xyz</button></div></div>
-   <div class="meter"><div class="lab"><span>spent today</span><span id="spentL">0 / 20 USDG</span></div><div class="bar"><i id="spentB" style="width:0"></i></div></div>
-   <h4 style="margin-top:22px">AGENT ASKS TO PAY</h4>
-   <div class="req"><select id="rq" class="mono" style="background:var(--bg);border:1px solid var(--line2);color:var(--ink);padding:10px;border-radius:4px"><option>data-api</option><option>gpu-cloud</option><option>news-feed</option><option>unknown.xyz</option></select><input id="ra" type="number" value="3" class="mono" style="background:var(--bg);border:1px solid var(--line2);color:var(--ink);padding:10px;border-radius:4px"><button class="btn" id="ask">Ask</button></div>
-   <div class="cta" style="margin-top:14px"><button class="btn ghost" id="auto">Let the agent run</button><button class="btn ghost" id="reset">Reset</button></div>
-  </div>
-  <div class="panel"><h4>RECEIPTS</h4><div class="feed" id="feed"><p class="mono" style="color:var(--dim);font-size:13px">No requests yet. Ask for a payment, or let the agent run.</p></div></div>
- </div>
- <p class="note">Demo only: nothing is sent. In the app the same checks run on chain, and every payment is simulated on Robinhood Chain before it goes out.</p>
-</div></section>
-
-<section class="s" id="ppc"><div class="wrap">
- <div class="k">NEW · PAY-PER-CALL</div>
- <h2>APIs that charge per call. <i>Paid inside your rules.</i></h2>
- <p class="sub">More APIs on Robinhood Chain answer "402 Payment Required" and charge a few cents per call (x402). Turn on pay-per-call for a pouch and your agent pays them from a small USDG float. The pouch refills that float, so every refill still passes the daily budget, the cap and pause on chain.</p>
- <div class="ppc-grid">
-  <div class="ppc-term" id="ppcTerm" aria-label="an agent paying an x402 API">
-   <span class="ln"><span class="c">// your agent</span></span>
-   <span class="ln">await agent.fetch(<span class="m">"https://api.example/v1/answer"</span>)</span>
-   <span class="ln"> </span>
-   <span class="ln"><span class="y">402</span> · price 0.25 USDG · pay to 0x9a1…</span>
-   <span class="ln"><span class="c">  host allowed? </span><span class="m">yes</span><span class="c">  · under maxPerCall? </span><span class="m">yes</span></span>
-   <span class="ln"><span class="c">  float 0.00 → refill 2.00 from the pouch </span><span class="m">✓ inside the rules</span></span>
-   <span class="ln"><span class="c">  sign USDG transfer (EIP-3009) · retry</span></span>
-   <span class="ln"><span class="m">200</span> · paid 0.25 · float left 1.75</span>
-   <span class="ln"> </span>
-   <span class="ln">await agent.fetch(<span class="m">"https://unknown.xyz/data"</span>)</span>
-   <span class="ln"><span class="o">refused</span> · HostNotAllowed · nothing paid</span>
-  </div>
-  <div>
-   <div class="ppc-steps">
-    <div><em>01</em><p><b>Turn it on in the app</b><span>One switch when you open a pouch, or on any pouch later. It adds the agent as its own payee.</span></p></div>
-    <div><em>02</em><p><b>Set what it may pay</b><span>The hosts it may pay and the most per call. A price above that, or an unknown host, is refused before anything is signed.</span></p></div>
-    <div><em>03</em><p><b>Keep the float small</b><span>Plainly: the float sits with the agent. The most that can leave your wallet in a day is still the pouch's daily budget.</span></p></div>
-   </div>
-   <div class="ppc-mcp"><code>npx -y github:harnessagent-dev/harness mcp</code><span>Claude or Cursor, no code</span></div>
-  </div>
- </div>
- <div class="cta" style="margin-top:28px"><a class="btn" href="app.html">Turn it on in the app</a><a class="btn ghost" href="https://github.com/harnessagent-dev/harness/blob/main/docs/x402.md" target="_blank" rel="noopener">How pay-per-call works</a></div>
-</div></section>
-<section class="s" id="private"><div class="wrap">
- <div class="k">NEW · PRIVATE AI</div>
- <h2>Your agent asks. <i>Only the enclave reads it.</i></h2>
- <p class="sub">An agent can ask AI models that run inside a hardware enclave. The prompt is encrypted on the agent's machine to the enclave's key, the answer comes back encrypted, and our gateway in between forwards ciphertext it cannot read. It is paid from the pouch, and every answer comes with a signed receipt the agent checks.</p>
- <div class="pai">
-  <div class="pai-flow" aria-label="what each hop sees">
-   <div class="pf"><b>AGENT</b><code>"Summarise this contract…"</code></div>
-   <div class="pf hot"><b>ON THE WIRE</b><code class="ct" id="paiCt">20d41bce4da3d79c8fc8f814cd4f987f144d29f7…</code></div>
-   <div class="pf"><b>GATEWAY</b><code>forwards ciphertext · adds the API key · bills credit</code></div>
-   <div class="pf hot"><b>ENCLAVE</b><code>decrypts, runs the model, encrypts the answer, signs a receipt</code></div>
-   <div class="pf"><b>AGENT</b><code>decrypts the answer · checks signature, hashes, TEE upstream</code></div>
-  </div>
-  <div class="pai-live">
-   <h3>THE ENCLAVE, RIGHT NOW <i id="paiState">reading</i></h3>
-   <div class="pl"><span>hardware</span><b id="paiTee">–</b></div>
-   <div class="pl"><span>encryption key</span><b id="paiKey">–</b></div>
-   <div class="pl"><span>keyset valid until</span><b id="paiExp">–</b></div>
-   <div class="pl"><span>models in the TEE</span><b id="paiN">–</b></div>
-   <div class="pmods" id="paiMods"></div>
-   <p class="pai-note">Read live from the attestation report the enclave publishes, through <a href="https://harness-ai.team-541.workers.dev/" target="_blank" rel="noopener">our gateway</a>. Prices per million tokens, input / output. Paid in USDG from the pouch.</p>
-  </div>
- </div>
- <div class="pai-pts">
-  <div><b>Encrypted end to end</b><span>E2EE v2 (X25519, AES-256-GCM), checked against the protocol's official test vectors.</span></div>
-  <div><b>A receipt for every answer</b><span>Signed by the enclave: exact request and response hashes, and a verified TEE upstream.</span></div>
-  <div><b>Inside the pouch rules</b><span>Credit is bought with a pouch payment, so the daily budget still caps what an agent spends on AI.</span></div>
- </div>
- <div class="cta" style="margin-top:28px"><a class="btn" href="https://github.com/harnessagent-dev/harness/blob/main/docs/private-ai.md" target="_blank" rel="noopener">How private AI works</a><a class="btn ghost" href="https://github.com/harnessagent-dev/harness/blob/main/docs/mcp.md" target="_blank" rel="noopener">Use it from Claude or Cursor</a></div>
-</div></section>
-<section class="s" id="token"><div class="wrap">
- <div class="k">THE TOKEN</div>
- <h2>HARNESS is live. <i>Its utility comes next.</i></h2>
- <p class="sub">HARNESS launched on Pons on 30 Nov 2026. Today the Harness app is free and open to everyone, and the rules contract charges no fee. The tiers below are the plan for the next contract version: holders would run more agents and pay no fee, and fees from everyone else would buy HARNESS and send it to the dead address. They are not live until that contract ships.</p>
- <div class="ca" style="margin:6px 0 26px"><b>TOKEN CA</b><code>0x5ee356737851731cb7f8c752a786b47c5dc507f1</code><button type="button" data-copy="0x5ee356737851731cb7f8c752a786b47c5dc507f1" aria-label="Copy token address">copy</button><a class="v" href="https://ponsfamily.com/launchpad/0x5ee356737851731cb7f8c752a786b47c5dc507f1" target="_blank" rel="noopener">Pons</a><a class="v" href="https://robinhoodchain.blockscout.com/token/0x5ee356737851731cb7f8c752a786b47c5dc507f1" target="_blank" rel="noopener">explorer</a></div>
- <div class="tiers">
-  <div class="tier"><div class="t">PLANNED · NO TOKEN</div><div class="h">Open</div><ul><li><b>1</b> agent</li><li><b>0.50%</b> fee per payment</li><li>daily budget, payees, approval line</li></ul></div>
-  <div class="tier"><div class="t">PLANNED · HOLD 100K</div><div class="h">Handler</div><ul><li><b>3</b> agents</li><li><b>0.25%</b> fee</li><li>weekly budgets</li></ul></div>
-  <div class="tier hi"><div class="t">PLANNED · HOLD 1M</div><div class="h">Trainer</div><ul><li><b>10</b> agents</li><li><b>no fee</b></li><li>alerts when an agent waits for you</li></ul></div>
-  <div class="tier"><div class="t">PLANNED · HOLD 10M</div><div class="h">Kennel</div><ul><li><b>unlimited</b> agents</li><li><b>no fee</b></li><li>time windows, per-payee caps, priority</li></ul></div>
- </div>
- <div class="burn"><span><b>0.50%</b>fee on non-holder payments</span><span><b>100%</b>of fees buy the token and burn it</span><span><b>next</b>tiers read from your wallet balance</span></div>
- <p class="note">Planned, not live. When it ships, tiers would be read from your balance each time you connect, and holding would pay nothing by itself: the token would be access, not yield.</p>
-</div></section>
-
-<section class="s" id="safety"><div class="wrap">
- <div class="k">SAFETY</div>
- <h2>The worst case <i>is the budget.</i></h2>
- <div class="safe">
-  <div class="sf"><b>Funds stay with you</b><span>Harness never holds your money. It can only pull what you approved, inside the rules.</span></div>
-  <div class="sf"><b>Exact approvals</b><span>You approve exactly the total budget, never an unlimited amount.</span></div>
-  <div class="sf"><b>The agent can't change its rules</b><span>Only your wallet can edit rules, add payees, pause or revoke.</span></div>
-  <div class="sf"><b>Simulated before sending</b><span>Every payment is dry-run on Robinhood Chain: exactly that amount, to that payee, nothing else.</span></div>
-  <div class="sf"><b>One click to stop</b><span>Pause an agent or revoke its key instantly. Revoking the approval cuts it off entirely.</span></div>
-  <div class="sf"><b>Plainly: not audited yet</b><span>HarnessRules is <a href="https://repo.sourcify.dev/4663/0x177929C0f8F5a598B3900f92687E88500C887498" target="_blank" rel="noopener">verified on Sourcify</a> and was tested on Robinhood Chain with real USDG. No external audit yet, so every pouch is capped at 100 USDG a day.</span></div>
+<section class="flowsec"><div class="wrap"><div class="fhead"><span class="k">EVERY PAYMENT PASSES THE RULES</span><span class="fc"><b id="cS">0</b> sent · <b id="cW">0</b> waiting · <b id="cX">0</b> blocked</span></div></div>
+<canvas id="rig" aria-hidden="true"></canvas></section>
+<section class="s" id="how"><div class="wrap">
+ <div class="k">HOW IT WORKS</div>
+ <h2>Three steps. <i>All in your browser.</i></h2>
+ <p class="sub">No terminal, no Node, no server. You connect a wallet, draw the lines, and hand the agent a key that can only spend inside them.</p>
+ <div class="grid3">
+  <div class="cell"><div class="n">i.</div><h3>Draw the lines</h3><p>Daily budget, max per payment, allowed payees, and the amount above which the agent must ask you.</p></div>
+  <div class="cell"><div class="n">ii.</div><h3>Approve the budget</h3><p>One approval for exactly the total budget, to a small rules contract. Your funds never leave your wallet until a payment goes out.</p></div>
+  <div class="cell"><div class="n">iii.</div><h3>Hand over a key</h3><p>Your browser makes an agent key that can only pay inside the rules. Pause it or revoke it with one click, any time.</p></div>
  </div>
 </div></section>
-
-<section class="s faq" id="faq"><div class="wrap">
- <div class="k">QUESTIONS</div><h2 style="margin-bottom:30px">Plain answers.</h2>
- <details><summary>Do I need to install anything?</summary><p>No. Harness runs in your browser. Connect a wallet like OKX or MetaMask on Robinhood Chain and you're in.</p></details>
- <details><summary>Where does my money sit?</summary><p>In your own wallet. You give the rules contract an approval for exactly your total budget. Each payment the agent makes inside the rules is pulled from your wallet at that moment.</p></details>
- <details><summary>What if the agent's key leaks?</summary><p>Whoever has it can only do what the agent could: pay allowed payees, inside today's budget. Revoke the key and it's useless.</p></details>
- <details><summary>Which agents work with Harness?</summary><p>Any agent that can sign a message: your own scripts, AI apps with wallet tools, or x402 clients paying for APIs on Robinhood Chain.</p></details>
- <details><summary>Is there a token?</summary><p>Yes: HARNESS, launched on Pons. CA <span style="word-break:break-all;font-family:JetBrains Mono">0x5ee356737851731cb7f8c752a786b47c5dc507f1</span>. The Harness app works without it today and charges no fee. Its utility comes with the next contract version: holders would run more agents and pay no fee, and fees from non-holders would buy HARNESS and burn it. Holding alone earns nothing.</p></details>
-<details><summary>Where is the contract?</summary><p>HarnessRules on Robinhood Chain: <a href="https://robinhoodchain.blockscout.com/address/0x177929C0f8F5a598B3900f92687E88500C887498" target="_blank" rel="noopener" style="word-break:break-all">0x177929C0f8F5a598B3900f92687E88500C887498</a>. Source verified on <a href="https://repo.sourcify.dev/4663/0x177929C0f8F5a598B3900f92687E88500C887498" target="_blank" rel="noopener">Sourcify</a>. It has no admin, no fee and no upgrade, and it never holds funds.</p></details>
-</div></section>
-
-<section class="end"><div class="wrap"><h2>Let it work. <i>Keep the leash.</i></h2><div class="cta"><a class="btn" href="#demo">Try the rules</a></div></div></section>
+<section class="s" id="explore"><div class="wrap"><div class="k">EXPLORE</div><h2>Everything Harness does. <i>One page each.</i></h2><div class="pg-cards"><a class="pg-card" href="/how/"><small>HOW IT WORKS</small><b>A pouch, not your wallet.</b><span>Daily budget, cap per payment, allowed payees, approval line.</span><em>open →</em></a><a class="pg-card" href="/try/"><small>TRY IT</small><b>Watch the rules say no.</b><span>Set a budget in your browser and run payments against it.</span><em>open →</em></a><a class="pg-card" href="/pay-per-call/"><small>NEW · PAY-PER-CALL</small><b>x402 APIs, inside your rules.</b><span>Your agent pays per call from a float the pouch refills.</span><em>open →</em></a><a class="pg-card" href="/private-ai/"><small>NEW · PRIVATE AI</small><b>Only the enclave reads it.</b><span>End-to-end encrypted AI in a TEE, with a signed receipt.</span><em>open →</em></a><a class="pg-card" href="/token/"><small>TOKEN</small><b>HARNESS on Robinhood Chain.</b><span>The CA, what it does today, and what comes next.</span><em>open →</em></a><a class="pg-card" href="/safety/"><small>SAFETY</small><b>The worst case is the budget.</b><span>What Harness protects, what it does not, and how to stop.</span><em>open →</em></a></div></div></section>
+<section class="end"><div class="wrap"><h2>Let it work. <i>Keep the leash.</i></h2><div class="cta"><a class="btn" href="/try/">Try the rules</a></div></div></section>
 <footer><div class="wrap"><span>Harness · agent budgets on Robinhood Chain</span><span><a href="https://x.com/harnessagent_" target="_blank" rel="noopener">X @harnessagent_</a> · <a href="https://github.com/harnessagent-dev" target="_blank" rel="noopener">GitHub</a> · early, unaudited · not financial advice</span></div></footer>
-
-<script>
-const $=id=>document.getElementById(id);
-let spent=0,pending=0,seen=[];
-document.querySelectorAll("#payees button").forEach(b=>b.onclick=()=>{b.classList.toggle("on");});
-const allowed=()=>[...document.querySelectorAll("#payees button.on")].map(b=>b.dataset.v);
-function meter(){const d=+$("daily").value||0;$("spentL").textContent=`${spent} / ${d} USDG${pending?` · ${pending} waiting`:""}`;$("spentB").style.width=Math.min(100,(spent+pending)/Math.max(d,1)*100)+"%"}
-["daily","per","line"].forEach(i=>$(i).oninput=meter);
-function check(payee,amt){const d=+$("daily").value,p=+$("per").value,l=+$("line").value;
- if(!allowed().includes(payee))return["blocked","payee not on your list"];
- if(!(amt>0))return["blocked","amount must be above zero"];
- if(amt>p)return["blocked",`above max per payment (${p})`];
- if(spent+pending+amt>d)return["blocked",`today's budget would go over (${spent+pending}+${amt} > ${d})`];
- const k=payee+amt;if(seen.some(s=>s.k===k&&Date.now()-s.t<8000))return["wait","same payee and amount just now · repeat guard"];
- if(amt>l)return["wait",`above your approval line (${l})`];
- return["sent","inside every rule · simulated · sent"]}
-function ask(payee,amt){amt=Math.round(amt*100)/100;const [st,why]=check(payee,amt);if(st==="sent")spent+=amt;if(st==="wait")pending+=amt;seen.push({k:payee+amt,t:Date.now()});meter();
- const f=$("feed");if(f.firstElementChild&&f.firstElementChild.tagName==="P")f.innerHTML="";
- const t=new Date().toISOString().slice(11,19);
- f.insertAdjacentHTML("afterbegin",`<div class="ev"><span class="st ${st}">${st==="sent"?"SENT":st==="wait"?"WAITS FOR YOU":"BLOCKED"}</span><div><b>${amt} USDG → ${payee}</b><small>${why}</small></div><span>${t}</span></div>`);while(f.children.length>14)f.lastChild.remove()}
-$("ask").onclick=()=>ask($("rq").value,+$("ra").value);
-let timer=null;$("auto").onclick=()=>{if(timer){clearInterval(timer);timer=null;$("auto").textContent="Let the agent run";return}$("auto").textContent="Stop the agent";
- const P=["data-api","data-api","gpu-cloud","news-feed","unknown.xyz","data-api"],A=[1,2,3,2.5,6,4.5,1.5,8,3];let i=0;timer=setInterval(()=>{ask(P[i%P.length],A[(i*5)%A.length]);i++},1300)};
-$("reset").onclick=()=>{spent=0;pending=0;seen=[];meter();$("feed").innerHTML='<p class="mono" style="color:var(--dim);font-size:13px">No requests yet. Ask for a payment, or let the agent run.</p>'};
-meter();
-</script>
-
 <script>
 (()=>{const RM=matchMedia("(prefers-reduced-motion: reduce)").matches;
 // demo stream strip
@@ -442,7 +330,6 @@ const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.targ
 document.querySelectorAll("section.s h2,section.s .sub,.cell,.tier,.sf,.panel,.burn,.faq details,.end h2").forEach((el,i)=>{el.classList.add("rv");el.style.transitionDelay=(i%4)*80+"ms";io.observe(el)});
 })();
 </script>
-
 <script>
 (()=>{const fr=document.getElementById("frame"),v=document.getElementById("fvid"),sc=document.getElementById("screen"),pr=document.getElementById("fprog"),snd=document.getElementById("fsnd"),po=document.getElementById("fposter");
  const RM=matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -458,24 +345,7 @@ document.querySelectorAll("section.s h2,section.s .sub,.cell,.tier,.sf,.panel,.b
  document.getElementById("frep").onclick=()=>{v.currentTime=0;v.play().catch(()=>{})};
 })();
 </script>
-<script>document.querySelectorAll("[data-copy]").forEach(b=>b.onclick=async()=>{try{await navigator.clipboard.writeText(b.dataset.copy);const t=b.textContent;b.textContent="copied";b.classList.add("ok");setTimeout(()=>{b.textContent=t;b.classList.remove("ok")},1400)}catch{prompt("Copy the address",b.dataset.copy)}})</script><script>
-(async()=>{const G="https://harness-ai.team-541.workers.dev",$=(i)=>document.getElementById(i);
- const hex=()=>[...crypto.getRandomValues(new Uint8Array(32))].map(b=>b.toString(16).padStart(2,"0")).join("");
- try{const a=await (await fetch(G+"/v1/attestation?nonce="+hex())).json();const ks=a.attestation.workload_keyset,k=(ks.e2ee_public_keys||[]).find(x=>x.algo.startsWith("x25519"));
-  $("paiTee").textContent=(a.attestation.tee_type||"").toUpperCase()==="TDX"?"Intel TDX":a.attestation.tee_type;$("paiKey").textContent=k?"X25519 · "+k.public_key.slice(0,10)+"…":"–";
-  $("paiExp").textContent=new Date(ks.not_after*1000).toISOString().slice(0,10);$("paiState").textContent="live";
- }catch(e){$("paiState").textContent="offline";}
- try{const m=(await (await fetch(G+"/v1/models")).json()).data||[];const chat=m.filter(x=>x.is_tee&&+x.pricing?.prompt>0&&+x.pricing?.completion>0);$("paiN").textContent=m.filter(x=>x.is_tee).length;
-  const pick=["qwen/qwen3.8-27b","deepseek/deepseek-v4.1-flash-1017","moonshotai/kimi-k3.1-pro","z-ai/glm-5.3","meta-llama/llama-3.3-70b-instruct","openai/gpt-oss-120b","google/gemma-4-31b-it","z-ai/glm-5.3-flash"];
-  const p=(n)=>"$"+(n*1e6).toFixed(n*1e6<1?2:2).replace(/\.00$/,"");
-  $("paiMods").innerHTML=pick.map(id=>chat.find(x=>x.id===id)).filter(Boolean).map(x=>`<span>${x.id.split("/")[1]}<em>${p(+x.pricing.prompt)} / ${p(+x.pricing.completion)}</em></span>`).join("");
- }catch(e){}
- const ct=$("paiCt");if(ct&&!matchMedia("(prefers-reduced-motion: reduce)").matches)setInterval(()=>{ct.textContent=hex().slice(0,40)+"…"},1600);
-})();
-</script><script>
-(()=>{const t=document.getElementById("ppcTerm");if(!t)return;const ls=[...t.querySelectorAll(".ln")];
- if(matchMedia("(prefers-reduced-motion: reduce)").matches){ls.forEach(l=>l.classList.add("on"));return}
- let run=false;const play=()=>{if(run)return;run=true;ls.forEach(l=>l.classList.remove("on"));ls.forEach((l,i)=>setTimeout(()=>l.classList.add("on"),300+i*420));setTimeout(()=>{run=false},300+ls.length*420+3500)};
- new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){play();clearInterval(t._iv);t._iv=setInterval(play,ls.length*420+4200)}else clearInterval(t._iv)}),{threshold:.4}).observe(t);
-})();
-</script></body></html>
+<script>document.querySelectorAll("[data-copy]").forEach(b=>b.onclick=async()=>{try{await navigator.clipboard.writeText(b.dataset.copy);const t=b.textContent;b.textContent="copied";b.classList.add("ok");setTimeout(()=>{b.textContent=t;b.classList.remove("ok")},1400)}catch{prompt("Copy the address",b.dataset.copy)}})</script>
+<script>(()=>{const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}}),{threshold:.12});
+document.querySelectorAll("section.s h2,section.s .sub,.cell,.tier,.sf,.panel,.burn,.faq details,.end h2,.pg-card").forEach((el,i)=>{el.classList.add("rv");el.style.transitionDelay=(i%4)*80+"ms";io.observe(el)})})();</script>
+</body></html>
