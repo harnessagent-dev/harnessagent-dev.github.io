@@ -1,0 +1,590 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Harness App · Open a pouch for your agent</title>
+<meta name="description" content="Open a pouch for your AI agent: a daily budget, a cap per payment, allowed payees and an approval line. Funds stay in your wallet. Runs in your browser on Robinhood Chain.">
+<meta name="theme-color" content="#0a0a0a">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#000000;--paper:#0b0b0b;--card:#0a0a0a;--ink:#ffffff;--mute:#9b9b9b;--dim:#5f5f5f;--line:rgba(255,255,255,.09);--line2:rgba(255,255,255,.16);--no:#e9a17c;--ok:#a7e8b8;--wait:#e8d27c}
+*{box-sizing:border-box;margin:0}
+html,body{background:var(--bg);color:var(--ink);font:400 16px/1.6 "Schibsted Grotesk",system-ui,sans-serif}
+body{background-image:linear-gradient(rgba(242,240,235,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(242,240,235,.035) 1px,transparent 1px);background-size:48px 48px;background-attachment:fixed;min-height:100vh}
+a{color:inherit}
+.wrap{max-width:1160px;margin:0 auto;padding:0 24px}
+nav{position:sticky;top:0;z-index:10;background:rgba(10,10,10,.82);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;gap:22px;height:64px}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;font:400 26px "Schibsted Grotesk"}
+.logo svg{width:22px;height:22px}
+nav a.l{font:500 13px "JetBrains Mono";color:var(--mute);text-decoration:none;letter-spacing:.04em}nav a.l:hover{color:var(--ink)}
+.net{margin-left:auto;display:flex;align-items:center;gap:8px;font:500 12px "JetBrains Mono";color:var(--mute);border:1px solid var(--line2);border-radius:999px;padding:6px 12px;white-space:nowrap}
+.dot{width:7px;height:7px;border-radius:50%;background:var(--dim)}.dot.on{background:var(--ok);box-shadow:0 0 0 0 rgba(167,232,184,.6);animation:pulse 2s infinite}
+@keyframes pulse{70%{box-shadow:0 0 0 7px rgba(167,232,184,0)}100%{box-shadow:0 0 0 0 rgba(167,232,184,0)}}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;font:600 14px "Schibsted Grotesk";background:var(--ink);color:var(--bg);border:0;border-radius:999px;padding:11px 20px;cursor:pointer;text-decoration:none;transition:transform .15s,opacity .15s}
+.btn:hover{transform:translateY(-1px)}.btn:disabled{opacity:.35;cursor:not-allowed;transform:none}
+.btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--line2)}.btn.ghost:hover{border-color:var(--ink)}
+.btn.sm{padding:7px 13px;font-size:12.5px}.btn.warn{background:transparent;color:var(--no);border:1px solid rgba(233,161,124,.4)}
+nav .btn{padding:9px 16px;font-size:13px}
+.k{font:500 12px "JetBrains Mono";letter-spacing:.22em;color:var(--mute)}
+h1{font:400 clamp(40px,5.6vw,68px)/1 "Schibsted Grotesk";letter-spacing:-.01em;margin-top:14px}h1 i{font-style:normal;color:var(--mute)}
+.lede{color:var(--mute);max-width:620px;margin-top:14px;font-size:17px}
+.top{padding:56px 0 28px}
+.banner{margin-top:26px;border:1px solid rgba(232,210,124,.35);background:rgba(232,210,124,.05);border-radius:10px;padding:14px 16px;font:400 13px/1.6 "JetBrains Mono";color:#d9cc95}
+.banner b{color:var(--wait);font-weight:500}
+.tabs{display:flex;gap:4px;border-bottom:1px solid var(--line);margin-top:30px;overflow-x:auto}
+.tab{background:none;border:0;color:var(--mute);font:500 13px "JetBrains Mono";letter-spacing:.06em;padding:12px 16px;cursor:pointer;border-bottom:2px solid transparent;white-space:nowrap}
+.tab.on{color:var(--ink);border-color:var(--ok)}
+.pane{display:none;padding:30px 0 70px}.pane.on{display:block;animation:fade .35s ease}
+@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.grid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:36px;align-items:start}
+.card{background:var(--card);border:1px solid var(--line2);border-radius:12px;padding:22px}
+.card+.card{margin-top:16px}
+.ch{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:14px}
+.ch h3{font:500 18px "Schibsted Grotesk"}.n{font:500 11px "JetBrains Mono";color:var(--dim);letter-spacing:.14em}
+label{display:block;font:500 11.5px "JetBrains Mono";letter-spacing:.1em;color:var(--mute);margin:14px 0 6px;text-transform:uppercase}
+input,select{width:100%;background:#050505;border:1px solid var(--line2);color:var(--ink);border-radius:8px;padding:11px 12px;font:400 14px "JetBrains Mono";outline:none}
+input:focus{border-color:var(--ok)}input.bad{border-color:var(--no)}
+.row3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.hint{font:400 12px/1.55 "JetBrains Mono";color:var(--dim);margin-top:6px}
+.seg{display:flex;gap:6px;flex-wrap:wrap}
+.seg button{background:none;border:1px solid var(--line2);color:var(--mute);border-radius:999px;padding:7px 13px;font:500 12px "JetBrains Mono";cursor:pointer}.seg button.on{color:var(--bg);background:var(--ink);border-color:var(--ink)}
+.keybox{margin-top:12px;border:1px dashed rgba(232,210,124,.45);border-radius:10px;padding:14px;background:rgba(232,210,124,.04)}
+.keybox code{display:block;word-break:break-all;font:400 12.5px "JetBrains Mono";color:var(--wait);margin:8px 0}
+.keybox p{font:400 12px/1.55 "JetBrains Mono";color:#c9bd8a}
+.payees{display:flex;flex-direction:column;gap:8px}
+.prow{display:grid;grid-template-columns:minmax(0,.7fr) minmax(0,1.3fr) auto;gap:8px}
+.x{background:none;border:1px solid var(--line2);color:var(--mute);border-radius:8px;width:40px;cursor:pointer;font:500 16px "JetBrains Mono"}
+.steps{display:flex;flex-direction:column;gap:10px;margin-top:6px}
+.step{display:flex;justify-content:space-between;align-items:center;gap:14px;border:1px solid var(--line);border-radius:10px;padding:13px 14px}
+.step .t{font:500 14px "Schibsted Grotesk"}.step .s{font:400 12px "JetBrains Mono";color:var(--dim)}
+.step.done{border-color:rgba(167,232,184,.35)}.step.done .s{color:var(--ok)}
+/* receipt */
+.side{position:sticky;top:88px}
+.rcpt{background:#f2f0eb;color:#141414;border-radius:4px;padding:24px 24px 20px;position:relative}
+.rcpt:before,.rcpt:after{content:"";position:absolute;left:14px;right:14px;height:10px;background:radial-gradient(circle at 5px 5px,var(--bg) 4.5px,transparent 5px) 0 0/18px 10px repeat-x}.rcpt:before{top:-5px}.rcpt:after{bottom:-5px}
+.rh{display:flex;justify-content:space-between;font:500 11px "JetBrains Mono";letter-spacing:.18em;color:#6b6b6b}
+.rt{font:500 26px "Schibsted Grotesk";margin:12px 0 10px}
+.rr{display:flex;justify-content:space-between;gap:14px;padding:9px 0;border-top:1px dashed rgba(0,0,0,.16);font:400 13px "JetBrains Mono";color:#5a5a5a}.rr b{color:#141414;font-weight:500;text-align:right;word-break:break-all}
+.rr b.flash{animation:flash .5s}
+@keyframes flash{from{background:#a7e8b8}to{background:transparent}}
+.stamp{display:inline-block;margin-top:14px;border:2px solid #1f7a45;color:#1f7a45;font:600 12px "JetBrains Mono";letter-spacing:.16em;padding:5px 10px;border-radius:4px;transform:rotate(-4deg)}
+.stamp.bad{border-color:#b4532a;color:#b4532a}
+.rnote{font:400 11.5px/1.55 "JetBrains Mono";color:#6b6b6b;margin-top:12px}
+.facts{margin-top:16px;display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.fact{border:1px solid var(--line);border-radius:10px;padding:12px}.fact .v{font:500 18px "JetBrains Mono"}.fact .l2{font:400 11px "JetBrains Mono";color:var(--dim);letter-spacing:.1em}
+/* pouches */
+.plist{display:flex;flex-direction:column;gap:16px}
+.pouch{background:var(--card);border:1px solid var(--line2);border-radius:12px;padding:20px}
+.ph{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:center}
+.ph h3{font:500 20px "Schibsted Grotesk"}
+.tag{font:500 11px "JetBrains Mono";letter-spacing:.12em;border-radius:999px;padding:3px 9px;border:1px solid var(--line2);color:var(--mute)}
+.tag.ok{color:var(--ok);border-color:rgba(167,232,184,.35)}.tag.no{color:var(--no);border-color:rgba(233,161,124,.4)}.tag.wt{color:var(--wait);border-color:rgba(232,210,124,.4)}
+.bar{height:6px;background:#141414;border-radius:6px;overflow:hidden;margin:14px 0 6px}.bar i{display:block;height:100%;background:var(--ok);transition:width .8s ease}
+.kv{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:12px}
+.kv div{font:400 12px "JetBrains Mono";color:var(--dim)}.kv b{display:block;color:var(--ink);font-weight:500;font-size:14px;word-break:break-all}
+.acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}
+.sub{margin-top:16px;border-top:1px dashed var(--line);padding-top:14px}
+.sub h4{font:500 11.5px "JetBrains Mono";letter-spacing:.14em;color:var(--mute);margin-bottom:8px}
+.line{display:flex;justify-content:space-between;gap:10px;align-items:center;font:400 13px "JetBrains Mono";color:var(--mute);padding:7px 0;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.line b{color:var(--ink);font-weight:500}
+.empty{border:1px dashed var(--line2);border-radius:12px;padding:30px;text-align:center;color:var(--mute);font:400 14px "JetBrains Mono"}
+pre{background:#050505;border:1px solid var(--line2);border-radius:10px;padding:16px;overflow:auto;font:400 12.5px/1.6 "JetBrains Mono";color:#d8d8d8}
+pre .c{color:var(--dim)}pre .s{color:var(--ok)}
+.agentgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:26px}
+.agentgrid p{color:var(--mute)}
+/* toast log */
+#log{position:fixed;right:18px;bottom:18px;z-index:30;display:flex;flex-direction:column;gap:8px;max-width:min(420px,calc(100vw - 36px))}
+.toast{background:#0d0d0d;border:1px solid var(--line2);border-left:3px solid var(--mute);border-radius:8px;padding:11px 13px;font:400 12.5px/1.5 "JetBrains Mono";color:#ddd;animation:fade .3s ease}
+.toast.ok{border-left-color:var(--ok)}.toast.no{border-left-color:var(--no)}.toast.wt{border-left-color:var(--wait)}
+.toast a{color:var(--ok)}
+footer{border-top:1px solid var(--line);padding:24px 0;font:400 12px "JetBrains Mono";color:var(--dim)}
+footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+@media (max-width:900px){.grid,.agentgrid{grid-template-columns:1fr}.side{position:static}.kv{grid-template-columns:1fr 1fr}nav a.l{display:none}}
+@media (max-width:520px){.step{flex-wrap:wrap}.step>div:first-child{flex:1 1 100%}.row3{grid-template-columns:1fr}.prow{grid-template-columns:1fr auto}.prow input:first-child{grid-column:1/3}.net span.lbl{display:none}nav .wrap{gap:10px}.logo{font-size:22px}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<nav><div class="wrap">
+ <a class="logo" href="./"><svg viewBox="0 0 24 24" fill="none" stroke="#f2f0eb" stroke-width="1.6"><circle cx="12" cy="12" r="9"/><path d="M12 3v18M3 12h4m10 0h4"/><circle cx="12" cy="12" r="3.2" fill="#f2f0eb"/></svg>Harness</a>
+ <a class="l" href="./#how">How it works</a><a class="l" href="./#safety">Safety</a><a class="l" href="./#faq">FAQ</a>
+ <span class="net"><i class="dot" id="netdot"></i><span class="lbl" id="netlbl">Robinhood Chain</span></span>
+ <button class="btn" id="connect">Connect wallet</button>
+</div></nav>
+
+<main class="wrap">
+ <section class="top">
+  <span class="k">HARNESS APP</span>
+  <h1>Give your agent a pouch, <i>not your wallet.</i></h1>
+  <p class="lede">Set a daily budget, a cap per payment, the payees it may pay and the line above which it has to ask you. Your USDG stays in your wallet until a payment passes every rule.</p>
+  <div class="banner" id="banner" hidden></div>
+  <div class="tabs" role="tablist">
+   <button class="tab on" data-p="new">01 · Open a pouch</button>
+   <button class="tab" data-p="mine">02 · My pouches</button>
+   <button class="tab" data-p="agent">03 · For your agent</button>
+  </div>
+ </section>
+
+ <!-- NEW POUCH -->
+ <section class="pane on" id="p-new">
+  <div class="grid">
+   <div>
+    <div class="card">
+     <div class="ch"><h3>The agent key</h3><span class="n">STEP A</span></div>
+     <div class="seg" id="keymode"><button class="on" data-m="gen">Make one here</button><button data-m="paste">I have an address</button></div>
+     <div id="k-gen">
+      <p class="hint">A fresh key is made in this tab. It is not saved or sent anywhere. Copy it into your agent before you leave the page.</p>
+      <div style="margin-top:12px"><button class="btn ghost sm" id="genkey">Make a new key</button></div>
+      <div class="keybox" id="keybox" hidden>
+       <p>AGENT ADDRESS</p><code id="kaddr"></code>
+       <p>PRIVATE KEY · give this to your agent only</p><code id="kpriv"></code>
+       <div class="acts" style="margin-top:6px"><button class="btn ghost sm" id="copykey">Copy key</button><button class="btn ghost sm" id="savekey">Save as .txt</button></div>
+       <p style="margin-top:10px">This key can only spend inside the pouch rules. If it leaks, pause the pouch or revoke the key in one click.</p>
+      </div>
+     </div>
+     <div id="k-paste" hidden>
+      <label for="agentin">Agent address</label><input id="agentin" placeholder="0x…" spellcheck="false" autocomplete="off">
+     </div>
+    </div>
+
+    <div class="card">
+     <div class="ch"><h3>The rules</h3><span class="n">STEP B · USDG</span></div>
+     <div class="row3">
+      <div><label for="daily">Per day</label><input id="daily" inputmode="decimal" value="20"></div>
+      <div><label for="per">Per payment</label><input id="per" inputmode="decimal" value="5"></div>
+      <div><label for="ask">Ask me above</label><input id="ask" inputmode="decimal" value="4"></div>
+     </div>
+     <p class="hint" id="rulehint">Days reset at 00:00 UTC. Payments above the ask line wait in your queue until you approve them.</p>
+    </div>
+
+    <div class="card">
+     <div class="ch"><h3>Who it may pay</h3><span class="n">STEP C</span></div>
+     <div class="payees" id="payees"></div>
+     <div style="margin-top:10px"><button class="btn ghost sm" id="addpayee">+ Add payee</button></div>
+     <p class="hint">Any address not on this list is refused by the contract. You can add or remove payees later.</p>
+    </div>
+
+    <div class="card">
+     <div class="ch"><h3>Open it</h3><span class="n">STEP D</span></div>
+     <div class="steps">
+      <div class="step" id="st-allow"><div><div class="t">Approve exactly <span id="allowamt">20</span> USDG</div><div class="s" id="allows">Your current approval: —</div></div><button class="btn sm" id="doallow" disabled>Approve</button></div>
+      <div class="step" id="st-open"><div><div class="t">Open the pouch</div><div class="s" id="opens">Checked first with a simulation, then you sign.</div></div><button class="btn sm" id="doopen" disabled>Open</button></div>
+      <div class="step" id="st-gas"><div><div class="t">Send the agent gas</div><div class="s">The agent key pays its own gas in ETH.</div></div><div style="display:flex;gap:6px;align-items:center"><input id="gasamt" value="0.0005" style="width:96px;padding:7px 9px;font-size:12.5px" inputmode="decimal"><button class="btn ghost sm" id="dogas" disabled>Send</button></div></div>
+     </div>
+     <p class="hint">The approval is the most the contract can ever pull from your wallet. It goes down with every payment. Set it again tomorrow, or approve more days at once if you want.</p>
+    </div>
+   </div>
+
+   <aside class="side">
+    <div class="rcpt" id="prev">
+     <div class="rh"><span>POUCH · PREVIEW</span><span id="pvday">UTC</span></div>
+     <div class="rt" id="pvtitle">20 USDG a day</div>
+     <div class="rr"><span>agent</span><b id="pvagent">not set</b></div>
+     <div class="rr"><span>per payment</span><b id="pvper">5 USDG</b></div>
+     <div class="rr"><span>asks you above</span><b id="pvask">4 USDG</b></div>
+     <div class="rr"><span>payees</span><b id="pvpay">0</b></div>
+     <div class="rr"><span>hard cap</span><b id="pvcap">100 USDG / day</b></div>
+     <span class="stamp" id="pvstamp">RULES OK</span>
+     <p class="rnote">The agent cannot change these rules, add payees or approve its own requests. Only your wallet can.</p>
+    </div>
+    <div class="facts">
+     <div class="fact"><div class="v" id="fbal">—</div><div class="l2">YOUR USDG</div></div>
+     <div class="fact"><div class="v" id="feth">—</div><div class="l2">YOUR ETH</div></div>
+    </div>
+   </aside>
+  </div>
+ </section>
+
+ <!-- MY POUCHES -->
+ <section class="pane" id="p-mine">
+  <div class="ch" style="margin-bottom:18px"><span class="k" id="minehead">POUCHES OPENED BY YOUR WALLET</span><button class="btn ghost sm" id="reload">Refresh</button></div>
+  <div class="plist" id="plist"><div class="empty">Connect your wallet to see your pouches.</div></div>
+ </section>
+
+ <!-- AGENT -->
+ <section class="pane" id="p-agent">
+  <div class="agentgrid">
+   <div>
+    <span class="k">WHAT YOUR AGENT CALLS</span>
+    <h1 style="font-size:40px">Two functions. <i>That's it.</i></h1>
+    <p style="margin-top:14px"><b style="color:#fff">pay</b> sends USDG to an allowed payee when the amount is at or below your ask line. If any rule says no, the call reverts with the name of the rule, so the agent knows why.</p>
+    <p style="margin-top:12px"><b style="color:#fff">request</b> is for amounts above the line. It holds that amount of today's budget and waits for you in <i>My pouches</i>. You approve or drop it.</p>
+    <p style="margin-top:12px">Errors it can get: <span class="mono" style="font:400 13px 'JetBrains Mono';color:#ddd">NotPayee · OverPerPayment · OverDaily · AboveApprovalLine · PouchPaused · NotAgent · TransferFailed</span></p>
+    <div style="margin-top:18px" class="acts"><button class="btn ghost sm" id="dlabi">Download ABI</button></div>
+   </div>
+   <div><pre id="snippet"></pre></div>
+  </div>
+ </section>
+</main>
+
+<footer><div class="wrap"><span>Harness · agent budgets on Robinhood Chain</span><span id="cfgline">contract: not deployed yet</span></div></footer>
+<div id="log" aria-live="polite"></div>
+
+<script type="module">
+import { encodeFunctionData, decodeFunctionResult, decodeErrorResult, decodeEventLog, parseUnits, formatUnits, isAddress, getAddress, toHex, pad, generatePrivateKey, privateKeyToAccount, keccak256, toBytes } from "./viem.min.js";
+
+// ---- config. `rules` stays null until HarnessRules is deployed and verified on Sourcify. ----
+const CFG = {
+  chainId: 4663,
+  rpc: "https://rpc.mainnet.chain.robinhood.com",
+  explorer: "https://robinhoodchain.blockscout.com",
+  usdg: "0x5fc5360d0400a0fd4f2af552add042d716f1d168",
+  rules: null,
+  fromBlock: 0,
+};
+const ABI = [{"inputs":[{"internalType":"contract IERC20","name":"token_","type":"address"},{"internalType":"uint96","name":"maxDaily_","type":"uint96"}],"stateMutability":"nonpayable","type":"constructor"},{"inputs":[],"name":"AboveApprovalLine","type":"error"},{"inputs":[],"name":"BadRules","type":"error"},{"inputs":[],"name":"NotAgent","type":"error"},{"inputs":[],"name":"NotOpen","type":"error"},{"inputs":[],"name":"NotOwner","type":"error"},{"inputs":[],"name":"NotPayee","type":"error"},{"inputs":[],"name":"OverDaily","type":"error"},{"inputs":[],"name":"OverPerPayment","type":"error"},{"inputs":[],"name":"PouchPaused","type":"error"},{"inputs":[],"name":"TransferFailed","type":"error"},{"inputs":[],"name":"ZeroAmount","type":"error"},{"anonymous":false,"inputs":[{"indexed":true,"internalType":"uint256","name":"pouchId","type":"uint256"},{"indexed":true,"internalType":"address","name":"agent","type":"address"}],"name":"AgentSet","type":"event"},{"anonymous":false,"inputs":[{"indexed":true,"internalType":"uint256","name":"pouchId","type":"uint256"},{"indexed":true,"internalType":"uint256","name":"requestId","type":"uint256"}],"name":"Dropped","type":"event"},{"anonymous":false,"inputs":[{"indexed":true,"internalType":"uint256","name":"pouchId","type":"uint256"},{"indexed":true,"internalType":"address","name":"owner","type":"address"},{"indexed":true,"internalType":"address","name":"agent","type":"address"}],"name":"Opened","type":"event"},{"anonymous":false,"inputs":[{"indexed":true,"internalType":"uint256","name":"pouchId","type":"uint256"},{"indexed":true,"internalType":"address","name":"to","type":"address"},{"indexed":false,"internalType":"uint256","name":"amount","type":"uint256"},{"indexed":false,"internalType":"uint256","name":"requestId","type":"uint256"},{"indexed":false,"internalType":"bytes32","name":"memo","type":"bytes32"}],"name":"Paid","type":"event"},{"anonymous":false,"inputs":[{"indexed":true,"internalType":"uint256","name":"pouchId","type":"uint256"},{"indexed":false,"internalType":"bool","name":"paused","type":"bool"}],"name":"Paused","type":"event"},{"anonymous":false,"inputs":[{"indexed":true,"internalType":"uint256","name":"pouchId","type":"uint256"},{"indexed":true,"internalType":"address","name":"payee","type":"address"},{"indexed":false,"internalType":"bool","name":"allowed","type":"bool"}],"name":"PayeeSet","type":"event"},{"anonymous":false,"inputs":[{"indexed":true,"internalType":"uint256","name":"pouchId","type":"uint256"},{"indexed":true,"internalType":"uint256","name":"requestId","type":"uint256"},{"indexed":true,"internalType":"address","name":"to","type":"address"},{"indexed":false,"internalType":"uint256","name":"amount","type":"uint256"},{"indexed":false,"internalType":"bytes32","name":"memo","type":"bytes32"}],"name":"Requested","type":"event"},{"anonymous":false,"inputs":[{"indexed":true,"internalType":"uint256","name":"pouchId","type":"uint256"},{"indexed":false,"internalType":"uint96","name":"daily","type":"uint96"},{"indexed":false,"internalType":"uint96","name":"perPay","type":"uint96"},{"indexed":false,"internalType":"uint96","name":"askAbove","type":"uint96"}],"name":"RulesSet","type":"event"},{"inputs":[{"internalType":"uint256","name":"requestId","type":"uint256"}],"name":"approve","outputs":[],"stateMutability":"nonpayable","type":"function"},{"inputs":[{"internalType":"uint256","name":"requestId","type":"uint256"}],"name":"drop","outputs":[],"stateMutability":"nonpayable","type":"function"},{"inputs":[{"internalType":"uint256","name":"","type":"uint256"},{"internalType":"address","name":"","type":"address"}],"name":"isPayee","outputs":[{"internalType":"bool","name":"","type":"bool"}],"stateMutability":"view","type":"function"},{"inputs":[],"name":"maxDaily","outputs":[{"internalType":"uint96","name":"","type":"uint96"}],"stateMutability":"view","type":"function"},{"inputs":[{"internalType":"address","name":"agent","type":"address"},{"internalType":"uint96","name":"daily","type":"uint96"},{"internalType":"uint96","name":"perPay","type":"uint96"},{"internalType":"uint96","name":"askAbove","type":"uint96"},{"internalType":"address[]","name":"payees","type":"address[]"}],"name":"open","outputs":[{"internalType":"uint256","name":"id","type":"uint256"}],"stateMutability":"nonpayable","type":"function"},{"inputs":[{"internalType":"uint256","name":"id","type":"uint256"},{"internalType":"address","name":"to","type":"address"},{"internalType":"uint96","name":"amount","type":"uint96"},{"internalType":"bytes32","name":"memo","type":"bytes32"}],"name":"pay","outputs":[],"stateMutability":"nonpayable","type":"function"},{"inputs":[{"internalType":"uint256","name":"id","type":"uint256"}],"name":"pouch","outputs":[{"components":[{"internalType":"address","name":"owner","type":"address"},{"internalType":"address","name":"agent","type":"address"},{"internalType":"uint96","name":"daily","type":"uint96"},{"internalType":"uint96","name":"perPay","type":"uint96"},{"internalType":"uint96","name":"askAbove","type":"uint96"},{"internalType":"uint96","name":"spentToday","type":"uint96"},{"internalType":"uint32","name":"day","type":"uint32"},{"internalType":"bool","name":"paused","type":"bool"}],"internalType":"struct HarnessRules.Pouch","name":"p","type":"tuple"},{"internalType":"uint96","name":"leftToday","type":"uint96"}],"stateMutability":"view","type":"function"},{"inputs":[],"name":"pouchCount","outputs":[{"internalType":"uint256","name":"","type":"uint256"}],"stateMutability":"view","type":"function"},{"inputs":[{"internalType":"uint256","name":"id","type":"uint256"},{"internalType":"address","name":"to","type":"address"},{"internalType":"uint96","name":"amount","type":"uint96"},{"internalType":"bytes32","name":"memo","type":"bytes32"}],"name":"request","outputs":[{"internalType":"uint256","name":"requestId","type":"uint256"}],"stateMutability":"nonpayable","type":"function"},{"inputs":[],"name":"requestCount","outputs":[{"internalType":"uint256","name":"","type":"uint256"}],"stateMutability":"view","type":"function"},{"inputs":[{"internalType":"uint256","name":"requestId","type":"uint256"}],"name":"requestOf","outputs":[{"components":[{"internalType":"uint64","name":"pouchId","type":"uint64"},{"internalType":"address","name":"to","type":"address"},{"internalType":"uint96","name":"amount","type":"uint96"},{"internalType":"uint32","name":"day","type":"uint32"},{"internalType":"bool","name":"open","type":"bool"}],"internalType":"struct HarnessRules.Request","name":"","type":"tuple"}],"stateMutability":"view","type":"function"},{"inputs":[{"internalType":"uint256","name":"id","type":"uint256"},{"internalType":"address","name":"agent","type":"address"}],"name":"setAgent","outputs":[],"stateMutability":"nonpayable","type":"function"},{"inputs":[{"internalType":"uint256","name":"id","type":"uint256"},{"internalType":"bool","name":"paused","type":"bool"}],"name":"setPaused","outputs":[],"stateMutability":"nonpayable","type":"function"},{"inputs":[{"internalType":"uint256","name":"id","type":"uint256"},{"internalType":"address","name":"payee","type":"address"},{"internalType":"bool","name":"allowed","type":"bool"}],"name":"setPayee","outputs":[],"stateMutability":"nonpayable","type":"function"},{"inputs":[{"internalType":"uint256","name":"id","type":"uint256"},{"internalType":"uint96","name":"daily","type":"uint96"},{"internalType":"uint96","name":"perPay","type":"uint96"},{"internalType":"uint96","name":"askAbove","type":"uint96"}],"name":"setRules","outputs":[],"stateMutability":"nonpayable","type":"function"},{"inputs":[],"name":"token","outputs":[{"internalType":"contract IERC20","name":"","type":"address"}],"stateMutability":"view","type":"function"}];
+const ERC = [
+  { type: "function", name: "balanceOf", stateMutability: "view", inputs: [{ name: "a", type: "address" }], outputs: [{ type: "uint256" }] },
+  { type: "function", name: "allowance", stateMutability: "view", inputs: [{ name: "o", type: "address" }, { name: "s", type: "address" }], outputs: [{ type: "uint256" }] },
+  { type: "function", name: "approve", stateMutability: "nonpayable", inputs: [{ name: "s", type: "address" }, { name: "v", type: "uint256" }], outputs: [{ type: "bool" }] },
+];
+const WHY = {
+  NotOwner: "Only the wallet that opened this pouch can do that.",
+  NotAgent: "That address is not the agent key of this pouch.",
+  PouchPaused: "The pouch is paused.",
+  NotPayee: "That payee is not on the pouch's list.",
+  ZeroAmount: "The amount is zero.",
+  OverPerPayment: "That is above the cap per payment.",
+  OverDaily: "That would go over today's budget.",
+  AboveApprovalLine: "That is above the ask line, so it has to be a request.",
+  BadRules: "These rules are not allowed: per day must be above 0 and within the hard cap, per payment within per day, and the ask line within per payment.",
+  NotOpen: "That request is already approved or dropped.",
+  TransferFailed: "USDG refused the transfer: the approval or the balance in the owner's wallet is too low.",
+};
+const $ = (id) => document.getElementById(id);
+const live = !!CFG.rules;
+const U = (s) => { try { const v = parseUnits(String(s).trim() || "0", 6); return v >= 0n ? v : null; } catch { return null; } };
+const F = (v, d = 2) => { const n = Number(formatUnits(v, 6)); return n.toLocaleString("en-US", { maximumFractionDigits: d }); };
+const esc = (t) => String(t).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const short = (a) => a ? a.slice(0, 6) + "…" + a.slice(-4) : "—";
+const store = { get(k, d) { try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : d; } catch { return d; } }, set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} } };
+
+// ---- toasts ----
+function toast(html, kind = "", ms = 7000) { const t = document.createElement("div"); t.className = "toast " + kind; t.innerHTML = html; $("log").prepend(t); if (ms) setTimeout(() => t.remove(), ms); return t; }
+
+// ---- rpc ----
+let rid = 0;
+async function rpc(method, params) {
+  for (let k = 0; k < 4; k++) {
+    const r = await fetch(CFG.rpc, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ jsonrpc: "2.0", id: ++rid, method, params }) });
+    const j = await r.json();
+    if (j.error?.code === 429 || j.error?.code === -32005) { await new Promise((s) => setTimeout(s, 1200 * (k + 1))); continue; }
+    if (j.error) { const e = new Error(j.error.message); e.data = j.error.data; throw e; }
+    return j.result;
+  }
+  throw new Error("The network is busy. Try again in a moment.");
+}
+const read = async (to, abi, fn, args = []) => decodeFunctionResult({ abi, functionName: fn, data: await rpc("eth_call", [{ to, data: encodeFunctionData({ abi, functionName: fn, args }) }, "latest"]) });
+function why(e) {
+  const d = typeof e?.data === "string" ? e.data : e?.data?.data;
+  if (d && d !== "0x") {
+    try { const n = decodeErrorResult({ abi: ABI, data: d }).errorName; return WHY[n] ? `${n}: ${WHY[n]}` : n; } catch {}
+    try { return decodeErrorResult({ abi: [{ type: "error", name: "Error", inputs: [{ type: "string" }] }], data: d }).args[0]; } catch {}
+  }
+  if (e?.code === 4001) return "You rejected it in your wallet.";
+  return (e?.shortMessage || e?.message || String(e)).slice(0, 220);
+}
+
+// ---- wallet ----
+let acct = null; const eth = window.ethereum; const CHAIN_HEX = toHex(CFG.chainId);
+async function ensureChain() {
+  const c = await eth.request({ method: "eth_chainId" });
+  if (parseInt(c, 16) === CFG.chainId) return;
+  try { await eth.request({ method: "wallet_switchEthereumChain", params: [{ chainId: CHAIN_HEX }] }); }
+  catch (e) {
+    if (e.code !== 4902 && e?.data?.originalError?.code !== 4902) throw e;
+    await eth.request({ method: "wallet_addEthereumChain", params: [{ chainId: CHAIN_HEX, chainName: "Robinhood Chain", nativeCurrency: { name: "Ether", symbol: "ETH", decimals: 18 }, rpcUrls: [CFG.rpc], blockExplorerUrls: [CFG.explorer] }] });
+  }
+}
+async function connect() {
+  if (!eth) { toast("No wallet found in this browser. Install a wallet extension, or open this page in your wallet app's browser.", "no"); return; }
+  try {
+    const [a] = await eth.request({ method: "eth_requestAccounts" });
+    await ensureChain();
+    setAcct(a);
+  } catch (e) { toast(why(e), "no"); }
+}
+function setAcct(a) {
+  acct = a ? getAddress(a) : null;
+  $("connect").textContent = acct ? short(acct) : "Connect wallet";
+  $("netdot").classList.toggle("on", !!acct);
+  refreshWallet(); validate(); if ($("p-mine").classList.contains("on")) loadMine();
+}
+if (eth) {
+  eth.on?.("accountsChanged", (a) => setAcct(a[0]));
+  eth.on?.("chainChanged", () => refreshWallet());
+  eth.request({ method: "eth_accounts" }).then((a) => a[0] && setAcct(a[0])).catch(() => {});
+}
+$("connect").onclick = connect;
+
+// prepare -> simulate -> sign. Nothing is signed if the simulation fails.
+async function send(label, to, data, value = 0n) {
+  if (!acct) { await connect(); if (!acct) return null; }
+  await ensureChain();
+  const tx = { from: acct, to, data, value: toHex(value) };
+  const t = toast(`${label} · simulating…`, "wt", 0);
+  try { await rpc("eth_call", [tx, "latest"]); }
+  catch (e) { t.className = "toast no"; t.innerHTML = `${label} · stopped before signing. ${why(e)}`; setTimeout(() => t.remove(), 9000); return null; }
+  t.innerHTML = `${label} · simulation passed. Confirm in your wallet.`;
+  let hash;
+  try { hash = await eth.request({ method: "eth_sendTransaction", params: [tx] }); }
+  catch (e) { t.className = "toast no"; t.innerHTML = `${label} · ${why(e)}`; setTimeout(() => t.remove(), 7000); return null; }
+  t.innerHTML = `${label} · sent. Waiting for the block… <a href="${CFG.explorer}/tx/${hash}" target="_blank" rel="noopener">view</a>`;
+  for (let i = 0; i < 90; i++) {
+    const r = await rpc("eth_getTransactionReceipt", [hash]).catch(() => null);
+    if (r) {
+      const ok = r.status === "0x1";
+      t.className = "toast " + (ok ? "ok" : "no");
+      t.innerHTML = `${label} · ${ok ? "done" : "failed on chain"}. <a href="${CFG.explorer}/tx/${hash}" target="_blank" rel="noopener">view tx</a>`;
+      setTimeout(() => t.remove(), 10000);
+      refreshWallet();
+      return ok ? r : null;
+    }
+    await new Promise((s) => setTimeout(s, 1500));
+  }
+  t.innerHTML = `${label} · still pending. <a href="${CFG.explorer}/tx/${hash}" target="_blank" rel="noopener">check it here</a>`;
+  return null;
+}
+
+// ---- wallet facts ----
+let bal = null, allowance = null, hardCap = parseUnits("100", 6);
+async function refreshWallet() {
+  if (!acct) { $("fbal").textContent = "—"; $("feth").textContent = "—"; $("allows").textContent = "Your current approval: —"; return; }
+  try {
+    const [b, e] = await Promise.all([read(CFG.usdg, ERC, "balanceOf", [acct]), rpc("eth_getBalance", [acct, "latest"])]);
+    bal = b; $("fbal").textContent = F(b); $("feth").textContent = (Number(BigInt(e)) / 1e18).toFixed(5);
+    if (live) { allowance = await read(CFG.usdg, ERC, "allowance", [acct, CFG.rules]); $("allows").textContent = `Your current approval: ${F(allowance)} USDG`; }
+    else $("allows").textContent = "Available once the contract is live.";
+  } catch (e) { toast("Could not read your wallet: " + why(e), "no"); }
+  validate();
+}
+
+// ---- banner + config line ----
+if (!live) {
+  $("banner").hidden = false;
+  $("banner").innerHTML = "<b>Not live yet.</b> The HarnessRules contract has not been deployed. You can connect, read your USDG and draft a pouch here, but nothing can be opened until the contract address is published on this page and verified on Sourcify.";
+} else {
+  $("cfgline").innerHTML = `contract: <a href="${CFG.explorer}/address/${CFG.rules}" target="_blank" rel="noopener">${short(CFG.rules)}</a>`;
+  read(CFG.rules, ABI, "maxDaily").then((v) => { hardCap = v; validate(); }).catch(() => {});
+}
+
+// ---- tabs ----
+document.querySelectorAll(".tab").forEach((b) => b.onclick = () => {
+  document.querySelectorAll(".tab").forEach((x) => x.classList.toggle("on", x === b));
+  document.querySelectorAll(".pane").forEach((p) => p.classList.toggle("on", p.id === "p-" + b.dataset.p));
+  if (b.dataset.p === "mine") loadMine();
+});
+
+// ---- agent key ----
+let agent = null, agentKey = null, keymode = "gen";
+document.querySelectorAll("#keymode button").forEach((b) => b.onclick = () => {
+  keymode = b.dataset.m;
+  document.querySelectorAll("#keymode button").forEach((x) => x.classList.toggle("on", x === b));
+  $("k-gen").hidden = keymode !== "gen"; $("k-paste").hidden = keymode !== "paste";
+  validate();
+});
+$("genkey").onclick = () => {
+  agentKey = generatePrivateKey(); agent = privateKeyToAccount(agentKey).address;
+  $("kaddr").textContent = agent; $("kpriv").textContent = agentKey; $("keybox").hidden = false;
+  $("genkey").textContent = "Make a different key"; validate(); snippet();
+};
+$("copykey").onclick = async () => { try { await navigator.clipboard.writeText(agentKey); toast("Key copied. Paste it into your agent's secrets, not into a chat.", "ok"); } catch { toast("Copy blocked by the browser. Select the key and copy it by hand.", "no"); } };
+$("savekey").onclick = () => {
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(new Blob([`Harness agent key\naddress: ${agent}\nprivate key: ${agentKey}\n\nGive this to your agent only. It can spend only inside the pouch rules.\n`], { type: "text/plain" }));
+  a.download = `harness-agent-${agent.slice(2, 8)}.txt`; a.click(); URL.revokeObjectURL(a.href);
+};
+$("agentin").oninput = validate;
+
+// ---- payees ----
+const labels = store.get("harness.labels", {});
+function addPayee(name = "", addr = "") {
+  const r = document.createElement("div"); r.className = "prow";
+  r.innerHTML = `<input placeholder="name (only for you)" value="${esc(name)}"><input placeholder="0x… payee address" spellcheck="false" autocomplete="off" value="${addr}"><button class="x" title="Remove">×</button>`;
+  r.querySelector(".x").onclick = () => { r.remove(); validate(); };
+  r.querySelectorAll("input").forEach((i) => i.oninput = validate);
+  $("payees").append(r);
+}
+$("addpayee").onclick = () => { addPayee(); validate(); };
+addPayee();
+function payees() {
+  const out = []; let bad = false;
+  $("payees").querySelectorAll(".prow").forEach((r) => {
+    const [n, a] = r.querySelectorAll("input"); const v = a.value.trim();
+    a.classList.toggle("bad", !!v && !isAddress(v));
+    if (!v) return; if (!isAddress(v)) { bad = true; return; }
+    const g = getAddress(v); if (!out.find((x) => x.a === g)) out.push({ n: n.value.trim(), a: g });
+  });
+  return { list: out, bad };
+}
+
+// ---- validation + live receipt ----
+let rules = null, lastPouch = null;
+function flash(id, txt) { const el = $(id); if (el.textContent !== txt) { el.textContent = txt; el.classList.remove("flash"); void el.offsetWidth; el.classList.add("flash"); } }
+function validate() {
+  const d = U($("daily").value), p = U($("per").value), k = U($("ask").value);
+  ["daily", "per", "ask"].forEach((id, i) => $(id).classList.toggle("bad", [d, p, k][i] === null));
+  if (keymode === "paste") { const v = $("agentin").value.trim(); $("agentin").classList.toggle("bad", !!v && !isAddress(v)); agent = isAddress(v) ? getAddress(v) : null; }
+  else agent = agentKey ? privateKeyToAccount(agentKey).address : null;
+  const pv = payees();
+  let err = "";
+  if (d === null || p === null || k === null) err = "Amounts must be numbers.";
+  else if (d === 0n) err = "Per day must be above 0.";
+  else if (d > hardCap) err = `Per day is above the hard cap of ${F(hardCap)} USDG.`;
+  else if (p === 0n || p > d) err = "Per payment must be above 0 and not above per day.";
+  else if (k > p) err = "The ask line cannot be above per payment.";
+  $("rulehint").textContent = err || "Days reset at 00:00 UTC. Payments above the ask line wait in your queue until you approve them.";
+  $("rulehint").style.color = err ? "var(--no)" : "";
+  flash("pvtitle", d ? `${F(d)} USDG a day` : "— USDG a day");
+  flash("pvper", p !== null ? `${F(p)} USDG` : "—");
+  flash("pvask", k !== null ? (k === 0n ? "every payment" : `${F(k)} USDG`) : "—");
+  flash("pvagent", agent ? short(agent) : "not set");
+  flash("pvpay", pv.list.length ? pv.list.map((x) => x.n || short(x.a)).join(", ") : "none yet");
+  flash("pvcap", `${F(hardCap)} USDG / day`);
+  const missing = err || (!agent ? "Set the agent key." : !pv.list.length ? "Add at least one payee." : pv.bad ? "A payee address is not valid." : "");
+  $("pvstamp").textContent = missing ? "NOT READY" : "RULES OK"; $("pvstamp").classList.toggle("bad", !!missing);
+  rules = missing ? null : { d, p, k, payees: pv.list };
+  $("allowamt").textContent = d ? F(d) : "—";
+  const canAllow = live && acct && d && !err && (allowance === null || allowance !== d);
+  $("doallow").disabled = !canAllow;
+  $("st-allow").classList.toggle("done", live && !!d && allowance !== null && allowance >= d);
+  $("doopen").disabled = !(live && acct && rules) || lastPouch !== null;
+  $("opens").textContent = lastPouch !== null ? `Pouch #${lastPouch} is open. See it in My pouches.` : !live ? "Available once the contract is live." : !acct ? "Connect your wallet first." : missing || "Checked first with a simulation, then you sign.";
+  $("dogas").disabled = !(acct && agent);
+  $("pvday").textContent = new Date().toISOString().slice(0, 10) + " UTC";
+}
+["daily", "per", "ask"].forEach((id) => $(id).oninput = validate);
+
+$("doallow").onclick = async () => {
+  const d = U($("daily").value); if (!d) return;
+  const r = await send(`Approve ${F(d)} USDG`, CFG.usdg, encodeFunctionData({ abi: ERC, functionName: "approve", args: [CFG.rules, d] }));
+  if (r) { allowance = d; validate(); }
+};
+$("doopen").onclick = async () => {
+  if (!rules) return;
+  rules.payees.forEach((x) => { if (x.n) labels[x.a] = x.n; }); store.set("harness.labels", labels);
+  const data = encodeFunctionData({ abi: ABI, functionName: "open", args: [agent, rules.d, rules.p, rules.k, rules.payees.map((x) => x.a)] });
+  const r = await send("Open pouch", CFG.rules, data);
+  if (r) {
+    const log = r.logs.find((l) => l.address.toLowerCase() === CFG.rules.toLowerCase());
+    const id = log ? BigInt(log.topics[1]) : null;
+    $("st-open").classList.add("done"); $("opens").textContent = id !== null ? `Pouch #${id} is open.` : "Pouch is open.";
+    if (id !== null) { lastPouch = id; snippet(); validate(); }
+  }
+};
+$("dogas").onclick = async () => {
+  let v; try { v = parseUnits($("gasamt").value.trim() || "0", 18); } catch { v = 0n; }
+  if (v <= 0n || v > parseUnits("0.05", 18)) { toast("Pick an amount between 0 and 0.05 ETH.", "no"); return; }
+  await send(`Send ${$("gasamt").value} ETH to the agent`, agent, "0x", v);
+};
+
+// ---- my pouches ----
+const topic = (sig) => keccak256(toBytes(sig));
+const T = { Opened: topic("Opened(uint256,address,address)"), Paid: topic("Paid(uint256,address,uint256,uint256,bytes32)"), Requested: topic("Requested(uint256,uint256,address,uint256,bytes32)") };
+async function logs(topics) {
+  const head = Number(await rpc("eth_blockNumber", [])); const out = [];
+  for (let a = CFG.fromBlock; a <= head; a += 29000) {
+    const b = Math.min(a + 28999, head);
+    out.push(...await rpc("eth_getLogs", [{ address: CFG.rules, fromBlock: toHex(a), toBlock: toHex(b), topics }]));
+  }
+  return out;
+}
+async function loadMine() {
+  const box = $("plist");
+  if (!live) { box.innerHTML = `<div class="empty">Pouches show up here once the contract is live.</div>`; return; }
+  if (!acct) { box.innerHTML = `<div class="empty">Connect your wallet to see your pouches.</div>`; return; }
+  box.innerHTML = `<div class="empty">Reading your pouches from the chain…</div>`;
+  try {
+    const opened = await logs([T.Opened, null, pad(acct.toLowerCase())]);
+    if (!opened.length) { box.innerHTML = `<div class="empty">This wallet has not opened a pouch yet.</div>`; return; }
+    const ids = opened.map((l) => BigInt(l.topics[1])).reverse();
+    box.innerHTML = "";
+    for (const id of ids) box.append(await pouchCard(id));
+  } catch (e) { box.innerHTML = `<div class="empty">Could not read pouches: ${why(e)}</div>`; }
+}
+$("reload").onclick = loadMine;
+async function pouchCard(id) {
+  const [p, left] = await read(CFG.rules, ABI, "pouch", [id]);
+  const [reqLogs, paidLogs] = await Promise.all([logs([T.Requested, pad(toHex(id))]), logs([T.Paid, pad(toHex(id))])]);
+  const open = [];
+  for (const l of reqLogs) { const ev = decodeEventLog({ abi: ABI, data: l.data, topics: l.topics }); const rq = await read(CFG.rules, ABI, "requestOf", [ev.args.requestId]); if (rq.open) open.push({ id: ev.args.requestId, to: ev.args.to, amount: ev.args.amount }); }
+  const paid = paidLogs.slice(-8).reverse().map((l) => ({ ...decodeEventLog({ abi: ABI, data: l.data, topics: l.topics }).args, tx: l.transactionHash }));
+  const spent = p.daily - left, pct = p.daily ? Number(spent * 100n / p.daily) : 0;
+  const revoked = p.agent === "0x0000000000000000000000000000000000000000";
+  const el = document.createElement("div"); el.className = "pouch";
+  const lab = (a) => esc(labels[getAddress(a)] || short(a));
+  el.innerHTML = `
+   <div class="ph"><h3>Pouch #${id}</h3><div style="display:flex;gap:6px">${p.paused ? '<span class="tag no">PAUSED</span>' : revoked ? '<span class="tag no">KEY REVOKED</span>' : '<span class="tag ok">ACTIVE</span>'}${open.length ? `<span class="tag wt">${open.length} WAITING</span>` : ""}</div></div>
+   <div class="bar"><i style="width:0"></i></div>
+   <div class="hint" style="margin:0">${F(spent)} of ${F(p.daily)} USDG used today · ${F(left)} left</div>
+   <div class="kv"><div>agent<b>${revoked ? "none" : `<a href="${CFG.explorer}/address/${p.agent}" target="_blank" rel="noopener">${short(p.agent)}</a>`}</b></div><div>per day<b>${F(p.daily)}</b></div><div>per payment<b>${F(p.perPay)}</b></div><div>asks above<b>${F(p.askAbove)}</b></div></div>
+   <div class="acts">
+    <button class="btn ghost sm" data-a="pause">${p.paused ? "Unpause" : "Pause"}</button>
+    <button class="btn warn sm" data-a="revoke" ${revoked ? "disabled" : ""}>Revoke key</button>
+    <button class="btn ghost sm" data-a="agent">New agent key</button>
+    <button class="btn ghost sm" data-a="rules">Change rules</button>
+    <button class="btn ghost sm" data-a="payee">Add / remove payee</button>
+   </div>
+   <div class="sub"><h4>WAITING FOR YOU</h4>${open.length ? open.map((r) => `<div class="line"><span>#${r.id} · <b>${F(r.amount)} USDG</b> to ${lab(r.to)}</span><span style="display:flex;gap:6px"><button class="btn sm" data-ap="${r.id}">Approve</button><button class="btn ghost sm" data-dr="${r.id}">Drop</button></span></div>`).join("") : '<div class="line">Nothing waiting.</div>'}</div>
+   <div class="sub"><h4>RECEIPTS</h4>${paid.length ? paid.map((x) => `<div class="line"><span><b>${F(x.amount)} USDG</b> to ${lab(x.to)}${x.requestId !== 2n ** 256n - 1n ? " · approved by you" : ""}</span><a href="${CFG.explorer}/tx/${x.tx}" target="_blank" rel="noopener">tx</a></div>`).join("") : '<div class="line">No payments yet.</div>'}</div>`;
+  requestAnimationFrame(() => setTimeout(() => el.querySelector(".bar i").style.width = pct + "%", 60));
+  const W = (fn, args) => encodeFunctionData({ abi: ABI, functionName: fn, args });
+  const after = (r) => r && loadMine();
+  el.querySelector('[data-a="pause"]').onclick = () => send(p.paused ? `Unpause #${id}` : `Pause #${id}`, CFG.rules, W("setPaused", [id, !p.paused])).then(after);
+  el.querySelector('[data-a="revoke"]').onclick = () => confirm("Revoke the agent key? The agent stops being able to pay right away.") && send(`Revoke key of #${id}`, CFG.rules, W("setAgent", [id, "0x0000000000000000000000000000000000000000"])).then(after);
+  el.querySelector('[data-a="agent"]').onclick = () => { const a = prompt("New agent address (0x…)"); if (!a) return; if (!isAddress(a.trim())) return toast("That is not a valid address.", "no"); send(`New key for #${id}`, CFG.rules, W("setAgent", [id, getAddress(a.trim())])).then(after); };
+  el.querySelector('[data-a="rules"]').onclick = () => {
+    const v = prompt("New rules in USDG: per day, per payment, ask above", `${formatUnits(p.daily, 6)}, ${formatUnits(p.perPay, 6)}, ${formatUnits(p.askAbove, 6)}`); if (!v) return;
+    const [d, pp, k] = v.split(",").map(U); if ([d, pp, k].some((x) => x === null || x === undefined)) return toast("Write three numbers separated by commas.", "no");
+    send(`Change rules of #${id}`, CFG.rules, W("setRules", [id, d, pp, k])).then(after);
+  };
+  el.querySelector('[data-a="payee"]').onclick = async () => {
+    const a = prompt("Payee address to add or remove (0x…)"); if (!a) return; if (!isAddress(a.trim())) return toast("That is not a valid address.", "no");
+    const g = getAddress(a.trim()); const on = await read(CFG.rules, ABI, "isPayee", [id, g]);
+    send(`${on ? "Remove" : "Add"} payee ${short(g)}`, CFG.rules, W("setPayee", [id, g, !on])).then(after);
+  };
+  el.querySelectorAll("[data-ap]").forEach((b) => b.onclick = () => send(`Approve request #${b.dataset.ap}`, CFG.rules, W("approve", [BigInt(b.dataset.ap)])).then(after));
+  el.querySelectorAll("[data-dr]").forEach((b) => b.onclick = () => send(`Drop request #${b.dataset.dr}`, CFG.rules, W("drop", [BigInt(b.dataset.dr)])).then(after));
+  return el;
+}
+
+// ---- agent snippet ----
+function snippet() {
+  const addr = CFG.rules || "HARNESS_RULES_ADDRESS";
+  const pid = lastPouch !== null ? lastPouch + "n" : "POUCH_ID";
+  $("snippet").innerHTML = `<span class="c">// your agent, with the key you made in step A</span>
+import { createWalletClient, http, parseUnits, stringToHex } from "viem";
+import { privateKeyToAccount } from "viem/accounts";
+import abi from "./harness-abi.json";
+
+const agent = privateKeyToAccount(process.env.AGENT_KEY);
+const wallet = createWalletClient({
+  account: agent,
+  chain: { id: 4663, name: "Robinhood Chain",
+    nativeCurrency: { name: "Ether", symbol: "ETH", decimals: 18 },
+    rpcUrls: { default: { http: [<span class="s">"${CFG.rpc}"</span>] } } },
+  transport: http(),
+});
+
+<span class="c">// at or below the ask line: paid now, or reverts with the rule</span>
+await wallet.writeContract({
+  address: <span class="s">"${addr}"</span>, abi, functionName: "pay",
+  args: [${pid}, payee, parseUnits("2.5", 6), stringToHex("invoice 41", { size: 32 })],
+});
+
+<span class="c">// above the ask line: waits for the owner</span>
+await wallet.writeContract({
+  address: <span class="s">"${addr}"</span>, abi, functionName: "request",
+  args: [${pid}, payee, parseUnits("12", 6), stringToHex("gpu hours", { size: 32 })],
+});`;
+}
+snippet();
+$("dlabi").onclick = () => { const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([JSON.stringify(ABI, null, 1)], { type: "application/json" })); a.download = "harness-abi.json"; a.click(); URL.revokeObjectURL(a.href); };
+
+validate();
+</script>
+</body>
+</html>
