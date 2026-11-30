@@ -117,6 +117,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 .ca button:hover,.ca a.v:hover{border-color:#fff;color:#fff}
 .ca .ok{color:#a7e8b8}
 @media (max-width:640px){.ca{border-radius:14px;padding:10px 12px}.ca code{font-size:11px}}
+.ppc{display:flex;gap:10px;align-items:flex-start;margin-top:14px;padding:12px 14px;border:1px dashed rgba(167,232,184,.35);border-radius:10px;font:400 12.5px/1.55 "JetBrains Mono";color:var(--mute);cursor:pointer}.ppc input{width:auto;margin-top:3px;accent-color:#a7e8b8}.ppc b{color:var(--ink);font-weight:500}.ppc a{color:var(--ok)}
 </style>
 </head>
 <body>
@@ -178,6 +179,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
      <div class="payees" id="payees"></div>
      <div style="margin-top:10px"><button class="btn ghost sm" id="addpayee">+ Add payee</button></div>
      <p class="hint">Any address not on this list is refused by the contract. You can add or remove payees later.</p>
+     <label class="ppc"><input type="checkbox" id="ppc"> <span><b>Pay-per-call (x402).</b> Let the agent pay APIs that charge per call. The agent keeps a small USDG float and the pouch refills it inside these rules. <a href="https://github.com/harnessagent-dev/harness/blob/main/docs/x402.md" target="_blank" rel="noopener">How it works</a></span></label>
     </div>
 
     <div class="card">
@@ -226,7 +228,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
     <p style="margin-top:14px"><b style="color:#fff">pay</b> sends USDG to an allowed payee when the amount is at or below your ask line. If any rule says no, the call reverts with the name of the rule, so the agent knows why.</p>
     <p style="margin-top:12px"><b style="color:#fff">request</b> is for amounts above the line. It holds that amount of today's budget and waits for you in <i>My pouches</i>. You approve or drop it.</p>
     <p style="margin-top:12px">Errors it can get: <span class="mono" style="font:400 13px 'JetBrains Mono';color:#ddd">NotPayee · OverPerPayment · OverDaily · AboveApprovalLine · PouchPaused · NotAgent · TransferFailed</span></p>
-    <div style="margin-top:18px" class="acts"><button class="btn ghost sm" id="dlabi">Download ABI</button></div>
+    <div style="margin-top:18px" class="acts"><button class="btn ghost sm" id="dlabi">Download ABI</button><a class="btn ghost sm" href="https://github.com/harnessagent-dev/harness/blob/main/docs/mcp.md" target="_blank" rel="noopener">Use from Claude or Cursor (MCP)</a><a class="btn ghost sm" href="https://github.com/harnessagent-dev/harness/blob/main/docs/x402.md" target="_blank" rel="noopener">Pay-per-call SDK</a></div>
    </div>
    <div><pre id="snippet"></pre></div>
   </div>
@@ -504,7 +506,8 @@ $("doallow").onclick = async () => {
 $("doopen").onclick = async () => {
   if (!rules) return;
   rules.payees.forEach((x) => { if (x.n) labels[x.a] = x.n; }); store.set("harness.labels", labels);
-  const data = encodeFunctionData({ abi: ABI, functionName: "open", args: [agent, rules.d, rules.p, rules.k, rules.payees.map((x) => x.a)] });
+  const list = rules.payees.map((x) => x.a); if ($("ppc").checked && !list.includes(getAddress(agent))) list.push(getAddress(agent));
+  const data = encodeFunctionData({ abi: ABI, functionName: "open", args: [agent, rules.d, rules.p, rules.k, list] });
   const r = await send("Open pouch", CFG.rules, data);
   if (r) {
     const log = r.logs.find((l) => l.address.toLowerCase() === CFG.rules.toLowerCase());
@@ -552,10 +555,11 @@ async function pouchCard(id) {
   const paid = paidLogs.slice(-8).reverse().map((l) => ({ ...decodeEventLog({ abi: ABI, data: l.data, topics: l.topics }).args, tx: l.transactionHash }));
   const spent = p.daily - left, pct = p.daily ? Number(spent * 100n / p.daily) : 0;
   const revoked = p.agent === "0x0000000000000000000000000000000000000000";
+  const ppcOn = !revoked && await read(CFG.rules, ABI, "isPayee", [id, p.agent]).catch(() => false);
   const el = document.createElement("div"); el.className = "pouch";
   const lab = (a) => esc(labels[getAddress(a)] || short(a));
   el.innerHTML = `
-   <div class="ph"><h3>Pouch #${id}</h3><div style="display:flex;gap:6px">${p.paused ? '<span class="tag no">PAUSED</span>' : revoked ? '<span class="tag no">KEY REVOKED</span>' : '<span class="tag ok">ACTIVE</span>'}${open.length ? `<span class="tag wt">${open.length} WAITING</span>` : ""}</div></div>
+   <div class="ph"><h3>Pouch #${id}</h3><div style="display:flex;gap:6px">${p.paused ? '<span class="tag no">PAUSED</span>' : revoked ? '<span class="tag no">KEY REVOKED</span>' : '<span class="tag ok">ACTIVE</span>'}${open.length ? `<span class="tag wt">${open.length} WAITING</span>` : ""}${ppcOn ? '<span class="tag ok">PAY-PER-CALL</span>' : ""}</div></div>
    <div class="bar"><i style="width:0"></i></div>
    <div class="hint" style="margin:0">${F(spent)} of ${F(p.daily)} USDG used today · ${F(left)} left</div>
    <div class="kv"><div>agent<b>${revoked ? "none" : `<a href="${CFG.explorer}/address/${p.agent}" target="_blank" rel="noopener">${short(p.agent)}</a>`}</b></div><div>per day<b>${F(p.daily)}</b></div><div>per payment<b>${F(p.perPay)}</b></div><div>asks above<b>${F(p.askAbove)}</b></div></div>
@@ -565,6 +569,7 @@ async function pouchCard(id) {
     <button class="btn ghost sm" data-a="agent">New agent key</button>
     <button class="btn ghost sm" data-a="rules">Change rules</button>
     <button class="btn ghost sm" data-a="payee">Add / remove payee</button>
+    <button class="btn ghost sm" data-a="ppc" ${revoked ? "disabled" : ""}>${ppcOn ? "Turn off pay-per-call" : "Turn on pay-per-call"}</button>
    </div>
    <div class="sub"><h4>WAITING FOR YOU</h4>${open.length ? open.map((r) => `<div class="line"><span>#${r.id} · <b>${F(r.amount)} USDG</b> to ${lab(r.to)}</span><span style="display:flex;gap:6px"><button class="btn sm" data-ap="${r.id}">Approve</button><button class="btn ghost sm" data-dr="${r.id}">Drop</button></span></div>`).join("") : '<div class="line">Nothing waiting.</div>'}</div>
    <div class="sub"><h4>RECEIPTS</h4>${paid.length ? paid.map((x) => `<div class="line"><span><b>${F(x.amount)} USDG</b> to ${lab(x.to)}${x.requestId !== 2n ** 256n - 1n ? " · approved by you" : ""}</span><a href="${CFG.explorer}/tx/${x.tx}" target="_blank" rel="noopener">tx</a></div>`).join("") : '<div class="line">No payments yet.</div>'}</div>`;
@@ -579,6 +584,7 @@ async function pouchCard(id) {
     const [d, pp, k] = v.split(",").map(U); if ([d, pp, k].some((x) => x === null || x === undefined)) return toast("Write three numbers separated by commas.", "no");
     send(`Change rules of #${id}`, CFG.rules, W("setRules", [id, d, pp, k])).then(after);
   };
+  el.querySelector('[data-a="ppc"]').onclick = () => (ppcOn || confirm("Turn on pay-per-call? The agent will be able to move up to one payment's worth of USDG at a time into its own float, inside this pouch's rules, and spend it on x402 APIs. Keep the limits small.")) && send(`${ppcOn ? "Turn off" : "Turn on"} pay-per-call for #${id}`, CFG.rules, W("setPayee", [id, p.agent, !ppcOn])).then(after);
   el.querySelector('[data-a="payee"]').onclick = async () => {
     const a = prompt("Payee address to add or remove (0x…)"); if (!a) return; if (!isAddress(a.trim())) return toast("That is not a valid address.", "no");
     const g = getAddress(a.trim()); const on = await read(CFG.rules, ABI, "isPayee", [id, g]);
