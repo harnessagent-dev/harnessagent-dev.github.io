@@ -217,6 +217,23 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
    </div>
    <div><pre id="snippet"></pre></div>
   </div>
+  <div class="card" id="tryagent" style="margin-top:34px">
+   <div class="ch"><h3>Try it as the agent</h3><span class="n">RUNS IN THIS TAB</span></div>
+   <p class="hint" style="margin-top:0">Load the agent key you saved in step A. It stays in this tab only: it is not stored and not sent anywhere. Every payment is simulated first, so a payment the rules refuse never gets signed.</p>
+   <div class="row3" style="margin-top:6px">
+    <div><label for="akfile">Agent key file (.txt)</label><input type="file" id="akfile" accept=".txt,text/plain" style="padding:8px"></div>
+    <div><label for="akpaste">or paste the key</label><input id="akpaste" type="password" placeholder="0x…" autocomplete="off" spellcheck="false"></div>
+    <div><label>Agent address</label><input id="akaddr" readonly placeholder="load a key" style="color:#a7e8b8"></div>
+   </div>
+   <div class="row3">
+    <div><label for="apid">Pouch #</label><input id="apid" inputmode="numeric" value="0"></div>
+    <div><label for="apamt">Amount (USDG)</label><input id="apamt" inputmode="decimal" value="0.3"></div>
+    <div><label for="apmemo">Memo</label><input id="apmemo" value="test" maxlength="31"></div>
+   </div>
+   <label for="apto">Pay to</label><input id="apto" placeholder="0x… payee address" spellcheck="false" autocomplete="off">
+   <div class="acts" style="margin-top:14px"><button class="btn sm" id="apay" disabled>Pay</button><button class="btn ghost sm" id="areq" disabled>Request</button><span class="hint" id="agas" style="margin:0;align-self:center"></span></div>
+   <p class="hint">Pay works at or below the ask line. Request is for amounts above it: it waits for the owner in My pouches. Try a payee that is not on the list, or an amount above the cap, to watch the rules say no.</p>
+  </div>
  </section>
 </main>
 
@@ -584,6 +601,38 @@ await wallet.writeContract({
 });`;
 }
 snippet();
+// ---- try it as the agent (key never leaves this tab) ----
+let ak = null;
+function setAgentKey(k) {
+  k = (k || "").trim(); const m = k.match(/0x[0-9a-fA-F]{64}/); ak = null;
+  if (m) { try { ak = privateKeyToAccount(m[0]); } catch {} }
+  $("akaddr").value = ak ? ak.address : ""; $("apay").disabled = $("areq").disabled = !ak;
+  if (ak) rpc("eth_getBalance", [ak.address, "latest"]).then((b) => $("agas").textContent = `agent gas: ${(Number(BigInt(b)) / 1e18).toFixed(6)} ETH`).catch(() => {});
+}
+$("akpaste").oninput = (e) => setAgentKey(e.target.value);
+$("akfile").onchange = async (e) => { const f = e.target.files[0]; if (!f) return; setAgentKey(await f.text()); e.target.value = ""; };
+async function agentSend(fn) {
+  if (!live) return toast("The contract is not live yet.", "no");
+  const to = $("apto").value.trim(); if (!isAddress(to)) return toast("Pay to: not a valid address.", "no");
+  const amt = U($("apamt").value); if (!amt) return toast("Amount must be above 0.", "no");
+  let id; try { id = BigInt($("apid").value.trim()); } catch { return toast("Pouch # must be a number.", "no"); }
+  const memo = pad(toHex(new TextEncoder().encode($("apmemo").value.slice(0, 31))), { size: 32, dir: "right" });
+  const data = encodeFunctionData({ abi: ABI, functionName: fn, args: [id, getAddress(to), amt, memo] });
+  const label = `${fn === "pay" ? "Agent pays" : "Agent requests"} ${F(amt)} USDG`;
+  const t = toast(`${label} · simulating…`, "wt", 0);
+  try { await rpc("eth_call", [{ from: ak.address, to: CFG.rules, data }, "latest"]); }
+  catch (e) { t.className = "toast no"; t.innerHTML = `${label} · refused by the rules, nothing signed. ${why(e)}`; setTimeout(() => t.remove(), 12000); return; }
+  try {
+    const [nonce, gp, gas] = await Promise.all([rpc("eth_getTransactionCount", [ak.address, "pending"]), rpc("eth_gasPrice", []), rpc("eth_estimateGas", [{ from: ak.address, to: CFG.rules, data }, "latest"])]);
+    const raw = await ak.signTransaction({ type: "legacy", chainId: CFG.chainId, nonce: Number(BigInt(nonce)), to: CFG.rules, data, value: 0n, gas: BigInt(gas) * 13n / 10n, gasPrice: BigInt(gp) * 12n / 10n });
+    const hash = await rpc("eth_sendRawTransaction", [raw]);
+    t.innerHTML = `${label} · sent. Waiting for the block… <a href="${CFG.explorer}/tx/${hash}" target="_blank" rel="noopener">view</a>`;
+    for (let i = 0; i < 90; i++) { const r = await rpc("eth_getTransactionReceipt", [hash]).catch(() => null); if (r) { const ok = r.status === "0x1"; t.className = "toast " + (ok ? "ok" : "no"); t.innerHTML = `${label} · ${ok ? (fn === "pay" ? "paid" : "waiting for the owner") : "failed on chain"}. <a href="${CFG.explorer}/tx/${hash}" target="_blank" rel="noopener">view tx</a>`; setTimeout(() => t.remove(), 12000); rpc("eth_getBalance", [ak.address, "latest"]).then((b) => $("agas").textContent = `agent gas: ${(Number(BigInt(b)) / 1e18).toFixed(6)} ETH`).catch(() => {}); return; } await new Promise((s) => setTimeout(s, 1500)); }
+  } catch (e) { t.className = "toast no"; t.innerHTML = `${label} · ${why(e)}`; setTimeout(() => t.remove(), 10000); }
+}
+$("apay").onclick = () => agentSend("pay");
+$("areq").onclick = () => agentSend("request");
+
 $("dlabi").onclick = () => { const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([JSON.stringify(ABI, null, 1)], { type: "application/json" })); a.download = "harness-abi.json"; a.click(); URL.revokeObjectURL(a.href); };
 
 validate();
