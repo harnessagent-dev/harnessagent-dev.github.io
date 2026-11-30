@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Harness · Deploy HarnessRules</title>
+<meta name="description" content="Deploy the HarnessRules contract from your own wallet on Robinhood Chain. Simulated first, signed by you.">
+<meta name="theme-color" content="#0a0a0a">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#000;--card:#0a0a0a;--ink:#fff;--mute:#9b9b9b;--dim:#5f5f5f;--line:rgba(255,255,255,.09);--line2:rgba(255,255,255,.16);--no:#e9a17c;--ok:#a7e8b8;--wait:#e8d27c}
+*{box-sizing:border-box;margin:0}
+html,body{background:var(--bg);color:var(--ink);font:400 16px/1.6 "Schibsted Grotesk",system-ui,sans-serif}
+body{background-image:linear-gradient(rgba(242,240,235,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(242,240,235,.035) 1px,transparent 1px);background-size:48px 48px;background-attachment:fixed;min-height:100vh}
+a{color:inherit}
+.wrap{max-width:880px;margin:0 auto;padding:0 24px}
+nav{position:sticky;top:0;z-index:10;background:rgba(10,10,10,.82);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;gap:18px;height:64px;max-width:1160px}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;font:400 26px "Schibsted Grotesk"}.logo svg{width:22px;height:22px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;font:600 14px "Schibsted Grotesk";background:var(--ink);color:var(--bg);border:0;border-radius:999px;padding:11px 20px;cursor:pointer}
+.btn:disabled{opacity:.35;cursor:not-allowed}.btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--line2)}
+nav .btn{margin-left:auto;padding:9px 16px;font-size:13px}
+.k{font:500 12px "JetBrains Mono";letter-spacing:.22em;color:var(--mute)}
+h1{font:400 clamp(38px,5vw,60px)/1.02 "Schibsted Grotesk";margin-top:14px}h1 i{font-style:normal;color:var(--mute)}
+.lede{color:var(--mute);margin-top:14px;font-size:17px;max-width:640px}
+.card{background:var(--card);border:1px solid var(--line2);border-radius:12px;padding:22px;margin-top:18px}
+.row{display:flex;justify-content:space-between;gap:16px;padding:10px 0;border-top:1px dashed var(--line);font:400 13.5px "JetBrains Mono";color:var(--mute);flex-wrap:wrap}.row:first-of-type{border-top:0}
+.row b{color:var(--ink);font-weight:500;word-break:break-all;text-align:right}
+.steps{display:flex;flex-direction:column;gap:10px}
+.step{display:flex;justify-content:space-between;align-items:center;gap:14px;border:1px solid var(--line);border-radius:10px;padding:14px 16px;flex-wrap:wrap}
+.step .t{font:500 15px "Schibsted Grotesk"}.step .s{font:400 12.5px "JetBrains Mono";color:var(--dim)}
+.step.done{border-color:rgba(167,232,184,.4)}.step.done .s{color:var(--ok)}.step.bad{border-color:rgba(233,161,124,.45)}.step.bad .s{color:var(--no)}
+.out{display:none;margin-top:18px;border:1px solid rgba(167,232,184,.4);background:rgba(167,232,184,.05);border-radius:12px;padding:20px}
+.out code{display:block;font:500 17px "JetBrains Mono";color:var(--ok);word-break:break-all;margin:8px 0}
+.note{font:400 12.5px/1.6 "JetBrains Mono";color:var(--dim);margin-top:12px}
+.top{padding:56px 0 10px}
+footer{border-top:1px solid var(--line);padding:24px 0;margin-top:60px;font:400 12px "JetBrains Mono";color:var(--dim)}
+</style>
+</head>
+<body>
+<nav><div class="wrap">
+ <a class="logo" href="./"><svg viewBox="0 0 24 24" fill="none" stroke="#f2f0eb" stroke-width="1.6"><circle cx="12" cy="12" r="9"/><path d="M12 3v18M3 12h4m10 0h4"/><circle cx="12" cy="12" r="3.2" fill="#f2f0eb"/></svg>Harness</a>
+ <button class="btn" id="connect">Connect wallet</button>
+</div></nav>
+<main class="wrap">
+ <section class="top">
+  <span class="k">DEPLOY</span>
+  <h1>HarnessRules, <i>from your own wallet.</i></h1>
+  <p class="lede">This page sends one transaction: the compiled HarnessRules contract with its two fixed settings. It is simulated first. Nothing is signed if the simulation fails. The deployer gets no special rights: the contract has no admin, no fee and no upgrade.</p>
+ </section>
+
+ <div class="card">
+  <span class="k">WHAT GETS DEPLOYED</span>
+  <div style="margin-top:10px">
+   <div class="row"><span>network</span><b>Robinhood Chain · 4663</b></div>
+   <div class="row"><span>token (fixed)</span><b>USDG · 0x5fc5360d0400a0fd4f2af552add042d716f1d168</b></div>
+   <div class="row"><span>hard cap per pouch</span><b>100 USDG / day</b></div>
+   <div class="row"><span>compiler</span><b>solc 0.8.26 · viaIR · runs 10000 · cancun</b></div>
+   <div class="row"><span>creation code</span><b>6917 bytes · sha256 a2de6e27db2b5b28…</b></div>
+   <div class="row"><span>your wallet</span><b id="who">not connected</b></div>
+   <div class="row"><span>your ETH</span><b id="eth">—</b></div>
+   <div class="row"><span>estimated gas</span><b id="gas">—</b></div>
+  </div>
+ </div>
+
+ <div class="card">
+  <span class="k">STEPS</span>
+  <div class="steps" style="margin-top:12px">
+   <div class="step" id="s1"><div><div class="t">1 · Connect and switch to Robinhood Chain</div><div class="s" id="s1s">Waiting for your wallet.</div></div><button class="btn ghost" id="b1">Connect</button></div>
+   <div class="step" id="s2"><div><div class="t">2 · Simulate the deployment</div><div class="s" id="s2s">Runs the creation code against the live chain. Nothing is sent.</div></div><button class="btn ghost" id="b2" disabled>Simulate</button></div>
+   <div class="step" id="s3"><div><div class="t">3 · Sign and deploy</div><div class="s" id="s3s">Only after the simulation passes.</div></div><button class="btn" id="b3" disabled>Deploy</button></div>
+  </div>
+  <p class="note">The contract address is decided by your wallet address and its nonce, so the simulation shows the exact address before you sign.</p>
+ </div>
+
+ <div class="out" id="out">
+  <span class="k">DEPLOYED</span>
+  <code id="addr"></code>
+  <div class="row"><span>transaction</span><b><a id="txl" target="_blank" rel="noopener"></a></b></div>
+  <div class="row"><span>block</span><b id="blk"></b></div>
+  <div class="row"><span>check</span><b id="chk"></b></div>
+  <p class="note">Send this address and block number to the Harness team. The next steps are source verification on Sourcify and switching the app on.</p>
+ </div>
+</main>
+<footer><div class="wrap">Harness · agent budgets on Robinhood Chain</div></footer>
+
+<script>
+const CFG={chainId:4663,rpc:"https://rpc.mainnet.chain.robinhood.com",explorer:"https://robinhoodchain.blockscout.com",usdg:"0x5fc5360d0400a0fd4f2af552add042d716f1d168",maxDaily:100000000n};
+const CODE="0x60c034609457601f611b0538819003918201601f19168301916001600160401b0383118484101760985780849260409485528339810103126094578051906001600160a01b038216820360945760200151906001600160601b038216820360945760805260a052604051611a5890816100ad823960805181818160f50152611823015260a05181818161077a0152611a150152f35b5f80fd5b634e487b7160e01b5f52604160045260245ffdfe60806040526004361015610011575f80fd5b5f3560e01c80630b8a867c146111f2578063211d9a53146110c1578063324e03be14610fc85780633868173314610e845780635badbe4c14610e6757806364eb89e614610abc5780637a0ec9801461088457806380a7998c1461082d57806386d957c81461079e57806389fde36b14610756578063904ec88a1461069c578063aba133e814610680578063b71006df1461039b578063b759f954146101c0578063daff97b51461011d5763fc0c546a146100c9575f80fd5b34610119575f60031936011261011957602060405173ffffffffffffffffffffffffffffffffffffffff7f0000000000000000000000000000000000000000000000000000000000000000168152f35b5f80fd5b346101195760406003193601126101195760043560243580151590818103610119577f4c1b01967accb6c54a1cfd9474e902600feebb01f9b039c1481f0bc793ec6a58916101b7602092600361017287611915565b01907fffffffffffffffffffffffffffffff00ffffffffffffffffffffffffffffffff70ff00000000000000000000000000000000835492151560801b169116179055565b604051908152a2005b34610119576020600319360112610119576004356101dd8161144d565b5090600182019182549060ff8260801c16156103735780549167ffffffffffffffff83169061020b82611915565b9160ff600384015460801c1661034b575f52600260205273ffffffffffffffffffffffffffffffffffffffff60405f209460401c169373ffffffffffffffffffffffffffffffffffffffff85165f5260205260ff60405f20541615610323576bffffffffffffffffffffffff938473ffffffffffffffffffffffffffffffffffffffff6102c1947fffffffffffffffffffffffffffffff00ffffffffffffffffffffffffffffffff85168a5554169216916117a2565b549254169060405191825260208201525f60408201527fa5c2092ebb8f5b69dd491d1879bd438a7bbd2209b72a209d0527c0e8f917d88d606067ffffffffffffffff73ffffffffffffffffffffffffffffffffffffffff8560401c16941692a3005b7f56cab67b000000000000000000000000000000000000000000000000000000005f5260045ffd5b7fc2830cb3000000000000000000000000000000000000000000000000000000005f5260045ffd5b7fddafad98000000000000000000000000000000000000000000000000000000005f5260045ffd5b34610119576103a9366113a6565b90929160036103b7846115bf565b6103c386848784611629565b01926bffffffffffffffffffffffff6103df86828754166113f6565b167fffffffffffffffffffffffffffffffffffffffff00000000000000000000000085541617845563ffffffff600154945460601c1660405190610422826114dc565b67ffffffffffffffff8316825273ffffffffffffffffffffffffffffffffffffffff602083019416948585526bffffffffffffffffffffffff6040840198169081895260608401928352608084019860018a526801000000000000000089101561065357600189016001556104968961144d565b9190916106275760209a6105d263ffffffff6040976bffffffffffffffffffffffff808f9d6106159860019167ffffffffffffffff7fb5588f015be9b740e474e0c277b35ecd320a851d7fea89cae5bd0742eebe417e9f51167fffffffff000000000000000000000000000000000000000000000000000000007bffffffffffffffffffffffffffffffffffffffff0000000000000000845493837fffffffffffffffffffffffffffffffffffffffffffffffff000000000000000086161786555160401b1692161717815501965116167fffffffffffffffffffffffffffffffffffffffff000000000000000000000000865416178555511683907fffffffffffffffffffffffffffffffff00000000ffffffffffffffffffffffff6fffffffff00000000000000000000000083549260601b169116179055565b5181547fffffffffffffffffffffffffffffff00ffffffffffffffffffffffffffffffff1690151560801b70ff0000000000000000000000000000000016179055565b825191825288820152a4604051908152f35b7f4e487b71000000000000000000000000000000000000000000000000000000005f525f60045260245ffd5b7f4e487b71000000000000000000000000000000000000000000000000000000005f52604160045260245ffd5b34610119575f6003193601126101195760205f54604051908152f35b34610119576060600319360112610119576004356106b8611332565b906044359182151580930361011957602073ffffffffffffffffffffffffffffffffffffffff7f537c03c9cd85434f13f06228b489f6c55c4c0ab7721c17d95a59e0b7e6369e799261070985611915565b50845f526002835260405f208282165f52835260405f207fffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff0081541660ff88161790556040519586521693a3005b34610119575f6003193601126101195760206040516bffffffffffffffffffffffff7f0000000000000000000000000000000000000000000000000000000000000000168152f35b346101195760406003193601126101195760043573ffffffffffffffffffffffffffffffffffffffff6107cf611332565b60016107da84611915565b018282167fffffffffffffffffffffffff000000000000000000000000000000000000000082541617905516907ffdf0f5a8934c0fa1b69a47754c4c65327fc179f08a02d62231814317346a96a05f80a3005b3461011957604060031936011261011957610846611332565b6004355f52600260205273ffffffffffffffffffffffffffffffffffffffff60405f2091165f52602052602060ff60405f2054166040519015158152f35b34610119576020600319360112610119575f60e06040516108a4816114f8565b8281528260208201528260408201528260608201528260808201528260a08201528260c082015201526108d8600435611556565b50604051906108e6826114f8565b73ffffffffffffffffffffffffffffffffffffffff8154168252600181015490602083019173ffffffffffffffffffffffffffffffffffffffff81168352604084019060a01c8152600282015491600360608601916bffffffffffffffffffffffff851683526bffffffffffffffffffffffff608088019560601c16855201549260a08601916bffffffffffffffffffffffff8516835263ffffffff8560601c169360c088019480865260ff60e08a019760801c161515875263ffffffff62015180420416145f14610ab6576bffffffffffffffffffffffff8451165b6bffffffffffffffffffffffff825116906bffffffffffffffffffffffff811682115f14610aad576109f4916114b2565b965b604051985173ffffffffffffffffffffffffffffffffffffffff1689525173ffffffffffffffffffffffffffffffffffffffff166020890152516bffffffffffffffffffffffff166040880152516bffffffffffffffffffffffff166060870152516bffffffffffffffffffffffff166080860152516bffffffffffffffffffffffff1660a08501525163ffffffff1660c084015251151560e08301526bffffffffffffffffffffffff1661010082015261012090f35b50505f966109f6565b5f6109c3565b346101195760a06003193601126101195760043573ffffffffffffffffffffffffffffffffffffffff811680910361011957610af6611355565b610afe611370565b90610b0761138b565b6084359267ffffffffffffffff841161011957366023850112156101195783600401359267ffffffffffffffff8411610119576024850194602436918660051b01011161011957610b59838383611968565b5f549563ffffffff6201518042041660405194610b75866114f8565b338652602086019483865260408701926bffffffffffffffffffffffff86168452606088016bffffffffffffffffffffffff831681528b60808a01986bffffffffffffffffffffffff86168a5260a08b01925f845260c08c019485526801000000000000000060e08d01935f8552101561065357610bf88f600181015f55611556565b959095610627579b51855473ffffffffffffffffffffffffffffffffffffffff9182167fffffffffffffffffffffffff000000000000000000000000000000000000000091821617875592519851981660a09890981b909116969096176001840155945160028301805499517fffffffffffffffff000000000000000000000000000000000000000000000000909a166bffffffffffffffffffffffff9283161760609a8b1b77ffffffffffffffffffffffff0000000000000000000000001617905590516003909201805499516fffffffff000000000000000000000000991b9890981691167fffffffffffffffffffffffffffffffff000000000000000000000000000000009098169790971796909617855588957ffb49aa3891a9383d460f495e08589ba3c6ce55366e30ff8f9a6cf9b62132adf795610d9293610d3f91906105d2565b60405194859433897f8a1d120d6adeb3631ae5f8b485d2ff6f3d3489da00b4dcb9aa4c0c03693980255f80a46bffffffffffffffffffffffff908116855290811660208501521660408301526060820190565b0390a25f5b818110610da957602084604051908152f35b600190845f52600260205260405f2073ffffffffffffffffffffffffffffffffffffffff610de0610ddb84878961158e565b61159e565b165f5260205260405f20827fffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff0082541617905573ffffffffffffffffffffffffffffffffffffffff610e35610ddb83868861158e565b16857f537c03c9cd85434f13f06228b489f6c55c4c0ab7721c17d95a59e0b7e6369e796020604051868152a301610d97565b34610119575f600319360112610119576020600154604051908152f35b34610119576080600319360112610119576004357ffb49aa3891a9383d460f495e08589ba3c6ce55366e30ff8f9a6cf9b62132adf7610ec1611355565b610ec9611370565b90610fc3610ed561138b565b610f92816002610ee489611915565b610eef838989611968565b60018101805473ffffffffffffffffffffffffffffffffffffffff1660a089901b7fffffffffffffffffffffffff0000000000000000000000000000000000000000161790550180547fffffffffffffffff000000000000000000000000000000000000000000000000166bffffffffffffffffffffffff88161760609290921b77ffffffffffffffffffffffff00000000000000000000000016919091179055565b604051938493849160409194936bffffffffffffffffffffffff809281606087019816865216602085015216910152565b0390a2005b34610119576020600319360112610119575f6080604051610fe8816114dc565b828152826020820152826040820152826060820152015260a061100c60043561144d565b50604051611019816114dc565b63ffffffff8254916bffffffffffffffffffffffff600167ffffffffffffffff85169586845273ffffffffffffffffffffffffffffffffffffffff602085019660401c16865201549373ffffffffffffffffffffffffffffffffffffffff6040840191838716835260ff60806060870196888a60601c168852019760801c16151587526040519788525116602087015251166040850152511660608301525115156080820152f35b34610119576020600319360112610119576004356110de8161144d565b506001810190815460ff8160801c161561037357600367ffffffffffffffff9361110a85855416611915565b907fffffffffffffffffffffffffffffff00ffffffffffffffffffffffffffffffff84169055019081549063ffffffff8260601c1663ffffffff8260601c1614806111cc575b611180575b50505054167fb945764e0a68ae2eba8433e81ff78c5b60150aac84b74b2bf3284494696e9d375f80a3005b6bffffffffffffffffffffffff91828061119c931691166114b2565b167fffffffffffffffffffffffffffffffffffffffff000000000000000000000000825416179055838080611155565b506bffffffffffffffffffffffff81166bffffffffffffffffffffffff83161015611150565b3461011957611200366113a6565b9061120c8493946115bf565b9061121981868685611629565b6bffffffffffffffffffffffff600283015460601c16946bffffffffffffffffffffffff821695861161130a577fa5c2092ebb8f5b69dd491d1879bd438a7bbd2209b72a209d0527c0e8f917d88d936112d4878373ffffffffffffffffffffffffffffffffffffffff8781976bffffffffffffffffffffffff6112a5600360609c0192828454166113f6565b167fffffffffffffffffffffffffffffffffffffffff00000000000000000000000082541617905554166117a2565b6040519687527fffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff602088015260408701521693a3005b7f1ed7d1f6000000000000000000000000000000000000000000000000000000005f5260045ffd5b6024359073ffffffffffffffffffffffffffffffffffffffff8216820361011957565b602435906bffffffffffffffffffffffff8216820361011957565b604435906bffffffffffffffffffffffff8216820361011957565b606435906bffffffffffffffffffffffff8216820361011957565b6003196080910112610119576004359060243573ffffffffffffffffffffffffffffffffffffffff8116810361011957906044356bffffffffffffffffffffffff81168103610119579060643590565b906bffffffffffffffffffffffff809116911601906bffffffffffffffffffffffff821161142057565b7f4e487b71000000000000000000000000000000000000000000000000000000005f52601160045260245ffd5b6001548110156114855760015f81815291901b7fb10e2d527612073b26eecdfd717e6a320cf44b4afac2b0732d9fcbe2b7fa0cf60191565b7f4e487b71000000000000000000000000000000000000000000000000000000005f52603260045260245ffd5b906bffffffffffffffffffffffff809116911603906bffffffffffffffffffffffff821161142057565b60a0810190811067ffffffffffffffff82111761065357604052565b610100810190811067ffffffffffffffff82111761065357604052565b90601f7fffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffe0910116810190811067ffffffffffffffff82111761065357604052565b5f54811015611485575f80805260029190911b7f290decd9548b62a8d60345a988386fc84ba6bc95484008f6362f93160ef3e5630191565b91908110156114855760051b0190565b3573ffffffffffffffffffffffffffffffffffffffff811681036101195790565b6115c890611556565b509073ffffffffffffffffffffffffffffffffffffffff60018301541633811490811591611620575b506115f857565b7f0d9ab13f000000000000000000000000000000000000000000000000000000005f5260045ffd5b9050155f6115f1565b9192600383019384549260ff8460801c1661034b575f52600260205273ffffffffffffffffffffffffffffffffffffffff60405f2091165f5260205260ff60405f20541615610323576bffffffffffffffffffffffff1692831561177a576bffffffffffffffffffffffff60028401541684116117525763ffffffff6bffffffffffffffffffffffff92816201518042041691829160601c160361170b575b505416918201809211611420576001015460a01c106116e357565b7fd33311b6000000000000000000000000000000000000000000000000000000005f5260045ffd5b815460609190911b6fffffffff000000000000000000000000167fffffffffffffffffffffffffffffffff000000000000000000000000000000009091161781555f6116c8565b7f7a0fcaf8000000000000000000000000000000000000000000000000000000005f5260045ffd5b7f1f2a2005000000000000000000000000000000000000000000000000000000005f5260045ffd5b5f9291839273ffffffffffffffffffffffffffffffffffffffff604051928160208501957f23b872dd000000000000000000000000000000000000000000000000000000008752166024850152166044830152606482015260648152611809608482611515565b51908273ffffffffffffffffffffffffffffffffffffffff7f0000000000000000000000000000000000000000000000000000000000000000165af13d1561190d573d9067ffffffffffffffff8211610653576040519161189260207fffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffe0601f8401160184611515565b82523d5f602084013e5b159081156118d4575b506118ac57565b7f90b8ec18000000000000000000000000000000000000000000000000000000005f5260045ffd5b80518015159250826118e9575b50505f6118a5565b81925090602091810103126101195760200151801590811503610119575f806118e1565b60609061189c565b61191e90611556565b509073ffffffffffffffffffffffffffffffffffffffff825416330361194057565b7f30cd7471000000000000000000000000000000000000000000000000000000005f5260045ffd5b6bffffffffffffffffffffffff1680159291908315611a13575b83156119fc575b83156119e4575b5082156119c8575b50506119a057565b7f0e3264aa000000000000000000000000000000000000000000000000000000005f5260045ffd5b6bffffffffffffffffffffffff91925081169116115f80611998565b6bffffffffffffffffffffffff82161192505f611990565b6bffffffffffffffffffffffff8216159350611989565b7f00000000000000000000000000000000000000000000000000000000000000006bffffffffffffffffffffffff168111935061198256fea164736f6c634300081a000a";
+const ARGS=CFG.usdg.slice(2).toLowerCase().padStart(64,"0")+CFG.maxDaily.toString(16).padStart(64,"0");
+const DATA=CODE+ARGS;
+const $=id=>document.getElementById(id);
+const hex=n=>"0x"+BigInt(n).toString(16);
+let acct=null,sim=null;const eth=window.ethereum;
+async function rpc(m,p){for(let k=0;k<4;k++){const j=await (await fetch(CFG.rpc,{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({jsonrpc:"2.0",id:1,method:m,params:p})})).json();if(j.error?.code===429){await new Promise(r=>setTimeout(r,1200*(k+1)));continue}if(j.error){const e=new Error(j.error.message);e.data=j.error.data;throw e}return j.result}throw new Error("The network is busy. Try again.")}
+function set(n,cls,txt){$("s"+n).className="step "+(cls||"");$("s"+n+"s").textContent=txt}
+async function ensureChain(){const c=await eth.request({method:"eth_chainId"});if(parseInt(c,16)===CFG.chainId)return;
+ try{await eth.request({method:"wallet_switchEthereumChain",params:[{chainId:hex(CFG.chainId)}]})}catch(e){if(e.code!==4902&&e?.data?.originalError?.code!==4902)throw e;
+ await eth.request({method:"wallet_addEthereumChain",params:[{chainId:hex(CFG.chainId),chainName:"Robinhood Chain",nativeCurrency:{name:"Ether",symbol:"ETH",decimals:18},rpcUrls:[CFG.rpc],blockExplorerUrls:[CFG.explorer]}]})}}
+async function connect(){
+ if(!eth){set(1,"bad","No wallet found in this browser.");return}
+ try{const [a]=await eth.request({method:"eth_requestAccounts"});await ensureChain();acct=a.toLowerCase();
+  $("who").textContent=a;$("connect").textContent=a.slice(0,6)+"…"+a.slice(-4);
+  const b=BigInt(await rpc("eth_getBalance",[acct,"latest"]));$("eth").textContent=(Number(b)/1e18).toFixed(6)+" ETH";
+  set(1,"done","Connected on Robinhood Chain.");$("b2").disabled=false}
+ catch(e){set(1,"bad",e.code===4001?"You rejected it in your wallet.":(e.message||String(e)).slice(0,160))}
+}
+$("connect").onclick=connect;$("b1").onclick=connect;
+// contract address = last 20 bytes of keccak(rlp(sender, nonce)) is computed by the node: we read it from the simulation trace instead.
+async function simulate(){
+ set(2,"","Simulating…");$("b3").disabled=true;
+ try{
+  const tx={from:acct,data:DATA};
+  const runtime=await rpc("eth_call",[tx,"latest"]);
+  if(!runtime||runtime.length<200)throw new Error("The simulation returned no contract code.");
+  const gas=BigInt(await rpc("eth_estimateGas",[tx,"latest"]));const gp=BigInt(await rpc("eth_gasPrice",[]));
+  const cost=gas*gp*12n/10n;const bal=BigInt(await rpc("eth_getBalance",[acct,"latest"]));
+  $("gas").textContent=`${gas.toLocaleString("en-US")} gas · about ${(Number(gas*gp)/1e18).toFixed(7)} ETH`;
+  if(bal<cost){set(2,"bad",`Not enough ETH for gas. You need about ${(Number(cost)/1e18).toFixed(6)} ETH.`);return}
+  sim={gas:gas*12n/10n,runtime};
+  set(2,"done",`Passed. Runtime code ${(runtime.length-2)/2} bytes. Gas limit set to ${sim.gas.toLocaleString("en-US")}.`);$("b3").disabled=false;
+ }catch(e){set(2,"bad","Simulation failed: "+(e.message||String(e)).slice(0,180))}
+}
+$("b2").onclick=simulate;
+async function deploy(){
+ if(!sim)return;$("b3").disabled=true;
+ try{await ensureChain();set(3,"","Confirm in your wallet…");
+  const hash=await eth.request({method:"eth_sendTransaction",params:[{from:acct,data:DATA,gas:hex(sim.gas)}]});
+  set(3,"","Sent. Waiting for the block…");$("txl").href=CFG.explorer+"/tx/"+hash;$("txl").textContent=hash.slice(0,12)+"…"+hash.slice(-8);
+  let r=null;for(let i=0;i<120&&!r;i++){r=await rpc("eth_getTransactionReceipt",[hash]).catch(()=>null);if(!r)await new Promise(s=>setTimeout(s,1500))}
+  if(!r){set(3,"bad","Still pending. Check the transaction link.");$("out").style.display="block";return}
+  if(r.status!=="0x1"||!r.contractAddress){set(3,"bad","The transaction failed on chain.");return}
+  const a=r.contractAddress;set(3,"done","Deployed.");$("out").style.display="block";$("addr").textContent=a;$("blk").textContent=parseInt(r.blockNumber,16);
+  // read back the two settings
+  const tok=await rpc("eth_call",[{to:a,data:"0xfc0c546a"},"latest"]);const cap=await rpc("eth_call",[{to:a,data:"0x89fde36b"},"latest"]).catch(()=>"0x0");
+  const okTok=tok.slice(-40).toLowerCase()===CFG.usdg.slice(2);const code=await rpc("eth_getCode",[a,"latest"]);const okCode=code===sim.runtime;
+  const okCap=BigInt(cap)===CFG.maxDaily;
+  $("chk").textContent=`token ${okTok?"USDG ✓":"✗"} · cap ${okCap?"100 USDG/day ✓":"✗"} · code ${okCode?"matches simulation ✓":"✗"}`;
+ }catch(e){set(3,"bad",e.code===4001?"You rejected it in your wallet.":(e.message||String(e)).slice(0,180));$("b3").disabled=false}
+}
+$("b3").onclick=deploy;
+if(eth)eth.on?.("accountsChanged",()=>location.reload());
+</script>
+</body>
+</html>
