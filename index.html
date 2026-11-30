@@ -165,7 +165,8 @@ body{background-image:radial-gradient(rgba(255,255,255,.07) 1px,transparent 1px)
   <p class="lede">Harness gives an AI agent spending money with rules: a daily limit, a cap per payment, the payees it may pay, and a line above which it has to ask you. Set it up in your browser. Nothing to install.</p>
   <div class="cta"><a class="btn" href="#demo">Try the rules</a><a class="btn ghost" href="#how">How it works</a></div>
   <p class="note">Your funds stay in your own wallet. The agent can only spend what you allowed.</p>
-  <div class="ca" id="ca"><b>CONTRACT</b><code>0x177929C0f8F5a598B3900f92687E88500C887498</code><button type="button" data-copy="0x177929C0f8F5a598B3900f92687E88500C887498" aria-label="Copy contract address">copy</button><a class="v" href="https://repo.sourcify.dev/4663/0x177929C0f8F5a598B3900f92687E88500C887498" target="_blank" rel="noopener">verified ✓</a></div>
+  <div class="ca"><b>TOKEN CA</b><code>0x5ee356737851731cb7f8c752a786b47c5dc507f1</code><button type="button" data-copy="0x5ee356737851731cb7f8c752a786b47c5dc507f1" aria-label="Copy token address">copy</button><a class="v" href="https://ponsfamily.com/launchpad/0x5ee356737851731cb7f8c752a786b47c5dc507f1" target="_blank" rel="noopener">Pons</a></div><br>
+  <div class="ca" id="ca" style="margin-top:10px"><b>CONTRACT</b><code>0x177929C0f8F5a598B3900f92687E88500C887498</code><button type="button" data-copy="0x177929C0f8F5a598B3900f92687E88500C887498" aria-label="Copy contract address">copy</button><a class="v" href="https://repo.sourcify.dev/4663/0x177929C0f8F5a598B3900f92687E88500C887498" target="_blank" rel="noopener">verified ✓</a></div>
  </div>
  <div class="rcpt" id="rcpt">
   <div class="rh"><span>RECEIPT · HARNESS</span><span>CHAIN 4663</span></div>
@@ -228,15 +229,16 @@ body{background-image:radial-gradient(rgba(255,255,255,.07) 1px,transparent 1px)
 
 <section class="s" id="token"><div class="wrap">
  <div class="k">THE TOKEN</div>
- <h2>The token plan. <i>Not live yet.</i></h2>
- <p class="sub">Today Harness has no token and charges no fee: the live contract only enforces your rules. This is the plan for when a token launches. Holders would run more agents and pay no fee, and fees from everyone else would buy the token on the market and send it to the dead address. None of this exists until it is announced and shipped.</p>
+ <h2>HARNESS is live. <i>Its utility comes next.</i></h2>
+ <p class="sub">HARNESS launched on Pons on 30 Nov 2026. Today the Harness app is free and open to everyone, and the rules contract charges no fee. The tiers below are the plan for the next contract version: holders would run more agents and pay no fee, and fees from everyone else would buy HARNESS and send it to the dead address. They are not live until that contract ships.</p>
+ <div class="ca" style="margin:6px 0 26px"><b>TOKEN CA</b><code>0x5ee356737851731cb7f8c752a786b47c5dc507f1</code><button type="button" data-copy="0x5ee356737851731cb7f8c752a786b47c5dc507f1" aria-label="Copy token address">copy</button><a class="v" href="https://ponsfamily.com/launchpad/0x5ee356737851731cb7f8c752a786b47c5dc507f1" target="_blank" rel="noopener">Pons</a><a class="v" href="https://robinhoodchain.blockscout.com/token/0x5ee356737851731cb7f8c752a786b47c5dc507f1" target="_blank" rel="noopener">explorer</a></div>
  <div class="tiers">
   <div class="tier"><div class="t">PLANNED · NO TOKEN</div><div class="h">Open</div><ul><li><b>1</b> agent</li><li><b>0.50%</b> fee per payment</li><li>daily budget, payees, approval line</li></ul></div>
   <div class="tier"><div class="t">PLANNED · HOLD 100K</div><div class="h">Handler</div><ul><li><b>3</b> agents</li><li><b>0.25%</b> fee</li><li>weekly budgets</li></ul></div>
   <div class="tier hi"><div class="t">PLANNED · HOLD 1M</div><div class="h">Trainer</div><ul><li><b>10</b> agents</li><li><b>no fee</b></li><li>alerts when an agent waits for you</li></ul></div>
   <div class="tier"><div class="t">PLANNED · HOLD 10M</div><div class="h">Kennel</div><ul><li><b>unlimited</b> agents</li><li><b>no fee</b></li><li>time windows, per-payee caps, priority</li></ul></div>
  </div>
- <div class="burn"><span><b>0.50%</b>fee on non-holder payments</span><span><b>100%</b>of fees buy the token and burn it</span><span><b>planned</b>tiers read from your wallet balance</span></div>
+ <div class="burn"><span><b>0.50%</b>fee on non-holder payments</span><span><b>100%</b>of fees buy the token and burn it</span><span><b>next</b>tiers read from your wallet balance</span></div>
  <p class="note">Planned, not live. When it ships, tiers would be read from your balance each time you connect, and holding would pay nothing by itself: the token would be access, not yield.</p>
 </div></section>
 
@@ -259,7 +261,7 @@ body{background-image:radial-gradient(rgba(255,255,255,.07) 1px,transparent 1px)
  <details><summary>Where does my money sit?</summary><p>In your own wallet. You give the rules contract an approval for exactly your total budget. Each payment the agent makes inside the rules is pulled from your wallet at that moment.</p></details>
  <details><summary>What if the agent's key leaks?</summary><p>Whoever has it can only do what the agent could: pay allowed payees, inside today's budget. Revoke the key and it's useless.</p></details>
  <details><summary>Which agents work with Harness?</summary><p>Any agent that can sign a message: your own scripts, AI apps with wallet tools, or x402 clients paying for APIs on Robinhood Chain.</p></details>
- <details><summary>Is there a token?</summary><p>Not yet. Harness works today without one and charges no fee. The plan is a token for access: holders would run more agents and pay no fee, and fees from non-holders would buy the token and burn it. Holding alone would earn nothing.</p></details>
+ <details><summary>Is there a token?</summary><p>Yes: HARNESS, launched on Pons. CA <span style="word-break:break-all;font-family:JetBrains Mono">0x5ee356737851731cb7f8c752a786b47c5dc507f1</span>. The Harness app works without it today and charges no fee. Its utility comes with the next contract version: holders would run more agents and pay no fee, and fees from non-holders would buy HARNESS and burn it. Holding alone earns nothing.</p></details>
 <details><summary>Where is the contract?</summary><p>HarnessRules on Robinhood Chain: <a href="https://robinhoodchain.blockscout.com/address/0x177929C0f8F5a598B3900f92687E88500C887498" target="_blank" rel="noopener" style="word-break:break-all">0x177929C0f8F5a598B3900f92687E88500C887498</a>. Source verified on <a href="https://repo.sourcify.dev/4663/0x177929C0f8F5a598B3900f92687E88500C887498" target="_blank" rel="noopener">Sourcify</a>. It has no admin, no fee and no upgrade, and it never holds funds.</p></details>
 </div></section>
 
