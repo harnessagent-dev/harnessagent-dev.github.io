@@ -8,6 +8,7 @@ An owner opens a pouch for an agent key: a daily budget, a cap per payment, a li
 - App: https://harnessagent.tech/app.html
 
 - Deploy page: https://harnessagent.tech/deploy.html
+- Code, tests and docs: https://github.com/harnessagent-dev/harness
 
 ## Contract
 
@@ -20,3 +21,9 @@ HarnessRules on Robinhood Chain (4663): `0x177929C0f8F5a598B3900f92687E88500C887
 - No admin, no fee, no upgrade. The contract never holds funds: each payment is pulled from the owner's wallet at the moment it passes the rules.
 
 Status: early. No external audit yet. Start small.
+
+This repository is the website. The contract source, the simulation tests and the docs live in [harness](https://github.com/harnessagent-dev/harness).
+
+## License
+
+MIT
