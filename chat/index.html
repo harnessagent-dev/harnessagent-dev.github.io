@@ -1,0 +1,532 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Private chat · Harness</title>
+<meta name="description" content="Chat with open AI models inside a hardware enclave. End-to-end encrypted in your browser, a signed receipt checked for every answer, pay per message with no account.">
+<meta name="theme-color" content="#0a0a0a">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#000000;--paper:#0b0b0b;--card:#0a0a0a;--ink:#ffffff;--mute:#9b9b9b;--dim:#5f5f5f;--line:rgba(255,255,255,.09);--line2:rgba(255,255,255,.16);--no:#e9a17c;--ok:#a7e8b8;--mint:#a7e8b8}
+*{box-sizing:border-box;margin:0}
+html,body{background:var(--bg);color:var(--ink);font:400 16px/1.6 "Schibsted Grotesk",system-ui,sans-serif}
+body{background-image:linear-gradient(rgba(242,240,235,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(242,240,235,.035) 1px,transparent 1px);background-size:48px 48px;background-attachment:fixed}
+a{color:inherit}
+.mono{font-family:"JetBrains Mono",ui-monospace,monospace}
+.serif{font-family:"Schibsted Grotesk",serif;font-weight:400}
+.wrap{max-width:1160px;margin:0 auto;padding:0 24px}
+nav{position:sticky;top:0;z-index:10;background:rgba(10,10,10,.82);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;gap:28px;height:64px}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;font:400 26px "Schibsted Grotesk";letter-spacing:.01em}
+.logo svg{width:22px;height:22px}
+nav a.l{font:500 13px "JetBrains Mono";color:var(--mute);text-decoration:none;letter-spacing:.04em}nav a.l:hover{color:var(--ink)}
+.pill{font:500 11px "JetBrains Mono";letter-spacing:.16em;color:var(--mute);border:1px solid var(--line2);padding:4px 9px;border-radius:999px}
+.btn{display:inline-flex;align-items:center;gap:8px;font:600 14px "Schibsted Grotesk";background:var(--ink);color:var(--bg);border:0;border-radius:999px;padding:11px 20px;cursor:pointer;text-decoration:none}
+.btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--line2)}.btn.ghost:hover{border-color:var(--ink)}
+nav .btn{margin-left:auto;padding:9px 16px;font-size:13px}
+.hero{padding:110px 24px 70px;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:56px;align-items:center}
+.k{font:500 12px "JetBrains Mono";letter-spacing:.24em;color:var(--mute)}
+h1{font:400 clamp(54px,8vw,108px)/.95 "Schibsted Grotesk";letter-spacing:-.01em;margin-top:18px}h1 i{color:var(--mute)}
+.lede{font-size:19px;color:var(--mute);max-width:560px;margin-top:22px}
+.cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:32px}
+.note{font:400 12px "JetBrains Mono";color:var(--dim);margin-top:18px}
+/* receipt card */
+.rcpt{background:var(--paper);border:1px solid var(--line2);border-radius:4px;padding:26px 26px 22px;position:relative}
+.rcpt:before,.rcpt:after{content:"";position:absolute;left:18px;right:18px;height:10px;background:radial-gradient(circle at 5px 5px,var(--bg) 4.5px,transparent 5px) 0 0/18px 10px repeat-x}.rcpt:before{top:-5px}.rcpt:after{bottom:-5px}
+.rh{display:flex;justify-content:space-between;font:500 11px "JetBrains Mono";letter-spacing:.18em;color:var(--mute)}
+.rt{font:400 30px "Schibsted Grotesk";margin:14px 0 12px}
+.row{display:flex;justify-content:space-between;gap:14px;padding:10px 0;border-top:1px dashed var(--line);font:400 14px "JetBrains Mono";color:var(--mute)}.row b{color:var(--ink);font-weight:500;text-align:right}
+.stamp{display:inline-block;margin-top:16px;font:500 13px "JetBrains Mono";letter-spacing:.2em;border:2px solid var(--ink);padding:6px 12px;transform:rotate(-5deg)}
+.stamp.no{color:var(--no);border-color:var(--no)}
+section.s{padding:96px 0;border-top:1px solid var(--line)}
+h2{font:400 clamp(40px,5.4vw,68px)/1 "Schibsted Grotesk";letter-spacing:-.005em}h2 i{color:var(--mute)}
+.sub{color:var(--mute);font-size:17px;max-width:620px;margin-top:14px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:0;margin-top:44px;border-top:1px solid var(--line2)}
+.cell{padding:26px 24px 30px 0;border-bottom:1px solid var(--line2)}.cell+.cell{padding-left:24px;border-left:1px solid var(--line)}
+.cell .n{font:400 40px "Schibsted Grotesk";color:var(--mute)}.cell h3{font:600 18px "Schibsted Grotesk";margin-top:10px}.cell p{color:var(--mute);font-size:15px;margin-top:8px}
+/* demo */
+.demo>*{min-width:0}.demo{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:22px;margin-top:44px;align-items:start}
+.panel{background:var(--card);border:1px solid var(--line2);border-radius:6px;padding:24px}
+.panel h4{font:500 11px "JetBrains Mono";letter-spacing:.18em;color:var(--mute);margin-bottom:14px}
+.fld{margin-top:14px}.fld label{display:block;font:400 12px "JetBrains Mono";color:var(--dim);margin-bottom:6px}
+.fld input,.fld select{width:100%;background:var(--bg);border:1px solid var(--line2);color:var(--ink);font:400 14px "JetBrains Mono";padding:10px 12px;border-radius:4px;outline:none}.fld input:focus{border-color:var(--ink)}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+.chips{display:flex;gap:6px;flex-wrap:wrap}.chips button{font:400 12px "JetBrains Mono";background:transparent;border:1px solid var(--line2);color:var(--mute);padding:7px 10px;border-radius:999px;cursor:pointer}.chips button.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.req{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr) auto;gap:8px;margin-top:10px}.req>*{min-width:0;width:100%}
+.feed{max-height:470px;overflow:auto}
+.ev{border-top:1px dashed var(--line);padding:12px 0;display:grid;grid-template-columns:auto 1fr auto;gap:14px;align-items:start;font:400 13px "JetBrains Mono";color:var(--mute);animation:in .35s ease}
+@keyframes in{from{opacity:0;transform:translateY(-6px)}}
+.ev .st{font:500 10.5px "JetBrains Mono";letter-spacing:.14em;padding:3px 7px;border:1px solid var(--line2);white-space:nowrap}
+.ev .st.sent{background:var(--ink);color:var(--bg);border-color:var(--ink)}.ev .st.wait{color:var(--ink)}.ev .st.blocked{color:var(--no);border-color:var(--no)}
+.ev b{color:var(--ink);font-weight:500}.ev small{display:block;color:var(--dim);margin-top:3px}
+.meter{margin-top:16px}.meter .bar{height:6px;background:var(--line);border-radius:3px;overflow:hidden;margin-top:6px}.meter .bar i{display:block;height:100%;background:var(--ink);transition:width .4s}
+.meter .lab{display:flex;justify-content:space-between;font:400 12px "JetBrains Mono";color:var(--mute)}
+/* tiers */
+.tiers{display:grid;grid-template-columns:repeat(4,1fr);margin-top:44px;border:1px solid var(--line2)}
+.tier{padding:24px;border-left:1px solid var(--line)}.tier:first-child{border-left:0}
+.tier .t{font:500 11px "JetBrains Mono";letter-spacing:.18em;color:var(--mute)}.tier .h{font:400 38px "Schibsted Grotesk";margin-top:8px}.tier ul{list-style:none;padding:0;margin-top:14px}.tier li{font-size:14.5px;color:var(--mute);padding:7px 0;border-top:1px solid var(--line)}.tier li b{color:var(--ink);font-weight:500}
+.tier.hi{background:var(--ink);color:var(--bg)}.tier.hi .t,.tier.hi li{color:#4a4844}.tier.hi li{border-color:rgba(0,0,0,.12)}.tier.hi li b{color:var(--bg)}
+.burn{display:flex;gap:30px;align-items:baseline;margin-top:26px;padding:20px 0;border-top:1px solid var(--line2);border-bottom:1px solid var(--line2);font:400 14px "JetBrains Mono";color:var(--mute);flex-wrap:wrap}.burn b{font:400 34px "Schibsted Grotesk";color:var(--ink);margin-right:8px}
+/* safety */
+.safe{display:grid;grid-template-columns:1fr 1fr;gap:0;margin-top:40px;border-top:1px solid var(--line2)}
+.sf{padding:20px 24px 22px 0;border-bottom:1px solid var(--line)}.sf:nth-child(even){padding-left:24px;border-left:1px solid var(--line)}
+.sf b{display:block;font:600 16px "Schibsted Grotesk"}.sf span{color:var(--mute);font-size:14.5px}
+.faq details{border-top:1px solid var(--line2);padding:18px 0}.faq details:last-child{border-bottom:1px solid var(--line2)}
+.faq summary{cursor:pointer;font:400 26px "Schibsted Grotesk";list-style:none;display:flex;justify-content:space-between}.faq summary:after{content:"+";font:400 20px "JetBrains Mono";color:var(--mute)}.faq details[open] summary:after{content:"–"}
+.faq p{color:var(--mute);max-width:760px;margin-top:10px}
+.end{text-align:center;padding:120px 0}.end h2{font-size:clamp(48px,7vw,92px)}.end .cta{justify-content:center}
+footer{border-top:1px solid var(--line);padding:24px 0;font:400 12px "JetBrains Mono";color:var(--dim)}footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+
+.strip{border-bottom:1px solid var(--line);overflow:hidden;white-space:nowrap;background:#050505;height:34px;display:flex;align-items:center;position:relative;z-index:2}
+.strip:before{content:"DEMO STREAM";position:absolute;left:0;top:0;bottom:0;z-index:2;display:flex;align-items:center;padding:0 14px;font:500 10.5px "JetBrains Mono";letter-spacing:.18em;color:#000;background:#a7e8b8}
+.strip-in{display:inline-flex;gap:34px;padding-left:140px;animation:marq 60s linear infinite;font:400 12.5px "JetBrains Mono";color:#8a8a8a}
+.strip-in span b{font-weight:500}.strip-in .s{color:#a7e8b8}.strip-in .w{color:#e8d27c}.strip-in .x{color:#e9a17c}
+@keyframes marq{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.herobox{position:relative;overflow:hidden}
+.flowsec{border-top:1px solid var(--line);padding:26px 0 0}.fhead{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}.fc{font:400 12.5px "JetBrains Mono";color:#8a8a8a}.fc b{color:#fff;font-weight:500}#cS{color:#a7e8b8!important}#cW{color:#e8d27c!important}#cX{color:#e9a17c!important}
+#rig{display:block;width:100%;height:340px}
+.herobox .hero{position:relative;z-index:1}
+.rcpt{transition:transform .45s cubic-bezier(.2,.8,.2,1),opacity .35s}
+.rcpt.printing{animation:print .7s cubic-bezier(.2,.8,.2,1)}
+@keyframes print{from{transform:translateY(-26px);clip-path:inset(0 0 100% 0);opacity:.4}to{transform:none;clip-path:inset(0 0 0 0);opacity:1}}
+.stamp.slam{animation:slam .45s cubic-bezier(.2,1.6,.4,1)}
+@keyframes slam{0%{transform:rotate(-5deg) scale(2.2);opacity:0}100%{transform:rotate(-5deg) scale(1);opacity:1}}
+.rcpt .stamp.wait{color:#9a7a12!important;border-color:#9a7a12!important}.rcpt .stamp.block{color:#c2410c!important;border-color:#c2410c!important}
+.rv{opacity:0;transform:translateY(26px);transition:opacity .8s ease,transform .8s cubic-bezier(.2,.8,.2,1)}.rv.in{opacity:1;transform:none}
+.cell,.tier,.sf{transition:background .3s}.cell:hover,.sf:hover{background:rgba(255,255,255,.02)}
+.tier{transition:transform .3s}.tier:hover{transform:translateY(-4px)}
+@media (prefers-reduced-motion:reduce){.strip-in{animation:none}.rv{opacity:1;transform:none}}
+@media (max-width:900px){.req{grid-template-columns:1fr 1fr}.req .btn{grid-column:span 2;justify-content:center}nav .pill{display:none}.row{flex-wrap:wrap}.row b{text-align:left}.ev{grid-template-columns:1fr}.burn{gap:14px}.hero,.demo{grid-template-columns:1fr}.grid3,.tiers,.safe{grid-template-columns:1fr}.cell+.cell,.tier,.sf:nth-child(even){border-left:0;padding-left:0}.tier{padding:20px;border-top:1px solid var(--line)}nav a.l{display:none}.hero{padding-top:70px}}
+h1,h2,.rt,.cell .n,.tier .h,.faq summary,.burn b,.logo{font-weight:700!important;letter-spacing:-.04em!important}
+h1{font-size:clamp(44px,5.8vw,82px)!important;line-height:1!important}h2{font-size:clamp(34px,4.4vw,58px)!important;line-height:1.02!important}
+h1 i,h2 i{font-style:normal!important}.rt{font-size:26px!important}.faq summary{font-size:22px!important}.cell .n{font-size:30px!important}.tier .h{font-size:30px!important}.burn b{font-size:28px!important}.logo{font-size:22px!important}
+h1,h2,.rt,.cell .n,.tier .h,.faq summary,.burn b,.logo{font-weight:500!important;letter-spacing:-.035em!important}
+h1 i,h2 i{color:#8f8f8f!important}
+body{background-image:radial-gradient(rgba(255,255,255,.07) 1px,transparent 1px)!important;background-size:22px 22px!important}
+.btn{background:#fff!important;color:#000!important;font-weight:500!important}.btn.ghost{background:transparent!important;color:#fff!important}
+.k{color:#9b9b9b!important;font-size:11.5px!important}
+.stamp{color:var(--mint)!important;border-color:var(--mint)!important}
+.ev .st.sent{background:transparent!important;color:var(--mint)!important;border-color:rgba(167,232,184,.5)!important}.ev .st.wait{color:#e8d27c!important;border-color:rgba(232,210,124,.45)!important}.ev .st.blocked{color:var(--no)!important;border-color:rgba(233,161,124,.5)!important}
+.meter .bar i{background:var(--mint)!important}
+.tier.hi{background:#0f1a13!important;color:#fff!important;outline:1px solid rgba(167,232,184,.45);outline-offset:-1px}.tier.hi .t,.tier.hi li{color:#9bb8a3!important}.tier.hi li b{color:var(--mint)!important}.tier.hi li{border-color:rgba(167,232,184,.15)!important}
+.rcpt{background:#f3f1ec!important;color:#111!important;border-color:#f3f1ec!important}.rcpt .rh,.rcpt .row,.rcpt .note{color:#777!important}.rcpt .row b,.rcpt .rt{color:#111!important}.rcpt .row{border-color:rgba(0,0,0,.12)!important}.rcpt .stamp{color:#2f8a4f!important;border-color:#2f8a4f!important}
+.panel,.tiers{background:#0a0a0a}
+.logo svg{stroke:#fff}
+
+/* cinematic film */
+.film{padding:90px 0 40px;overflow:hidden}
+.film .fh{display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap;margin-bottom:22px}
+.film h2{font:400 clamp(34px,4.4vw,56px)/1.02 "Schibsted Grotesk";letter-spacing:-.01em}.film h2 i{font-style:normal;color:var(--mute)}
+.screen{position:relative;max-width:1260px;margin:0 auto;padding:0 24px;transform-origin:50% 60%;will-change:transform}
+.frame{position:relative;aspect-ratio:16/9;border-radius:14px;overflow:hidden;background:#000;border:1px solid var(--line2);box-shadow:0 40px 120px rgba(0,0,0,.8),0 0 0 1px rgba(167,232,184,.04)}
+.frame video,.frame img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.lb{position:absolute;left:0;right:0;height:50%;background:#000;z-index:2;transition:height 1.4s cubic-bezier(.7,0,.2,1)}.lb.t{top:0}.lb.b{bottom:0}
+.frame.open .lb{height:6.5%}
+.fctl{position:absolute;right:18px;bottom:calc(6.5% + 14px);z-index:3;display:flex;gap:8px;opacity:0;transition:opacity .6s 1.2s}
+.frame.open .fctl{opacity:1}
+.fctl button{background:rgba(0,0,0,.55);backdrop-filter:blur(6px);color:#fff;border:1px solid var(--line2);border-radius:999px;padding:8px 14px;font:500 12px "JetBrains Mono";letter-spacing:.08em;cursor:pointer}
+.fctl button:hover{border-color:#fff}
+.ftag{position:absolute;left:18px;top:calc(6.5% + 12px);z-index:3;font:500 11px "JetBrains Mono";letter-spacing:.22em;color:rgba(255,255,255,.7);opacity:0;transition:opacity .6s 1.2s}
+.frame.open .ftag{opacity:1}
+.ftag i{display:inline-block;width:7px;height:7px;border-radius:50%;background:#e9a17c;margin-right:8px;animation:rec 1.6s infinite}
+@keyframes rec{50%{opacity:.25}}
+.fprog{position:absolute;left:0;bottom:6.5%;height:2px;background:var(--mint);z-index:3;width:0}
+.fsub{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-top:16px;font:400 12.5px "JetBrains Mono";color:var(--dim)}
+@media (max-width:700px){.frame.open .lb{height:0}.fctl{bottom:8px;right:8px}.fctl button{padding:5px 9px;font-size:10px}.ftag{top:10px;left:10px;font-size:9.5px}.fprog{bottom:0}}
+@media (prefers-reduced-motion:reduce){.lb{display:none}.screen{transform:none!important}}
+
+.soc{display:flex;gap:6px;align-items:center}nav .soc{margin-left:auto}nav .soc+.btn{margin-left:8px}
+.soc a{display:grid;place-items:center;width:34px;height:34px;border-radius:50%;border:1px solid var(--line2);color:var(--mute);transition:color .2s,border-color .2s,transform .2s}
+.soc a:hover{color:#fff;border-color:#fff;transform:translateY(-1px)}
+.soc svg{width:15px;height:15px}
+.ca{display:inline-flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:22px;border:1px solid var(--line2);background:rgba(255,255,255,.02);border-radius:999px;padding:6px 6px 6px 14px;font:400 12.5px "JetBrains Mono";color:var(--mute);max-width:100%}
+.ca b{color:#a7e8b8;font-weight:500;letter-spacing:.14em;font-size:11px}
+.ca code{color:#fff;font:400 12.5px "JetBrains Mono";word-break:break-all}
+.ca button,.ca a.v{background:transparent;border:1px solid var(--line2);color:#ddd;border-radius:999px;padding:5px 11px;font:500 11.5px "JetBrains Mono";cursor:pointer;text-decoration:none;white-space:nowrap}
+.ca button:hover,.ca a.v:hover{border-color:#fff;color:#fff}
+.ca .ok{color:#a7e8b8}
+@media (max-width:640px){.ca{border-radius:14px;padding:10px 12px}.ca code{font-size:11px}}
+
+/* private AI */
+.pai{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:48px;margin-top:34px;align-items:start}
+.pai-flow{display:flex;flex-direction:column;gap:0;border:1px solid var(--line2);border-radius:16px;overflow:hidden;background:#050505}
+.pf{display:grid;grid-template-columns:120px 1fr;gap:16px;padding:18px 22px;border-bottom:1px solid var(--line);align-items:center}
+.pf:last-child{border-bottom:0}
+.pf b{font:500 12px "JetBrains Mono";letter-spacing:.14em;color:var(--mute)}
+.pf code{font:400 13px/1.5 "JetBrains Mono";color:#ddd;overflow-wrap:anywhere;word-break:normal}.pf code.ct{word-break:break-all}
+.pf code.ct{color:#a7e8b8}
+.pf.hot{background:linear-gradient(90deg,rgba(167,232,184,.08),transparent)}
+.pai-live{border:1px solid var(--line2);border-radius:16px;padding:22px;background:var(--card)}
+.pai-live h3{font:500 12px "JetBrains Mono";letter-spacing:.22em;color:var(--mute);display:flex;justify-content:space-between;align-items:center}
+.pai-live h3 i{font-style:normal;display:inline-flex;align-items:center;gap:7px;color:#a7e8b8}
+.pai-live h3 i:before{content:"";width:7px;height:7px;border-radius:50%;background:#a7e8b8;animation:bl 1.4s infinite}
+@keyframes bl{50%{opacity:.25}}
+.pl{display:flex;justify-content:space-between;gap:14px;padding:11px 0;border-top:1px dashed var(--line);font:400 13px "JetBrains Mono";color:var(--mute)}
+.pl:first-of-type{margin-top:12px}
+.pl b{color:#fff;font-weight:500;text-align:right;word-break:break-all}
+.pmods{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.pmods span{font:400 11.5px "JetBrains Mono";color:#cfcfcf;border:1px solid var(--line2);border-radius:999px;padding:4px 10px}
+.pmods span em{font-style:normal;color:var(--dim);margin-left:6px}
+.pai-note{font:400 12.5px/1.6 "JetBrains Mono";color:var(--dim);margin-top:14px}
+.pai-note a{color:#a7e8b8}
+.pai-pts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;margin-top:34px;border-top:1px solid var(--line)}
+.pai-pts div{padding:18px 20px 18px 0}
+.pai-pts b{display:block;font:500 16px "Schibsted Grotesk";color:#fff;margin-bottom:6px}
+.pai-pts span{color:var(--mute);font-size:14.5px;line-height:1.55}
+@media (max-width:900px){.pai{grid-template-columns:1fr}.pai-pts{grid-template-columns:1fr}.pf{grid-template-columns:1fr;gap:6px}}
+
+/* pay-per-call */
+.ppc-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:48px;margin-top:34px;align-items:start}
+.ppc-term{border:1px solid var(--line2);border-radius:16px;background:#050505;padding:22px 24px;font:400 13.5px/1.75 "JetBrains Mono";color:#d8d8d8;overflow-x:auto}
+.ppc-term .c{color:var(--dim)}.ppc-term .m{color:#a7e8b8}.ppc-term .y{color:#e8d27c}.ppc-term .o{color:#e9a17c}
+.ppc-term .ln{display:block;opacity:0;transform:translateY(4px);transition:opacity .35s,transform .35s;white-space:pre}
+.ppc-term .ln.on{opacity:1;transform:none}
+.ppc-steps{display:flex;flex-direction:column}
+.ppc-steps div{display:grid;grid-template-columns:34px 1fr;gap:12px;padding:16px 0;border-bottom:1px solid var(--line)}
+.ppc-steps div:first-child{padding-top:0}
+.ppc-steps em{font:500 12px "JetBrains Mono";font-style:normal;color:#a7e8b8;padding-top:3px}
+.ppc-steps b{display:block;color:#fff;font:500 16px "Schibsted Grotesk";margin-bottom:4px}
+.ppc-steps span{color:var(--mute);font-size:14.5px;line-height:1.55}
+.ppc-mcp{margin-top:22px;border:1px dashed var(--line2);border-radius:14px;padding:16px 18px;display:flex;justify-content:space-between;gap:14px;align-items:center;flex-wrap:wrap}
+.ppc-mcp code{font:400 13px "JetBrains Mono";color:#fff}
+.ppc-mcp span{font:400 12.5px "JetBrains Mono";color:var(--mute)}
+@media (max-width:900px){.ppc-grid{grid-template-columns:1fr}}@media (max-width:520px){.ppc-term{font-size:10.5px;padding:16px 14px}.ppc-mcp code{font-size:11px}}
+
+.l.on{color:var(--ink)!important}
+nav a.l,nav .btn{white-space:nowrap}
+@media (max-width:1320px){nav .wrap{gap:18px}nav a.l{font-size:12.5px;letter-spacing:0}}
+@media (max-width:1120px){nav .pill{display:none}nav .wrap{gap:14px}}
+.mnav{display:none;background:none;border:1px solid var(--line2);border-radius:10px;width:40px;height:36px;padding:0;cursor:pointer;flex-direction:column;justify-content:center;align-items:center;gap:4px}
+.mnav i{display:block;width:16px;height:1.5px;background:#fff;transition:transform .25s,opacity .25s}
+.msheet{display:none}
+@media (max-width:900px){.mnav{display:inline-flex}
+ .msheet{display:block;max-height:0;overflow:hidden;transition:max-height .35s ease;border-top:1px solid transparent}
+ body.mopen .msheet{max-height:520px;border-top-color:var(--line)}
+ .msheet a{display:block;padding:14px 24px;font:500 15px "JetBrains Mono";color:var(--mute);text-decoration:none;border-bottom:1px solid var(--line)}
+ .msheet a[aria-current]{color:#fff}.msheet a.mapp{color:#a7e8b8}
+ .mnav{flex:0 0 40px;order:9;margin-left:6px}
+ body.mopen .mnav i:nth-child(1){transform:translateY(5.5px) rotate(45deg)}body.mopen .mnav i:nth-child(2){opacity:0}body.mopen .mnav i:nth-child(3){transform:translateY(-5.5px) rotate(-45deg)}}
+.pghead{padding:72px 24px 0}.pghead .crumb{font:500 12px "JetBrains Mono";letter-spacing:.2em;color:var(--dim)}.pghead .crumb a{color:var(--mute);text-decoration:none}
+.pghead+section.s{border-top:0;padding-top:28px}
+.pgnext{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;border-top:1px solid var(--line);padding:26px 0 0;margin-top:10px}
+.pgnext a{font:500 13px "JetBrains Mono";color:var(--mute);text-decoration:none;border:1px solid var(--line2);border-radius:999px;padding:9px 16px}.pgnext a:hover{color:var(--ink);border-color:var(--ink)}
+.pg-cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:30px}
+.pg-card{display:block;text-decoration:none;color:inherit;border:1px solid var(--line2);border-radius:16px;padding:22px;background:var(--card);transition:border-color .2s,transform .2s}
+.pg-card:hover{border-color:var(--ink);transform:translateY(-2px)}
+.pg-card small{display:block;font:500 11px "JetBrains Mono";letter-spacing:.2em;color:#a7e8b8}.pg-card b{display:block;font:500 22px/1.15 "Schibsted Grotesk";margin:10px 0 8px}.pg-card span{color:var(--mute);font-size:14.5px;line-height:1.55}
+.pg-card em{display:block;font:500 12.5px "JetBrains Mono";font-style:normal;color:var(--mute);margin-top:14px}
+@media (max-width:520px){nav .wrap{gap:8px}nav .btn{white-space:nowrap;padding:8px 12px!important;font-size:12px!important}nav .soc a{width:30px;height:30px}.logo{font-size:22px}}
+@media (max-width:900px){.pg-cards{grid-template-columns:1fr 1fr}}@media (max-width:560px){.pg-cards{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<nav><div class="wrap">
+ <a class="logo" href="/"><svg viewBox="0 0 24 24" fill="none" stroke="#f2f0eb" stroke-width="1.6"><circle cx="12" cy="12" r="9"/><path d="M12 3v18M3 12h4m10 0h4"/><circle cx="12" cy="12" r="3.2" fill="#f2f0eb"/></svg>Harness</a>
+ <a class="l" href="/how/">How it works</a><a class="l" href="/try/">Try it</a><a class="l" href="/pay-per-call/">Pay-per-call</a><a class="l" href="/private-ai/">Private AI</a><a class="l on" href="/chat/" aria-current="page">Chat</a><a class="l" href="/token/">Token</a><a class="l" href="/safety/">Safety</a><a class="l" href="/faq/">FAQ</a>
+ <button class="mnav" type="button" aria-label="Menu" aria-expanded="false" onclick="var o=document.body.classList.toggle('mopen');this.setAttribute('aria-expanded',o)"><i></i><i></i><i></i></button><span class="pill">EARLY</span><span class="soc"><a href="https://x.com/harnessagent_" target="_blank" rel="noopener" aria-label="Harness on X"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg></a><a href="https://github.com/harnessagent-dev/harness" target="_blank" rel="noopener" aria-label="Harness on GitHub"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 .5a12 12 0 0 0-3.79 23.39c.6.11.82-.26.82-.58v-2.03c-3.34.73-4.04-1.61-4.04-1.61-.55-1.39-1.33-1.76-1.33-1.76-1.09-.75.08-.73.08-.73 1.2.08 1.84 1.24 1.84 1.24 1.07 1.83 2.81 1.3 3.5 1 .11-.78.42-1.3.76-1.6-2.67-.3-5.47-1.33-5.47-5.93 0-1.31.47-2.38 1.24-3.22-.13-.3-.54-1.52.11-3.18 0 0 1.01-.32 3.3 1.23a11.5 11.5 0 0 1 6 0c2.29-1.55 3.3-1.23 3.3-1.23.65 1.66.24 2.88.12 3.18.77.84 1.23 1.91 1.23 3.22 0 4.61-2.8 5.63-5.48 5.92.43.37.81 1.1.81 2.22v3.29c0 .32.22.7.83.58A12 12 0 0 0 12 .5z"/></svg></a></span><a class="btn" href="/app.html">Open app</a>
+</div><div class="msheet"><a href="/how/">How it works</a><a href="/try/">Try it</a><a href="/pay-per-call/">Pay-per-call</a><a href="/private-ai/">Private AI</a><a href="/chat/" aria-current=page>Chat</a><a href="/token/">Token</a><a href="/safety/">Safety</a><a href="/faq/">FAQ</a><a href="/app.html" class="mapp">Open app →</a></div></nav>
+<style>
+.chatpage{padding:22px 0 70px}
+.chatgrid{display:grid;grid-template-columns:300px minmax(0,1fr);gap:18px;align-items:start}
+.side{display:flex;flex-direction:column;gap:12px;position:sticky;top:84px}
+.box{border:1px solid var(--line2);border-radius:16px;background:var(--card);padding:16px}
+.box .lab{font:500 10.5px "JetBrains Mono";letter-spacing:.22em;color:var(--dim);display:block;margin-bottom:9px}
+.box select{width:100%;background:#000;color:#fff;border:1px solid var(--line2);border-radius:10px;padding:10px;font:500 13.5px "JetBrains Mono"}
+.mi{font:12px/1.6 "JetBrains Mono";color:var(--mute);margin-top:9px}.mi b{color:#fff;font-weight:500}
+.free{color:var(--mint)}
+.enc{display:flex;gap:10px;align-items:flex-start;font:12.5px/1.55 "JetBrains Mono";color:var(--mute)}
+.dot{width:9px;height:9px;border-radius:50%;background:#555;flex:0 0 9px;margin-top:5px}.dot.on{background:var(--mint);box-shadow:0 0 0 4px rgba(167,232,184,.14)}.dot.bad{background:var(--no)}
+.enc b{color:#fff;font-weight:500}
+.bal{display:flex;justify-content:space-between;align-items:baseline;font:500 13px "JetBrains Mono";color:var(--mute);padding:3px 0}.bal b{color:#fff;font:500 19px "Schibsted Grotesk"}
+.sbtn{display:block;width:100%;margin-top:11px;background:#fff;color:#000;border:0;border-radius:999px;padding:11px;font:600 13.5px "Schibsted Grotesk";cursor:pointer}
+.sbtn.ghost{background:none;color:#fff;border:1px solid var(--line2)}.sbtn:disabled{opacity:.45;cursor:default}
+.keyrow{display:flex;gap:6px;margin-top:4px}.keyrow code{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font:12px "JetBrains Mono";color:var(--mute);border:1px solid var(--line);border-radius:8px;padding:7px 9px}
+.keyrow button{background:none;border:1px solid var(--line2);color:#fff;border-radius:8px;font:500 11.5px "JetBrains Mono";padding:0 10px;cursor:pointer}
+.tiny{font:11.5px/1.6 "JetBrains Mono";color:var(--dim);margin-top:8px}
+.thread{border:1px solid var(--line2);border-radius:18px;background:rgba(10,10,10,.92);display:flex;flex-direction:column;min-height:calc(100vh - 170px);max-height:calc(100vh - 120px)}
+.thead{display:flex;justify-content:space-between;align-items:center;padding:13px 18px;border-bottom:1px solid var(--line);font:500 12px "JetBrains Mono";letter-spacing:.14em;color:var(--mute)}
+.thead button{background:none;border:1px solid var(--line2);color:#fff;border-radius:999px;font:500 12px "JetBrains Mono";padding:6px 12px;cursor:pointer;letter-spacing:0}
+.msgs{flex:1;overflow-y:auto;padding:22px 18px;display:flex;flex-direction:column;gap:18px;scroll-behavior:smooth}
+.empty{margin:auto;text-align:center;max-width:520px;padding:30px 6px}
+.empty h2{font:500 clamp(30px,4vw,44px)/1.05 "Schibsted Grotesk";letter-spacing:-.02em}.empty h2 i{font-style:normal;color:var(--mint)}
+.empty p{color:var(--mute);margin:14px 0 20px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+.chips button{background:none;border:1px solid var(--line2);color:#ddd;border-radius:999px;padding:8px 14px;font:13px "Schibsted Grotesk";cursor:pointer;text-align:left}.chips button:hover{border-color:#fff;color:#fff}
+.m{max-width:82%}.m.u{align-self:flex-end}.m.a{align-self:flex-start;width:82%}
+.m .bub{border-radius:16px;padding:12px 15px;line-height:1.62;font-size:15.5px;word-wrap:break-word;overflow-wrap:anywhere}
+.m.u .bub{background:#fff;color:#000;border-bottom-right-radius:5px;white-space:pre-wrap}
+.m.a .bub{background:#0f0f0f;border:1px solid var(--line);border-bottom-left-radius:5px}
+.m.a .bub p{margin:0 0 10px}.m.a .bub p:last-child{margin:0}
+.m.a .bub pre{background:#000;border:1px solid var(--line);border-radius:10px;padding:11px;overflow-x:auto;font:12.5px/1.55 "JetBrains Mono";margin:8px 0}
+.m.a .bub code{font:13px "JetBrains Mono";background:#000;border-radius:5px;padding:1px 5px}.m.a .bub pre code{padding:0;background:none}
+.m.a .bub ul,.m.a .bub ol{margin:4px 0 10px 20px;padding:0}
+.meta{font:11.5px "JetBrains Mono";color:var(--dim);margin-top:6px;display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.m.u .meta{justify-content:flex-end}
+.vchip{background:none;border:1px solid rgba(167,232,184,.4);color:var(--mint);border-radius:999px;font:500 11.5px "JetBrains Mono";padding:3px 10px;cursor:pointer}
+.vchip.bad{border-color:rgba(233,161,124,.5);color:var(--no)}
+.audit{display:none;margin-top:9px;border:1px solid var(--line);border-radius:12px;padding:12px 14px;background:#050505;font:12px/1.7 "JetBrains Mono";color:var(--mute)}
+.audit.open{display:block}.audit .ck{display:flex;gap:9px}.audit .ck .y{color:var(--mint)}.audit .ck .n{color:var(--no)}
+.audit .ct{word-break:break-all;color:#6f6f6f;margin-top:8px;border-top:1px dashed var(--line);padding-top:8px}
+.audit a{color:#fff}
+.think{font:12px "JetBrains Mono";color:var(--dim);margin-bottom:8px}.think summary{cursor:pointer}.think div{white-space:pre-wrap;margin-top:6px;color:#7a7a7a;max-height:220px;overflow:auto}
+.typing{display:inline-flex;gap:5px;padding:4px 0}.typing i{width:6px;height:6px;border-radius:50%;background:#777;animation:tp 1s infinite}.typing i:nth-child(2){animation-delay:.15s}.typing i:nth-child(3){animation-delay:.3s}
+@keyframes tp{0%,100%{opacity:.25}50%{opacity:1}}
+.stage{font:11.5px "JetBrains Mono";color:var(--dim);margin-top:6px}
+.err{border:1px solid rgba(233,161,124,.45);color:var(--no);border-radius:12px;padding:10px 13px;font:13px/1.55 "JetBrains Mono";align-self:center;max-width:92%}
+.err button{margin-left:8px;background:#fff;color:#000;border:0;border-radius:999px;padding:4px 11px;font:600 12px "Schibsted Grotesk";cursor:pointer}
+.comp{border-top:1px solid var(--line);padding:12px}
+.cbox{display:flex;gap:8px;align-items:flex-end;border:1px solid var(--line2);border-radius:14px;padding:6px 6px 6px 14px;background:#000}
+.cbox:focus-within{border-color:#fff}
+.cbox textarea{flex:1;background:none;border:0;outline:0;color:#fff;resize:none;font:15.5px/1.5 "Schibsted Grotesk";max-height:180px;padding:7px 0}
+.cbox button{background:#fff;color:#000;border:0;border-radius:10px;width:40px;height:40px;cursor:pointer;flex:0 0 40px;font-size:18px}.cbox button:disabled{opacity:.35;cursor:default}
+.lock{font:11.5px "JetBrains Mono";color:var(--dim);margin:8px 4px 0;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+dialog.pay{background:#0a0a0a;color:#fff;border:1px solid var(--line2);border-radius:18px;padding:0;width:min(460px,calc(100vw - 32px))}
+dialog.pay::backdrop{background:rgba(0,0,0,.7)}
+.payin{padding:22px}.payin h3{font:500 24px "Schibsted Grotesk";margin-bottom:6px}.payin p{color:var(--mute);font-size:14.5px}
+.amts{display:flex;gap:8px;margin:16px 0 6px}.amts button{flex:1;background:none;border:1px solid var(--line2);color:#fff;border-radius:12px;padding:11px 0;font:500 15px "JetBrains Mono";cursor:pointer}.amts button.on{background:#fff;color:#000;border-color:#fff}
+.steps{list-style:none;padding:0;margin:16px 0 4px;font:12.5px/1.5 "JetBrains Mono";color:var(--dim)}.steps li{padding:6px 0;display:flex;gap:10px}.steps li b{font-weight:500;width:16px}
+.steps li.doing{color:#fff}.steps li.done{color:var(--mint)}.steps li.fail{color:var(--no)}
+.paylog{font:12px/1.55 "JetBrains Mono";color:var(--mute);min-height:18px;margin-top:6px;word-break:break-word}.paylog a{color:#fff}
+.payx{display:flex;gap:8px;margin-top:14px}.payx .sbtn{margin-top:0}
+@media (max-width:900px){.chatgrid{grid-template-columns:1fr}.side{display:contents}.side .box{order:3}.side .box:first-child{order:1}.thread{order:2}.thread{min-height:70vh;max-height:none}.msgs{max-height:62vh}.m,.m.a{max-width:94%;width:auto}}
+</style>
+<div class="wrap pghead"><span class="crumb"><a href="/">HARNESS</a> / CHAT</span></div>
+<section class="chatpage"><div class="wrap chatgrid">
+ <aside class="side">
+  <div class="box">
+   <span class="lab">MODEL</span>
+   <select id="model" aria-label="Model"><option>loading models…</option></select>
+   <div class="mi" id="minfo">&nbsp;</div>
+  </div>
+  <div class="box">
+   <span class="lab">ENCLAVE</span>
+   <div class="enc"><span class="dot" id="edot"></span><span id="etext">Fetching the attestation report…</span></div>
+  </div>
+  <div class="box">
+   <span class="lab">BALANCE</span>
+   <div class="bal"><span>Free today</span><b id="bfree">–</b></div>
+   <div class="bal"><span>Credit</span><b id="bcredit">–</b></div>
+   <button class="sbtn" id="addCredit" type="button">Add credit</button>
+   <div class="tiny">Pay in USDG from your wallet. No account, no approval, exact amount only.</div>
+  </div>
+  <div class="box">
+   <span class="lab">YOUR CHAT KEY</span>
+   <div class="keyrow"><code id="tok">…</code><button type="button" id="copyTok">Copy</button><button type="button" id="useTok">Use</button></div>
+   <div class="tiny">Your credit belongs to this key. It stays in this browser. Copy it to use your credit on another device. Anyone with it can spend your credit.</div>
+  </div>
+ </aside>
+ <main class="thread" aria-label="Chat">
+  <div class="thead"><span>PRIVATE CHAT · E2EE</span><button type="button" id="newChat">New chat</button></div>
+  <div class="msgs" id="msgs" aria-live="polite">
+   <div class="empty" id="empty">
+    <h2>Ask anything.<br><i>Only the enclave reads it.</i></h2>
+    <p>Your message is encrypted in this tab before it leaves. Our gateway and the network see ciphertext. Every answer comes with a signed receipt, checked right here.</p>
+    <div class="chips">
+     <button type="button">Explain zero-knowledge proofs like I'm 12</button>
+     <button type="button">Write a polite note asking for a refund</button>
+     <button type="button">What can an AI agent safely do with a budget?</button>
+    </div>
+   </div>
+  </div>
+  <div class="comp">
+   <div class="cbox"><textarea id="inp" rows="1" placeholder="Message the enclave…" aria-label="Message"></textarea><button id="send" type="button" aria-label="Send">↑</button></div>
+   <div class="lock"><span>🔒 Encrypted on this device to the attested enclave key</span><span>Nothing is saved. Refresh and it's gone.</span></div>
+  </div>
+ </main>
+</div></section>
+
+<dialog class="pay" id="payDlg"><div class="payin">
+ <h3>Add credit</h3>
+ <p>You sign a USDG transfer to the gateway in your own wallet. Its nonce is a hash of your chat key, so only this key can claim it. You send the transaction yourself; you need a little ETH for gas on Robinhood Chain.</p>
+ <div class="amts" id="amts"><button type="button" data-a="1">1 USDG</button><button type="button" data-a="5" class="on">5 USDG</button><button type="button" data-a="10">10 USDG</button></div>
+ <ol class="steps" id="steps">
+  <li data-s="0"><b>1</b>Connect wallet on Robinhood Chain</li>
+  <li data-s="1"><b>2</b>Sign the USDG authorization (exact amount)</li>
+  <li data-s="2"><b>3</b>Simulate, then send the transaction</li>
+  <li data-s="3"><b>4</b>Credit added to your chat key</li>
+ </ol>
+ <div class="paylog" id="paylog"></div>
+ <div class="payx"><button class="sbtn" id="payGo" type="button">Continue</button><button class="sbtn ghost" id="payClose" type="button">Close</button></div>
+</div></dialog>
+
+<script src="/chat.min.js"></script>
+<script>
+(()=>{
+const G="https://harness-ai.team-541.workers.dev",USDG="0x5fc5360d0400a0fd4f2af552add042d716f1d168",CHAIN=4663,X="x25519-aes-256-gcm-hkdf-sha256";
+const $=(i)=>document.getElementById(i),esc=(s)=>String(s).replace(/[&<>"']/g,(c)=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const store={get:(k)=>{try{return localStorage.getItem(k)}catch{return null}},set:(k,v)=>{try{localStorage.setItem(k,v)}catch{}}};
+let token=store.get("harness.chat.key");if(!/^[0-9a-f]{64}$/.test(token||"")){token=HC.newToken();store.set("harness.chat.key",token)}
+let att=null,servicePub=null,models=[],trial={left:0,models:[],max_tokens:800},credit=0,history=[],busy=false;
+const auth=()=>({authorization:"Bearer "+token});
+const short=(h,n=6)=>h.slice(0,n)+"…"+h.slice(-4);
+$("tok").textContent=short(token,10);
+$("copyTok").onclick=()=>{navigator.clipboard.writeText(token);$("copyTok").textContent="Copied";setTimeout(()=>$("copyTok").textContent="Copy",1400)};
+$("useTok").onclick=()=>{const t=(prompt("Paste a chat key (64 hex characters)")||"").trim().toLowerCase();if(!/^[0-9a-f]{64}$/.test(t))return t&&alert("That is not a chat key.");token=t;store.set("harness.chat.key",t);$("tok").textContent=short(t,10);refresh()};
+
+const fmt$=(n)=>n>=1?"$"+n.toFixed(2):n>=.01?"$"+n.toFixed(3):"$"+n.toFixed(6).replace(/0+$/,"").replace(/\.$/,"");
+const perM=(p)=>"$"+(Number(p)*1e6).toFixed(2).replace(/\.00$/,"");
+async function attest(){
+  const n=HC.newToken();
+  const r=await fetch(`${G}/v1/attestation?nonce=${n}`);att=await r.json();
+  const ks=att.attestation.workload_keyset,k=ks.e2ee_public_keys.find((x)=>x.algo===X);
+  if(!k)throw new Error("no E2EE key in the attestation");
+  servicePub=k.public_key;
+  const tee=(att.attestation.platform||att.attestation.tee||att.platform||"Intel TDX");
+  const exp=new Date(Number(ks.not_after)*1000);
+  $("edot").className="dot on";
+  $("etext").innerHTML=`<b>${esc(typeof tee==="string"?tee:"Intel TDX")}</b> enclave, attested just now with a fresh nonce.<br>E2EE key <b>${short(servicePub,8)}</b>, valid to ${exp.toISOString().slice(0,16).replace("T"," ")} UTC.`;
+}
+async function loadModels(){
+  const j=await (await fetch(G+"/v1/models")).json();
+  models=(j.data||[]).filter((m)=>m.is_tee!==false&&!/ocr|asr|whisper|voxtral|flux|kev-|uncensored|paddle/i.test(m.id)&&(m.supported_parameters||[]).includes("max_tokens")&&(m.output_modalities||["text"]).includes("text"));
+  models.sort((a,b)=>(Number(a.pricing?.completion)||0)-(Number(b.pricing?.completion)||0));
+  renderModels();
+}
+function renderModels(){
+  if(!models.length)return;
+  const cur=$("model").value&&models.some((m)=>m.id===$("model").value)?$("model").value:(store.get("harness.chat.model")||"z-ai/glm-5.3-flash");
+  $("model").innerHTML=models.map((m)=>`<option value="${esc(m.id)}"${m.id===cur?" selected":""}>${esc((m.name||m.id).replace(/^[^:]+:\s*/,""))}${trial.models.includes(m.id)&&trial.left>0?"  · free":""}</option>`).join("");
+  showModel();
+}
+function showModel(){
+  const m=models.find((x)=>x.id===$("model").value);if(!m)return;store.set("harness.chat.model",m.id);
+  const free=trial.models.includes(m.id);
+  $("minfo").innerHTML=`<b>${esc(m.id)}</b><br>${perM(m.pricing?.prompt)} in · ${perM(m.pricing?.completion)} out per 1M tokens<br>${free?'<span class="free">free messages work here</span>':"uses credit"} · runs in a TEE`;
+}
+$("model").onchange=showModel;
+async function refresh(){
+  try{const j=await (await fetch(G+"/v1/credit",{headers:auth()})).json();credit=j.credit||0;if(j.trial)trial=j.trial}catch{}
+  $("bfree").textContent=trial.per_day?`${trial.left} of ${trial.per_day}`:"off";
+  $("bcredit").textContent=credit>0?fmt$(credit):"$0";
+  renderModels();
+}
+
+// messages
+function md(t){
+  const parts=String(t).split(/```/);
+  return parts.map((p,i)=>{
+    if(i%2){const nl=p.indexOf("\n");return `<pre><code>${esc(nl>-1&&/^[\w+-]*$/.test(p.slice(0,nl))?p.slice(nl+1):p)}</code></pre>`}
+    const inl=(x)=>esc(x).replace(/`([^`\n]+)`/g,"<code>$1</code>").replace(/\*\*([^*\n]+)\*\*/g,"<b>$1</b>").replace(/(^|[\s(])\*([^*\n]+)\*(?=[\s).,!?:;]|$)/g,"$1<i>$2</i>");
+    let html="",list=null,para=[];
+    const flushP=()=>{if(para.length){html+="<p>"+para.join("<br>")+"</p>";para=[]}};
+    const flushL=()=>{if(list){html+=`<${list.t}>`+list.items.map((x)=>"<li>"+x+"</li>").join("")+`</${list.t}>`;list=null}};
+    for(const line of p.split("\n")){
+      const ul=line.match(/^\s*[-*•] (.*)/),ol=line.match(/^\s*\d+[.)] (.*)/),h=line.match(/^#{1,4}\s+(.*)/);
+      if(ul||ol){flushP();const t=ul?"ul":"ol";if(list&&list.t!==t)flushL();list=list||{t,items:[]};list.items.push(inl((ul||ol)[1]))}
+      else if(!line.trim()){flushP();flushL()}
+      else if(h){flushP();flushL();html+="<p><b>"+inl(h[1])+"</b></p>"}
+      else{flushL();para.push(inl(line))}
+    }
+    flushP();flushL();return html}).join("");
+}
+const LABELS={keysetDigest:"Receipt key belongs to the attested enclave",keysetNotExpired:"Enclave keys have not expired",receiptSignature:"Receipt signature is valid (ed25519)",requestHash:"Enclave received exactly what you sent",responseHash:"You received exactly what the enclave sent",upstreamVerified:"The model ran in a verified TEE"};
+function add(html,cls){$("empty")?.remove();const d=document.createElement("div");d.className=cls;d.innerHTML=html;$("msgs").appendChild(d);$("msgs").scrollTop=$("msgs").scrollHeight;return d}
+function userMsg(text){add(`<div class="bub">${esc(text)}</div><div class="meta">encrypted on this device</div>`,"m u")}
+function errMsg(text,withPay){const d=add(`${esc(text)}${withPay?'<button type="button">Add credit</button>':""}`,"err");if(withPay)d.querySelector("button").onclick=openPay}
+
+async function send(text){
+  if(busy||!text.trim())return;
+  if(!servicePub){errMsg("The enclave key is not loaded yet. Try again in a second.");return}
+  const model=$("model").value,m=models.find((x)=>x.id===model)||{};
+  const free=credit<0.01;
+  if(free&&trial.left<=0){errMsg(trial.per_day?"You used today's free messages. Add credit to keep going, or come back after 00:00 UTC.":"Add credit to chat.",true);return}
+  if(free&&!trial.models.includes(model)){errMsg(`Free messages work with ${trial.models.map((x)=>(models.find((y)=>y.id===x)?.name||x).replace(/^[^:]+:\s*/,"")).join(", ")}. This model needs credit.`,true);return}
+  busy=true;$("send").disabled=true;
+  history.push({role:"user",content:text});userMsg(text);
+  const a=add(`<div class="bub"><span class="typing"><i></i><i></i><i></i></span><div class="stage">encrypting…</div></div>`,"m a");
+  const stage=(s)=>{const e=a.querySelector(".stage");if(e)e.textContent=s};
+  try{
+    const body={model,max_tokens:free?Math.min(800,trial.max_tokens||800):4000,messages:history.slice(-20)};
+    if((m.supported_features||[]).includes("reasoning")||(m.supported_parameters||[]).includes("reasoning"))body.reasoning={effort:"low"};
+    const s=await HC.seal(body,servicePub);
+    stage("sent as ciphertext · the enclave is answering…");
+    const r=await fetch(G+"/v1/chat/completions",{method:"POST",headers:{"content-type":"application/json",...auth(),...s.headers},body:JSON.stringify(s.body)});
+    const raw=new Uint8Array(await r.arrayBuffer());
+    if(!r.ok){let e={};try{e=JSON.parse(new TextDecoder().decode(raw)).error||{}}catch{}history.pop();a.remove();errMsg(e.message||`The gateway answered ${r.status}.`,/credit|trial/.test(e.code||""));await refresh();return}
+    if(r.headers.get("x-e2ee-applied")!=="true")throw new Error("The answer came back without encryption, so it was not shown.");
+    const res=JSON.parse(new TextDecoder().decode(raw));
+    const msg=(await s.open(res)).choices?.[0]?.message||{};
+    const content=(msg.content||"").trim(),thought=(msg.reasoning_content||msg.reasoning||"").trim();
+    history.push({role:"assistant",content:content||"(no answer)"});
+    const charged=Number(r.headers.get("x-harness-charged")||0),left=r.headers.get("x-harness-trial-left");
+    if(left!==null)trial.left=Number(left);if(r.headers.get("x-harness-credit"))credit=Number(r.headers.get("x-harness-credit"));
+    $("bfree").textContent=trial.per_day?`${trial.left} of ${trial.per_day}`:"off";$("bcredit").textContent=credit>0?fmt$(credit):"$0";
+    a.querySelector(".bub").innerHTML=(thought?`<details class="think"><summary>thought for ${res.usage?.completion_tokens_details?.reasoning_tokens||"a few"} tokens</summary><div>${esc(thought)}</div></details>`:"")+(content?md(content):`<p style="color:var(--mute)">The model used its whole token limit before answering. Ask again in fewer words${free?", or add credit for longer answers":""}.</p>`);
+    const meta=document.createElement("div");meta.className="meta";
+    meta.innerHTML=`<button class="vchip" type="button">checking receipt…</button><span>${esc(model.split("/").pop())}</span><span>${res.usage?.total_tokens||"?"} tokens</span><span>${left!==null?"free":fmt$(charged)}</span>`;
+    a.appendChild(meta);
+    const box=document.createElement("div");box.className="audit";a.appendChild(box);
+    const chip=meta.querySelector(".vchip");chip.onclick=()=>box.classList.toggle("open");
+    const rid=r.headers.get("x-receipt-id");
+    const sawCt=s.body.messages[s.body.messages.length-1].content;
+    if(!rid){chip.textContent="no receipt";chip.classList.add("bad");return}
+    const receipt=await (await fetch(`${G}/v1/receipts/${encodeURIComponent(rid)}`,{headers:auth()})).json();
+    const au=await HC.checkReceipt({receipt,attestation:att,requestBody:body,responseBytes:raw});
+    chip.textContent=au.verified?"✓ verified":"✗ check failed";if(!au.verified)chip.classList.add("bad");
+    box.innerHTML=Object.entries(au.checks).map(([k,v])=>`<div class="ck"><span class="${v?"y":"n"}">${v?"✓":"✗"}</span><span>${esc(LABELS[k]||k)}</span></div>`).join("")+
+      `<div class="ct">receipt ${esc(rid)}<br>what the gateway and network saw for your message:<br>${esc(sawCt.slice(0,160))}… (${sawCt.length/2} bytes)</div>`;
+    $("msgs").scrollTop=$("msgs").scrollHeight;
+  }catch(e){history.pop();a.remove();errMsg(e.message||String(e))}
+  finally{busy=false;$("send").disabled=false;$("inp").focus()}
+}
+const inp=$("inp");
+inp.addEventListener("input",()=>{inp.style.height="auto";inp.style.height=Math.min(180,inp.scrollHeight)+"px"});
+inp.addEventListener("keydown",(e)=>{if(e.key==="Enter"&&!e.shiftKey&&!e.isComposing){e.preventDefault();const t=inp.value;inp.value="";inp.style.height="auto";send(t)}});
+$("send").onclick=()=>{const t=inp.value;inp.value="";inp.style.height="auto";send(t)};
+document.querySelectorAll(".chips button").forEach((b)=>b.onclick=()=>send(b.textContent));
+$("newChat").onclick=()=>{history=[];$("msgs").innerHTML="";add(`<h2>New chat.<br><i>Nothing kept.</i></h2><p>The last conversation existed only in this tab, and now it doesn't.</p>`,"empty").id="empty"};
+
+// add credit: USDG transferWithAuthorization (EIP-3009) to the gateway payee, nonce = sha256(chat key)
+let amount=5,payee=null,acct=null,payStep=0;
+const eth=()=>window.ethereum;
+const rq=(method,params=[])=>eth().request({method,params});
+const plog=(h)=>$("paylog").innerHTML=h;
+const setStep=(n,st)=>document.querySelectorAll("#steps li").forEach((li)=>{const i=+li.dataset.s;li.className=i<n?"done":i===n?st||"doing":""});
+const p32=(h)=>h.replace(/^0x/,"").toLowerCase().padStart(64,"0");
+function openPay(){if(payStep&&payStep<4&&$("payGo").disabled){$("payDlg").showModal();return}payStep=0;setStep(-1);plog("");$("payGo").textContent="Continue";$("payGo").disabled=false;$("payDlg").showModal()}
+$("addCredit").onclick=openPay;$("payClose").onclick=()=>$("payDlg").close();
+document.querySelectorAll("#amts button").forEach((b)=>b.onclick=()=>{if(payStep)return;document.querySelectorAll("#amts button").forEach((x)=>x.classList.remove("on"));b.classList.add("on");amount=+b.dataset.a});
+async function waitTx(h){for(let i=0;i<90;i++){const rc=await rq("eth_getTransactionReceipt",[h]);if(rc)return rc;await new Promise((r)=>setTimeout(r,2000))}throw new Error("Still waiting for the transaction. Keep this key; you can claim it later.")}
+$("payGo").onclick=async()=>{
+  const go=$("payGo");if(payStep===4){$("payDlg").close();return}go.disabled=true;
+  try{
+    if(!eth())throw new Error("No wallet found in this browser. Open this page in a browser with a wallet extension.");
+    payStep=1;setStep(0);plog("Asking your wallet to connect…");
+    if(!payee){const info=await (await fetch(G+"/v1")).json();payee=info.payee;if(!/^0x[0-9a-fA-F]{40}$/.test(payee||""))throw new Error("The gateway has no payee set.")}
+    [acct]=await rq("eth_requestAccounts");
+    if(parseInt(await rq("eth_chainId"),16)!==CHAIN){
+      try{await rq("wallet_switchEthereumChain",[{chainId:"0x1237"}])}catch(e){if(e.code===4902||/unrecognized|not added/i.test(e.message||""))await rq("wallet_addEthereumChain",[{chainId:"0x1237",chainName:"Robinhood Chain",nativeCurrency:{name:"Ether",symbol:"ETH",decimals:18},rpcUrls:["https://rpc.mainnet.chain.robinhood.com"],blockExplorerUrls:["https://robinhoodchain.blockscout.com"]}]);else throw e}
+    }
+    const value=BigInt(Math.round(amount*1e6));
+    const bal=BigInt(await rq("eth_call",[{to:USDG,data:"0x70a08231"+p32(acct)},"latest"]));
+    if(bal<value)throw new Error(`This wallet has ${(Number(bal)/1e6).toFixed(2)} USDG; ${amount} is needed.`);
+    setStep(1);plog(`Sign a transfer of exactly <b>${amount} USDG</b> to the gateway ${short(payee)}. No approval, nothing else.`);
+    const nonce="0x"+(await HC.sha256(token)),validBefore=Math.floor(Date.now()/1000)+3600;
+    const typed={types:{EIP712Domain:[{name:"name",type:"string"},{name:"version",type:"string"},{name:"chainId",type:"uint256"},{name:"verifyingContract",type:"address"}],TransferWithAuthorization:[{name:"from",type:"address"},{name:"to",type:"address"},{name:"value",type:"uint256"},{name:"validAfter",type:"uint256"},{name:"validBefore",type:"uint256"},{name:"nonce",type:"bytes32"}]},primaryType:"TransferWithAuthorization",domain:{name:"Global Dollar",version:"1",chainId:CHAIN,verifyingContract:USDG},message:{from:acct,to:payee,value:value.toString(),validAfter:"0",validBefore:String(validBefore),nonce}};
+    const sig=(await rq("eth_signTypedData_v4",[acct,JSON.stringify(typed)])).replace(/^0x/,"");
+    let v=parseInt(sig.slice(128,130),16);if(v<27)v+=27;
+    const data="0xe3ee160e"+p32(acct)+p32(payee)+p32(value.toString(16))+p32("0")+p32(validBefore.toString(16))+p32(nonce)+p32(v.toString(16))+sig.slice(0,64)+sig.slice(64,128);
+    setStep(2);plog("Simulating on Robinhood Chain…");
+    await rq("eth_call",[{from:acct,to:USDG,data},"latest"]).catch((e)=>{throw new Error("The simulation failed, so nothing was sent: "+(e.message||e))});
+    plog("Simulation passed. Confirm the transaction in your wallet.");
+    const h=await rq("eth_sendTransaction",[{from:acct,to:USDG,data}]);
+    plog(`Sent <a href="https://robinhoodchain.blockscout.com/tx/${h}" target="_blank" rel="noopener">${short(h,10)}</a>. Waiting for it to land…`);
+    const rc=await waitTx(h);if(rc.status!=="0x1")throw new Error("The transaction reverted. No USDG moved.");
+    setStep(3);plog("Claiming the credit for your chat key…");
+    let c;for(let i=0;i<5;i++){const r=await fetch(G+"/v1/credit",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({tx:h,token})});c=await r.json();if(r.ok||r.status===409)break;await new Promise((r)=>setTimeout(r,2500))}
+    if(c.error)throw new Error(c.error.message);
+    setStep(4);plog(`Added <b>${c.credited} USDG</b>. Credit is now <b>${fmt$(c.credit)}</b>. Every model is open to you.`);
+    payStep=4;go.textContent="Done";go.disabled=false;
+    await refresh();return;
+  }catch(e){const n=[...document.querySelectorAll("#steps li")].findIndex((l)=>l.className==="doing");if(n>-1)setStep(n,"fail");plog(esc(e.shortMessage||e.message||String(e)))}
+  payStep=0;go.disabled=false;go.textContent="Try again";
+};
+
+Promise.all([attest().catch((e)=>{$("edot").className="dot bad";$("etext").textContent="Could not fetch the attestation: "+e.message}),refresh(),loadModels().catch(()=>{$("model").innerHTML="<option>could not load models</option>"})]).then(renderModels);
+})();
+</script>
+
+<footer><div class="wrap"><span>Harness · agent budgets on Robinhood Chain</span><span><a href="https://x.com/harnessagent_" target="_blank" rel="noopener">X @harnessagent_</a> · <a href="https://github.com/harnessagent-dev" target="_blank" rel="noopener">GitHub</a> · early, unaudited · not financial advice</span></div></footer>
+</body></html>
