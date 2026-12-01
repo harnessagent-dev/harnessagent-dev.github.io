@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Private chat · Harness</title>
+<link rel="help" href="https://github.com/harnessagent-dev/harness/tree/main/docs"><link rel="service-desc" type="application/json" href="/openapi.json">
 <meta name="description" content="Chat with open AI models inside a hardware enclave. End-to-end encrypted in your browser, a signed receipt checked for every answer, pay per message with no account.">
 <meta name="theme-color" content="#0a0a0a">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -193,6 +194,7 @@ body{background-image:radial-gradient(rgba(255,255,255,.07) 1px,transparent 1px)
 .ppc-mcp code{font:400 13px "JetBrains Mono";color:#fff}
 .ppc-mcp span{font:400 12.5px "JetBrains Mono";color:var(--mute)}
 @media (max-width:900px){.ppc-grid{grid-template-columns:1fr}}@media (max-width:520px){.ppc-term{font-size:10.5px;padding:16px 14px}.ppc-mcp code{font-size:11px}}
+footer .fct{margin-top:10px;font:400 11.5px "JetBrains Mono";color:var(--dim);word-break:break-all}footer .fct a{color:var(--mute)}
 
 .l.on{color:var(--ink)!important}
 nav a.l,nav .btn{white-space:nowrap}
@@ -528,5 +530,5 @@ Promise.all([attest().catch((e)=>{$("edot").className="dot bad";$("etext").textC
 })();
 </script>
 
-<footer><div class="wrap"><span>Harness · agent budgets on Robinhood Chain</span><span><a href="https://x.com/harnessagent_" target="_blank" rel="noopener">X @harnessagent_</a> · <a href="https://github.com/harnessagent-dev" target="_blank" rel="noopener">GitHub</a> · early, unaudited · not financial advice</span></div></footer>
+<footer><div class="wrap"><span>Harness · agent budgets on Robinhood Chain</span><span><a href="https://github.com/harnessagent-dev/harness/tree/main/docs" target="_blank" rel="noopener">Docs</a> · <a href="/openapi.json">API description (OpenAPI)</a> · <a href="/api/">API</a> · <a href="https://x.com/harnessagent_" target="_blank" rel="noopener">X @harnessagent_</a> · <a href="https://github.com/harnessagent-dev/harness" target="_blank" rel="noopener">GitHub</a> · early, unaudited · not financial advice</span></div><div class="wrap fct">Contracts on Robinhood Chain · HarnessRules <a href="https://robinhoodchain.blockscout.com/address/0x177929C0f8F5a598B3900f92687E88500C887498" target="_blank" rel="noopener">0x177929C0f8F5a598B3900f92687E88500C887498</a> · HARNESS token <a href="https://robinhoodchain.blockscout.com/address/0x5ee356737851731cb7f8c752a786b47c5dc507f1" target="_blank" rel="noopener">0x5ee356737851731cb7f8c752a786b47c5dc507f1</a></div></footer>
 </body></html>
