@@ -276,7 +276,7 @@ nav a.l,nav .btn{white-space:nowrap}
 
  <div class="gask" id="ask">
   <div class="gaskh"><b>Ask the GPU agent</b><span id="aBadge">checking free questions…</span></div>
-  <p>Say what you want to run and your budget. An open model inside an Intel TDX enclave reads the live table and picks from it, end-to-end encrypted like <a href="/chat/">Chat</a>. Prices below each pick come from the table, not from the model's text.</p>
+  <p>Say what you want to run and your budget. An open model inside an Intel TDX enclave reads the live table and picks from it, end-to-end encrypted like <a href="/chat/">Chat</a>. Prices below each pick come from the table, not from the model's text. <a href="#holders">Holders get 20 to 50 free questions a day.</a></p>
   <div class="gaskrow"><textarea id="aQ" rows="2" placeholder="e.g. run Llama 3 70B for a chatbot, under $1 an hour"></textarea><button class="btn" id="aGo" type="button">Ask</button></div>
   <div class="gchips"><button type="button">Run a 70B model for a chatbot under $1/hr</button><button type="button">Fine-tune an 8B model with LoRA, cheapest reliable</button><button type="button">Stable Diffusion XL for image generation</button><button type="button">Which GPU should I rent to serve Qwen 32B?</button></div>
   <div id="aOut"></div>
@@ -296,6 +296,35 @@ nav a.l,nav .btn{white-space:nowrap}
  <div class="gfil"><input class="srch" id="mP" placeholder="model size in billions, e.g. 70" value="70" inputmode="decimal"><select class="srch" id="mQ"><option value="fp16">fp16 / bf16</option><option value="fp8">fp8</option><option value="int8">int8</option><option value="int4" selected>int4</option></select><button class="btn" id="mGo" type="button">Find GPUs</button></div>
  <div id="mOut"></div>
 
+
+ <h2 class="dh2" id="holders">Hold HARNESS, get more</h2>
+ <p class="dp">Link your wallet with one free signature. Harness reads its HARNESS balance from Robinhood Chain and gives this browser's key more. Nothing is locked, staked or moved, and you can unlink any time.</p>
+ <div class="tblwrap"><table class="tbl"><thead><tr><th>your wallet holds</th><th>free messages a day</th><th>GPU Watch alerts</th><th>Tools</th></tr></thead><tbody>
+  <tr><td>under 2,000,000 HARNESS</td><td>3</td><td>–</td><td>list price</td></tr>
+  <tr><td>2,000,000 HARNESS or more</td><td><b>20</b></td><td><b>3</b></td><td>20% off</td></tr>
+  <tr><td>10,000,000 HARNESS or more</td><td><b>50</b></td><td><b>10</b></td><td>40% off</td></tr>
+ </tbody></table></div>
+ <p class="dp" style="font-size:13.5px">Free messages work in the GPU agent above and in <a href="/chat/">Chat</a>, and count per wallet. The Tools discount follows the wallet that paid for credit (<a href="/tools/">Tools</a>).</p>
+ <div class="gask" id="hold">
+  <div class="gaskh"><b>Your wallet</b><span id="hBadge">not linked</span></div>
+  <p id="hSay">Link a wallet to see what it gets. The signature only proves the wallet is yours; it can't move funds.</p>
+  <div class="gaskrow" style="flex-wrap:wrap"><button class="btn" id="hLink" type="button">Link wallet</button><button class="btn ghost" id="hUnlink" type="button" style="display:none">Unlink</button></div>
+ </div>
+
+ <h2 class="dh2" id="watch">GPU Watch</h2>
+ <p class="dp">For holders. Tell Harness the GPU and the price you want, and it checks the live table every 5 minutes. When an offer matches, you get a message. Each alert speaks at most once every 6 hours, unless the price drops another 5%.</p>
+ <div class="gask">
+  <div class="gfil">
+   <input class="srch" id="wGpu" placeholder="GPU, e.g. 4090, H100 (optional)">
+   <select class="srch" id="wVram"><option value="">any VRAM</option><option>16</option><option>24</option><option>40</option><option>48</option><option>80</option></select>
+   <select class="srch" id="wProv"><option value="">all providers</option><option>Vast.ai</option><option>RunPod</option><option>Akash</option></select>
+   <input class="srch" id="wMax" placeholder="alert at or under $ / GPU-hour" inputmode="decimal">
+  </div>
+  <div class="gfil"><select class="srch" id="wHow"><option value="webhook">Discord, Slack or any webhook</option></select><input class="srch" id="wUrl" placeholder="https://discord.com/api/webhooks/…" style="flex:2"><button class="btn" id="wAdd" type="button">Add alert</button></div>
+  <div id="wSay" class="gmeta"></div>
+  <div id="wList"></div>
+ </div>
+
  <h2 class="dh2">For agents</h2>
  <p class="dp">Two Harness Tools read the same index, paid per run from Harness credit and charged only when they return a result: <code>gpu-prices</code> (0.001 USDG) and <code>gpu-fit</code> (0.002 USDG). HARNESS holders pay less. From Claude or Cursor: <code>harness_tool_run</code>. See <a href="/tools/">Tools</a>.</p>
  <div class="code"><button type="button" data-cp>Copy</button><span class="kw">await</span> ai.run(<span class="s">"gpu-fit"</span>, { params_b: <span class="s">70</span>, precision: <span class="s">"int4"</span> });
@@ -311,6 +340,8 @@ nav a.l,nav .btn{white-space:nowrap}
  <div class="pgnext"><a href="/chat/">← Chat</a><a href="/api/">API →</a></div>
 </div></section>
 <style>
+.walert{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;border-top:1px solid var(--line);padding:12px 0;font-size:14.5px}.walert b{font-weight:500}.walert small{display:block;color:var(--dim);font:12px "JetBrains Mono";margin-top:3px}.walert .acts{display:flex;gap:6px}.walert button{background:none;border:1px solid var(--line2);color:var(--mute);border-radius:999px;padding:6px 12px;font:12px "JetBrains Mono";cursor:pointer}.walert button:hover{color:#fff;border-color:#fff}
+.btn.ghost{background:none;color:#fff;border:1px solid var(--line2)}
 .gask{border:1px solid var(--line2);border-radius:16px;background:var(--card);padding:22px;margin:0 0 26px}
 .gaskh{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}.gaskh b{font:500 22px "Schibsted Grotesk"}.gaskh span{font:500 11.5px "JetBrains Mono";letter-spacing:.1em;color:var(--mint);text-transform:uppercase}
 .gask>p{color:var(--mute);font-size:14.5px;line-height:1.6;margin:8px 0 14px}.gask>p a{color:#fff}
@@ -359,7 +390,7 @@ const X="x25519-aes-256-gcm-hkdf-sha256",store={get:k=>{try{return localStorage.
 let token=store.get("harness.chat.key");if(!/^[0-9a-f]{64}$/.test(token||"")){token=HC.newToken();store.set("harness.chat.key",token)}
 let trial={left:0,models:[],max_tokens:800},credit=0,att=null,pub=null,busy=false,hist=[];
 const badge=()=>{$("aBadge").textContent=credit>=0.01?`credit $${credit.toFixed(credit<1?4:2)}`:trial.per_day?`${trial.left} of ${trial.per_day} free questions today`:"credit needed"};
-const refresh=()=>fetch(G+"/v1/credit",{headers:{authorization:"Bearer "+token}}).then(r=>r.json()).then(j=>{credit=Number(j.credit||0);trial=j.trial||trial;badge()}).catch(()=>{$("aBadge").textContent="gateway unreachable"});
+const refresh=()=>fetch(G+"/v1/credit",{headers:{authorization:"Bearer "+token}}).then(r=>r.json()).then(j=>{credit=Number(j.credit||0);trial=j.trial||trial;badge();showHolder(j.holder)}).catch(()=>{$("aBadge").textContent="gateway unreachable"});
 let ready=refresh();
 async function attest(){const a=await (await fetch(`${G}/v1/attestation?nonce=${HC.newToken()}`)).json();const k=a.attestation.workload_keyset.e2ee_public_keys.find(x=>x.algo===X);if(!k)throw new Error("no E2EE key in the attestation");att=a;pub=k.public_key}
 const fail=(h)=>{$("aOut").innerHTML=`<div class="gerr">${h}</div>`};
@@ -405,6 +436,42 @@ async function ask(q){
  }catch(e){fail(esc(e.message||String(e)))}
  finally{busy=false;$("aGo").disabled=false}
 }
+
+// holders: link a wallet by signature, more free messages; GPU Watch alerts
+const short=a=>a.slice(0,6)+"…"+a.slice(-4),fmtH=n=>Number(n).toLocaleString("en-US");
+let holder=null;
+function showHolder(h){holder=h;const b=$("hBadge"),say=$("hSay");if(!b)return;
+ if(!h){b.textContent="not linked";$("hLink").style.display="";$("hUnlink").style.display="none";say.textContent="Link a wallet to see what it gets. The signature only proves the wallet is yours; it can't move funds.";loadAlerts();return}
+ $("hLink").textContent="Link another wallet";$("hUnlink").style.display="";
+ b.textContent=h.free_per_day?`holder · ${h.free_per_day} free a day`:"linked · under 2M";
+ say.innerHTML=`Linked to <b style="color:#fff">${short(h.wallet)}</b>, holding <b style="color:#fff">${fmtH(h.held)} HARNESS</b> (read ${h.read_at.slice(11,16)} UTC). `+(h.free_per_day?`This key gets <b style="color:#fff">${h.free_per_day} free messages a day</b> and <b style="color:#fff">${h.alerts} GPU Watch alerts</b>.`:"Hold 2,000,000 HARNESS or more for the perks; the balance is read again every 10 minutes.");loadAlerts()}
+const eth=()=>window.ethereum;
+$("hLink").onclick=async()=>{const say=$("hSay");
+ if(!eth()){say.textContent="No wallet found in this browser. Open this page in a browser with a wallet (OKX, MetaMask, Rabby…).";return}
+ try{const [w]=await eth().request({method:"eth_requestAccounts"});const issued=new Date().toISOString();
+  say.textContent="Sign the message in your wallet. It costs nothing and moves nothing.";
+  const m=await (await fetch(`${G}/v1/holder/message?wallet=${w}&issued=${encodeURIComponent(issued)}`,{headers:{authorization:"Bearer "+token}})).json();
+  const hexMsg="0x"+[...new TextEncoder().encode(m.message)].map(b=>b.toString(16).padStart(2,"0")).join("");
+  const signature=await eth().request({method:"personal_sign",params:[hexMsg,w]});
+  say.textContent="Checking the signature on Robinhood Chain…";
+  const r=await (await fetch(G+"/v1/holder/link",{method:"POST",headers:{"content-type":"application/json",authorization:"Bearer "+token},body:JSON.stringify({wallet:w,issued,signature})})).json();
+  if(r.error)throw new Error(r.error.message);await refresh()}
+ catch(e){say.textContent=(e.code===4001?"Signature cancelled.":esc(e.message||String(e)))}};
+$("hUnlink").onclick=async()=>{await fetch(G+"/v1/holder/unlink",{method:"POST",headers:{authorization:"Bearer "+token}});await refresh()};
+let TG=null;fetch(G+"/").then(r=>r.json()).then(j=>{TG=j.gpu_watch&&j.gpu_watch.telegram_bot;if(TG){const o=document.createElement("option");o.value="telegram";o.textContent="Telegram";$("wHow").prepend(o);$("wHow").value="telegram";$("wUrl").style.display="none"}}).catch(()=>{});
+$("wHow").onchange=()=>{$("wUrl").style.display=$("wHow").value==="webhook"?"":"none"};
+const wsay=h=>$("wSay").innerHTML=h;
+async function loadAlerts(){if(!holder){$("wList").innerHTML="";wsay("Link a holder wallet above to add alerts.");return}
+ if(!holder.alerts){$("wList").innerHTML="";wsay("GPU Watch needs 2,000,000 HARNESS or more in the linked wallet.");return}
+ const j=await (await fetch(G+"/v1/gpu/alerts",{headers:{authorization:"Bearer "+token}})).json();const L=j.alerts||[];
+ wsay(`${L.length} of ${holder.alerts} alerts in use.`);
+ $("wList").innerHTML=L.map(a=>`<div class="walert"><div><b>${esc(a.gpu||"any GPU")}${a.min_vram_gb?` · ${a.min_vram_gb} GB+`:""}${a.provider?` · ${esc(a.provider)}`:""} · at or under ${money(a.max_price)}/hr</b><small>${esc(a.deliver.type==="telegram"?"Telegram":"webhook "+(a.deliver.url||"").replace(/^https:\/\//,"").slice(0,38)+"…")} · ${esc(a.status)}${a.last_sent?` · last sent ${a.last_sent.slice(5,16).replace("T"," ")} UTC at ${money(a.last_price)}`:""}</small></div><div class="acts"><button data-t="${a.id}">Send test</button><button data-d="${a.id}">Delete</button></div></div>`).join("");
+ $("wList").querySelectorAll("[data-t]").forEach(b=>b.onclick=async()=>{const r=await (await fetch(`${G}/v1/gpu/alerts/${b.dataset.t}/test`,{method:"POST",headers:{authorization:"Bearer "+token}})).json();wsay(r.sent?"Test message sent.":esc(r.error?.message||"Not delivered."))});
+ $("wList").querySelectorAll("[data-d]").forEach(b=>b.onclick=async()=>{await fetch(`${G}/v1/gpu/alerts/${b.dataset.d}`,{method:"DELETE",headers:{authorization:"Bearer "+token}});loadAlerts()})}
+$("wAdd").onclick=async()=>{const how=$("wHow").value,body={gpu:$("wGpu").value.trim(),min_vram_gb:Number($("wVram").value)||0,provider:$("wProv").value,max_price:parseFloat($("wMax").value),deliver:how,webhook:$("wUrl").value.trim()};
+ const r=await (await fetch(G+"/v1/gpu/alerts",{method:"POST",headers:{"content-type":"application/json",authorization:"Bearer "+token},body:JSON.stringify(body)})).json();
+ if(r.error){wsay(esc(r.error.message));return}
+ await loadAlerts();if(r.connect){wsay(`Alert added. Now <a href="${esc(r.connect)}" target="_blank" rel="noopener">open Telegram and press Start</a> so Harness knows where to send it.`)}else wsay("Alert added. Press “Send test” to check the webhook.")};
 $("aGo").onclick=()=>ask($("aQ").value);
 $("aQ").addEventListener("keydown",e=>{if(e.key==="Enter"&&!e.shiftKey&&!e.isComposing){e.preventDefault();ask($("aQ").value)}});
 document.querySelectorAll(".gchips button").forEach(b=>b.onclick=()=>{$("aQ").value=b.textContent;ask(b.textContent)});
