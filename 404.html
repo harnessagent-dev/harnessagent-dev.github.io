@@ -248,6 +248,7 @@ nav a.l,nav .btn{white-space:nowrap}
 <div class="strip" aria-hidden="true"><div class="strip-in" id="strip"></div></div>
 <div class="herobox"><header class="wrap hero">
  <div>
+  <a class="newpill" href="/gpu-market/"><b>NEW</b>Harness GPU Market is live →</a>
   <div class="k">AGENT BUDGETS · ROBINHOOD CHAIN</div>
   <h1>Give your agent<br>a budget, <i>not<br>your wallet.</i></h1>
   <p class="lede">Harness gives an AI agent spending money with rules: a daily limit, a cap per payment, the payees it may pay, and a line above which it has to ask you. Set it up in your browser. Nothing to install.</p>
@@ -268,6 +269,38 @@ nav a.l,nav .btn{white-space:nowrap}
   <p class="note">Example receipt. The agent cannot approve itself or change its own rules.</p>
  </div>
 </header></div>
+<section class="s gpuhome" id="gpuhome"><div class="wrap">
+ <div class="gh-top"><div><div class="k">NEW · HARNESS GPU MARKET</div><h2>Every GPU price. <i>One table, per GPU-hour.</i></h2>
+  <p class="sub">Live rental prices from Vast.ai, RunPod and Akash on one scale, and an agent in an Intel TDX enclave that picks a GPU for your model. Harness rents no GPUs and takes no fee.</p></div>
+  <div class="gh-stats"><div><b id="ghRows">–</b><span>offers and prices</span></div><div><b id="ghLow">–</b><span>cheapest GPU-hour</span></div><div><b id="ghAt">–</b><span>read (UTC)</span></div></div></div>
+ <div class="gh-grid" id="ghGrid"><div class="gh-c"><small>READING THE PROVIDERS…</small></div></div>
+ <div class="gh-cta"><a class="btn" href="/gpu-market/">Open GPU Market</a><a class="btn ghost" href="/gpu-market/#ask">Ask the GPU agent</a><a class="btn ghost" href="/gpu-market/#holders">Holder perks</a></div>
+</div></section>
+<style>
+.newpill{white-space:nowrap;display:inline-flex;align-items:center;gap:10px;margin:0 0 18px;padding:7px 14px 7px 8px;border:1px solid rgba(167,232,184,.45);border-radius:999px;color:#fff;text-decoration:none;font:500 13px "JetBrains Mono";background:rgba(167,232,184,.06)}
+.newpill b{background:#a7e8b8;color:#050505;border-radius:999px;padding:3px 9px;font-weight:600;letter-spacing:.08em}.newpill:hover{border-color:#a7e8b8}
+.gpuhome .gh-top{display:flex;justify-content:space-between;gap:30px;align-items:flex-end;flex-wrap:wrap}.gpuhome .gh-top>div:first-child{max-width:600px;flex:1 1 420px}.gpuhome h2{font-size:clamp(34px,4.4vw,58px)}
+.gh-stats{display:flex;gap:1px;background:var(--line2);border:1px solid var(--line2);border-radius:14px;overflow:hidden}
+.gh-stats div{background:var(--card);padding:14px 18px;min-width:120px}.gh-stats b{display:block;font:500 24px "Schibsted Grotesk"}.gh-stats span{display:block;margin-top:4px;font:500 10.5px "JetBrains Mono";letter-spacing:.12em;color:var(--dim);text-transform:uppercase}
+.gh-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin-top:28px}
+.gh-c{display:flex;flex-direction:column;gap:6px;border:1px solid var(--line2);border-radius:14px;padding:16px;background:var(--card);text-decoration:none;color:inherit;transition:border-color .2s}
+.gh-c:hover{border-color:#a7e8b8}.gh-c small{font:500 10.5px "JetBrains Mono";letter-spacing:.14em;color:var(--dim)}.gh-c b{font:500 19px "Schibsted Grotesk"}
+.gh-c .p{font:600 20px "JetBrains Mono";color:#a7e8b8}.gh-c span{color:var(--mute);font-size:13px}
+.gh-cta{display:flex;gap:10px;flex-wrap:wrap;margin-top:24px}
+@media (max-width:1000px){.gh-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:520px){.gh-stats{width:100%}.gh-stats div{flex:1;min-width:0;padding:12px}.gh-stats b{font-size:19px}}
+</style>
+<script>
+(async()=>{const G="https://harness-ai.team-541.workers.dev",$=i=>document.getElementById(i),esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const money=v=>"$"+(v<1?v.toFixed(3):v.toFixed(2));
+const PICK=[["RTX 4090",/4090/],["RTX 3090",/3090/],["A100 80 GB",/A100/,80],["H100",/H100/],["L40S",/L40S/]];
+try{const j=await (await fetch(G+"/v1/gpu?limit=1000")).json(),R=j.rows||[];
+ $("ghRows").textContent=R.length;$("ghLow").textContent=R[0]?money(R[0].price_gpu_hr):"–";$("ghAt").textContent=(j.read_utc||"").slice(11,16);
+ const cards=PICK.map(([name,re,vram])=>{const r=R.filter(x=>re.test(x.gpu)&&(!vram||(x.vram_gb||0)>=vram)).sort((a,b)=>a.price_gpu_hr-b.price_gpu_hr)[0];return r?`<a class="gh-c" href="/gpu-market/"><small>CHEAPEST ${esc(name.toUpperCase())}</small><b>${esc(r.gpu)}</b><div class="p">${money(r.price_gpu_hr)}/hr</div><span>${r.vram_gb?esc(r.vram_gb)+" GB · ":""}${esc(r.provider)}</span></a>`:""}).filter(Boolean);
+ $("ghGrid").innerHTML=cards.join("")||'<div class="gh-c"><small>OPEN THE MARKET FOR THE FULL TABLE</small></div>'}
+catch(e){$("ghGrid").innerHTML='<div class="gh-c"><small>COULD NOT REACH THE GATEWAY</small><span>Open the GPU Market for the full table.</span></div>'}})();
+</script>
+
 <section class="film" id="film"><div class="wrap"><div class="fh"><div><span class="k">THE SHORT FILM</span><h2>Seventeen seconds. <i>One pouch.</i></h2></div><span class="fc" style="font:400 12.5px 'JetBrains Mono';color:#8a8a8a">rules · send · block · wait · receipt</span></div></div>
 <div class="screen" id="screen"><div class="frame" id="frame">
  <img src="/film-poster.jpg" alt="A Harness receipt stamped INSIDE THE RULES" id="fposter">

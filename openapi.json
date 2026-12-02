@@ -480,7 +480,7 @@
     },
     "/v1/holder/link": {
       "post": {
-        "summary": "Link a wallet: { wallet, issued, signature }. The signer is recovered through Robinhood Chain (web3_sha3 + ecrecover).",
+        "summary": "Link a wallet: { wallet, issued, signature }. The signer is recovered through Robinhood Chain with its ecrecover precompile.",
         "responses": {
           "200": {
             "description": "linked, holder"
